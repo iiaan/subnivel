@@ -1,12 +1,14 @@
-// Modo compatibilidad: en iPhone el vídeo por trozos se llama ManagedMediaSource.
-// Lo presenta con el nombre habitual para las webs que solo buscan ese.
+// El iPhone no tiene MediaSource; trae ManagedMediaSource, que hace lo mismo.
+// Netflix solo busca el primero (error S7351), así que se lo damos con ese nombre.
 (() => {
   if (window.MediaSource || !window.ManagedMediaSource) return;
   window.MediaSource = window.ManagedMediaSource;
-  const make = document.createElement;
-  document.createElement = function (name, ...rest) {
-    const el = make.call(this, name, ...rest);
-    if (String(name).toLowerCase() === "video") el.disableRemotePlayback = true;
-    return el;
-  };
+  // ManagedMediaSource exige apagar AirPlay en el vídeo antes de asignarle el origen.
+  const noAirPlay = el => { try { if (el instanceof HTMLMediaElement) el.disableRemotePlayback = true; } catch {} return el; };
+  const make = Document.prototype.createElement;
+  Document.prototype.createElement = function (...a) { return noAirPlay(make.apply(this, a)); };
+  for (const name of ["src", "srcObject"]) {
+    const d = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, name);
+    if (d && d.set) Object.defineProperty(HTMLMediaElement.prototype, name, { ...d, set(v) { noAirPlay(this); d.set.call(this, v); } });
+  }
 })();

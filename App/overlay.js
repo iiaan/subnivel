@@ -174,9 +174,18 @@ function wake() { $("tools").hidden = false; $("low").classList.toggle("up", wat
 document.addEventListener("pointerdown", e => { if (e.target === host) return; if (frozen) close(false); $("set").hidden = true; wake(); }, true);
 $("gear").onclick = () => settings(); $("full").onclick = () => sentence();
 
+// Prueba si el iPhone acepta el vídeo protegido (FairPlay) dentro de la app.
+let drm = "sin probar";
+(async () => {
+  try {
+    await navigator.requestMediaKeySystemAccess("com.apple.fps", [{ initDataTypes: ["cenc", "sinf", "skd"], videoCapabilities: [{ contentType: 'video/mp4; codecs="avc1.640028"' }] }]);
+    drm = "sí";
+  } catch (e) { drm = "no (" + (e.name || e) + ")"; }
+})();
 function info() {
   const v = video(), e = v?.error;
   return [`Página: ${location.pathname}`, `Compatibilidad: ${"__COMPAT__" === true ? "sí" : "no"}`, `MediaSource: ${"MediaSource" in window}`, `ManagedMediaSource: ${"ManagedMediaSource" in window}`,
+    `FairPlay: ${drm}`,
     `EME: ${"requestMediaKeySystemAccess" in navigator} / WebKit: ${"WebKitMediaKeys" in window}`, `Vídeo: ${v ? `estado ${v.readyState}, ${v.videoWidth}x${v.videoHeight}, pausa ${v.paused}` : "no hay"}`,
     `Error del vídeo: ${e ? e.code + " " + e.message : "ninguno"}`, `Subtítulo de la web: ${document.querySelector(BOX) ? "encontrado" : "no encontrado"}`,
     `Mensaje: ${(document.querySelector("[data-uia*=error],.error-page,.nfp-fatal-error")?.innerText || "ninguno").slice(0, 300)}`, `iOS: ${navigator.userAgent.slice(0, 90)}`].join("\n");

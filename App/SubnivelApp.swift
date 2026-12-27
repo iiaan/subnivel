@@ -10,7 +10,7 @@ struct SubnivelApp: App {
 
 struct RootView: View {
     @StateObject private var translator = Translator()
-    @AppStorage("compat") private var compat = false
+    @AppStorage("compat2") private var compat = true
     // Traducción de Apple: se hace dentro del iPhone, sin claves ni servidores.
     @State private var config = TranslationSession.Configuration(
         source: Locale.Language(identifier: "en"), target: Locale.Language(identifier: "es"))
