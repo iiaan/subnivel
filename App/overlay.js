@@ -99,13 +99,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;po
 #card div{flex:1 1 220px}.en{font-weight:800;font-size:1.2em}.es{color:#ffe27a;font-weight:700;font-size:1.2em}.n{color:#cfd6d5;font-size:.9em}nav{display:flex;gap:.5em;flex-wrap:wrap}
 #tools{position:absolute;top:max(14vh,env(safe-area-inset-top));right:max(3vw,env(safe-area-inset-right));display:flex;flex-direction:column;align-items:flex-end;gap:.5em}
 #tools button{background:#000b;border-radius:22px;padding:.5em 1em;min-height:44px;font-weight:700}
+#wait{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:#000c;border-radius:22px;padding:.6em 1.2em;font-weight:700}
 #set{pointer-events:auto;position:absolute;inset:0 0 0 auto;width:min(100%,max(46vw,340px));background:#14292c;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:1em max(1.2em,env(safe-area-inset-right)) 2em 1.2em}
 #set h3{font-size:1em;margin:1em 0 .4em}.seg{display:flex;background:#081416;border-radius:10px;padding:3px}.seg button{flex:1;min-height:44px;border-radius:8px;font-weight:700}.seg .y{background:#fff;color:#111}
 .sw{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;text-align:left}.sw b{color:#9fb4b2}.sw.y b{color:#ffe27a}
 #known{display:flex;flex-wrap:wrap;gap:.5em}#known button{background:#ffffff1f;border-radius:20px;padding:.4em 1em;min-height:40px}
 #log{white-space:pre-wrap;word-break:break-word;font:13px/1.4 ui-monospace,monospace;color:#cfd6d5;margin:.6em 0}`);
 root.adoptedStyleSheets = [css];
-root.innerHTML = `<div id="tools" hidden><button id="gear">Subtítulos</button><button id="full">Frase en español</button></div>
+root.innerHTML = `<div id="tools" hidden><button id="gear">Subtítulos</button><button id="full">Frase en español</button><button id="fix">Vídeo parado</button></div>
+<p id="wait" hidden>Retomando donde lo dejaste…</p>
 <div id="low"><section id="card" hidden></section><div id="sub" lang="en"></div></div><aside id="set" hidden></aside>`;
 const $ = i => root.getElementById(i);
 // Los toques en nuestra capa no deben llegar al reproductor.
@@ -175,10 +177,36 @@ let queued = false;
 function check() { queued = false; if (!host.isConnected) document.documentElement.append(host); if (!frozen) { const t = read(); if (t !== cur) setText(t); } }
 new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(check); } }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
 
+/* ---------- Volver del segundo plano ---------- */
+// iOS le quita al vídeo el descodificador al salir de la app y la imagen se queda congelada
+// aunque el tiempo avance. Lo fiable es volver a abrir el capítulo en el mismo segundo.
+let away = null;
+function moment() { const v = video(); return v ? { t: Math.floor(v.currentTime), paused: frozen ? !resume : v.paused } : null; }
+function recover(m) {
+  if (!m || !watching()) return;
+  try { sessionStorage.setItem("subnivel-back", JSON.stringify({ paused: m.paused, at: Date.now() })); } catch {}
+  $("wait").hidden = false;
+  location.replace(location.pathname + (m.t > 5 ? "?t=" + (m.t - 2) : ""));
+}
+window.__subnivelApp = e => {
+  if (e === "bg") { away = watching() ? moment() : null; if (away) video().pause(); }
+  if (e === "fg" && away) { const m = away; away = null; recover(m); }
+};
+(() => {
+  let b; try { b = JSON.parse(sessionStorage.getItem("subnivel-back")); sessionStorage.removeItem("subnivel-back"); } catch {}
+  if (!b || Date.now() - b.at > 60000 || !watching()) return;
+  $("wait").hidden = false;
+  const done = () => { $("wait").hidden = true; document.removeEventListener("playing", on, true); };
+  // Si estaba en pausa al salir, se queda en pausa al volver.
+  const on = e => { done(); if (b.paused) setTimeout(() => e.target.pause(), 250); };
+  document.addEventListener("playing", on, true); setTimeout(done, 20000);
+})();
+
 /* ---------- Botones y ajustes ---------- */
-function wake() { $("tools").hidden = false; $("low").classList.toggle("up", watching()); $("full").hidden = !watching(); clearTimeout(hide); hide = setTimeout(() => { $("tools").hidden = true; $("low").classList.remove("up"); }, 4000); }
+function wake() { $("tools").hidden = false; $("low").classList.toggle("up", watching()); $("full").hidden = $("fix").hidden = !watching(); clearTimeout(hide); hide = setTimeout(() => { $("tools").hidden = true; $("low").classList.remove("up"); }, 4000); }
 document.addEventListener("pointerdown", e => { if (e.target === host) return; if (frozen) close(false); $("set").hidden = true; wake(); }, true);
 $("gear").onclick = () => settings(); $("full").onclick = () => sentence();
+$("fix").onclick = () => recover(moment());
 
 // Prueba si el iPhone acepta el vídeo protegido (FairPlay) dentro de la app.
 let drm = "sin probar";
@@ -190,7 +218,7 @@ let drm = "sin probar";
 })();
 function info() {
   const v = video(), e = v?.error;
-  return [`Página: ${location.pathname}`, `Compatibilidad: ${"__COMPAT__" === true ? "sí" : "no"}`, `MediaSource: ${"MediaSource" in window}`, `ManagedMediaSource: ${"ManagedMediaSource" in window}`,
+  return [`Versión: ${"__VERSION__"}`, `Página: ${location.pathname}`, `Compatibilidad: ${"__COMPAT__" === true ? "sí" : "no"}`, `MediaSource: ${"MediaSource" in window}`, `ManagedMediaSource: ${"ManagedMediaSource" in window}`,
     `FairPlay: ${drm}`,
     `EME: ${"requestMediaKeySystemAccess" in navigator} / WebKit: ${"WebKitMediaKeys" in window}`, `Vídeo: ${v ? `estado ${v.readyState}, ${v.videoWidth}x${v.videoHeight}, pausa ${v.paused}` : "no hay"}`,
     `Error del vídeo: ${e ? e.code + " " + e.message : "ninguno"}`, `Subtítulo de la web: ${document.querySelector(BOX) ? "encontrado" : "no encontrado"}`,
@@ -218,5 +246,5 @@ function settings() {
   const cp = add("button", "b a", "Copiar diagnóstico", () => ask("copy", info()).then(() => { cp.textContent = "Copiado"; }), nav);
   const log = add("p", "", info()); log.id = "log";
 }
-look(); check(); wake();
+look(); check(); wake(); ask("ready").catch(() => {});
 })();

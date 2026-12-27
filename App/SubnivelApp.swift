@@ -1,5 +1,6 @@
 import SwiftUI
 import Translation
+import WebKit
 
 @main
 struct SubnivelApp: App {
@@ -8,21 +9,57 @@ struct SubnivelApp: App {
     }
 }
 
+/// Da acceso a la web desde fuera de la vista, para avisarla al salir y al volver.
+@MainActor
+final class Bridge: ObservableObject {
+    weak var web: WKWebView?
+    @Published var generation = 0   // al subir, se vuelve a crear el reproductor
+
+    func send(_ event: String) {
+        web?.evaluateJavaScript("globalThis.__subnivelApp?.('\(event)')", in: nil, in: .defaultClient) { _ in }
+    }
+}
+
 struct RootView: View {
     @StateObject private var translator = Translator()
+    @StateObject private var bridge = Bridge()
+    @Environment(\.scenePhase) private var phase
     @AppStorage("compat2") private var compat = true
+    @State private var ready = false
+    @State private var wasInBackground = false
     // Traducción de Apple: se hace dentro del iPhone, sin claves ni servidores.
     @State private var config = TranslationSession.Configuration(
         source: Locale.Language(identifier: "en"), target: Locale.Language(identifier: "es"))
 
     var body: some View {
-        PlayerWebView(translator: translator, compat: $compat)
-            .id(compat)
-            .ignoresSafeArea()
-            .background(Color.black)
-            .statusBarHidden()
-            .persistentSystemOverlays(.hidden)
-            .translationTask(config) { session in await translator.run(session) }
+        ZStack {
+            Color.black.ignoresSafeArea()
+            if ready {
+                PlayerWebView(translator: translator, bridge: bridge, compat: $compat)
+                    .id("\(compat)-\(bridge.generation)")
+                    .ignoresSafeArea()
+            } else {
+                ProgressView().tint(.white)
+            }
+        }
+        .statusBarHidden()
+        .persistentSystemOverlays(.hidden)
+        .translationTask(config) { session in await translator.run(session) }
+        .task {
+            await WebFiles.update()      // como mucho 4 segundos; sin conexión sigue con lo que tiene
+            ready = true
+        }
+        .onChange(of: phase) { _, now in
+            if now == .background {
+                wasInBackground = true
+                let id = UIApplication.shared.beginBackgroundTask()
+                bridge.send("bg")
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { UIApplication.shared.endBackgroundTask(id) }
+            } else if now == .active, wasInBackground {
+                wasInBackground = false
+                bridge.send("fg")
+            }
+        }
     }
 }
 

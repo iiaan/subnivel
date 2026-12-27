@@ -6,3 +6,6 @@ Navegador para iPhone (iOS 18 o posterior) que abre Netflix con tu cuenta y pone
 - `App/dict.txt` es el diccionario de expresiones: `inglés|español|nivel (1-3)|nota`. `_` vale por cualquier palabra.
 - Cada cambio compila la app en la pestaña Actions. El resultado es `Subnivel.ipa`, sin firmar.
 - `App/freq.txt` sale de wordfreq (Robyn Speer), datos con licencia CC BY-SA 4.0.
+
+## Cambiar algo sin reinstalar
+Edita `App/overlay.js`, `App/compat.js` o `App/dict.txt`, ejecuta `python3 tools/manifest.py` y sube el cambio. La app lo coge al abrirse (el repositorio tiene que ser público). Solo hay que reinstalar si cambian los archivos `.swift`.

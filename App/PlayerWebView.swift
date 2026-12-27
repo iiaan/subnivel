@@ -3,6 +3,7 @@ import WebKit
 
 struct PlayerWebView: UIViewRepresentable {
     let translator: Translator
+    let bridge: Bridge
     @Binding var compat: Bool
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
@@ -17,12 +18,13 @@ struct PlayerWebView: UIViewRepresentable {
 
         let content = c.userContentController
         if compat {
-            content.addUserScript(WKUserScript(source: Self.file("compat", "js"), injectionTime: .atDocumentStart,
+            content.addUserScript(WKUserScript(source: WebFiles.text("compat.js"), injectionTime: .atDocumentStart,
                                                forMainFrameOnly: false, in: .page))
         }
-        let js = Self.file("overlay", "js")
-            .replacingOccurrences(of: "\"__DICT__\"", with: Self.quoted(Self.file("dict", "txt")))
+        let js = WebFiles.text("overlay.js")
+            .replacingOccurrences(of: "\"__DICT__\"", with: Self.quoted(WebFiles.text("dict.txt")))
             .replacingOccurrences(of: "\"__FREQ__\"", with: Self.quoted(Self.file("freq", "txt")))
+            .replacingOccurrences(of: "\"__VERSION__\"", with: "\(WebFiles.version)")
             .replacingOccurrences(of: "\"__COMPAT__\"", with: compat ? "true" : "false")
         // Mundo aislado: la página de vídeo no puede ver ni tocar nuestro código.
         content.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient))
@@ -39,6 +41,7 @@ struct PlayerWebView: UIViewRepresentable {
         v.navigationDelegate = context.coordinator
         v.isInspectable = true
         context.coordinator.web = v
+        bridge.web = v
         v.load(URLRequest(url: Coordinator.home))
         return v
     }
@@ -60,6 +63,7 @@ struct PlayerWebView: UIViewRepresentable {
         static let home = URL(string: "https://www.netflix.com/browse")!
         let parent: PlayerWebView
         weak var web: WKWebView?
+        private var healthy = false
         init(_ p: PlayerWebView) { parent = p }
 
         func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage,
@@ -69,6 +73,7 @@ struct PlayerWebView: UIViewRepresentable {
             switch op {
             case "tr": parent.translator.translate(text) { out, err in replyHandler(out, out == nil ? (err ?? "Sin traducción") : nil) }
             case "copy": UIPasteboard.general.string = text; replyHandler(true, nil)
+            case "ready": healthy = true; replyHandler(true, nil)
             case "home": web?.load(URLRequest(url: Self.home)); replyHandler(true, nil)
             case "compat": replyHandler(true, nil); parent.compat.toggle()
             default: replyHandler(nil, "Orden desconocida")
@@ -85,6 +90,14 @@ struct PlayerWebView: UIViewRepresentable {
         func webView(_ w: WKWebView, decidePolicyFor a: WKNavigationAction, decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void) {
             let s = a.request.url?.scheme ?? ""
             decisionHandler(["https", "http", "about", "blob", "data"].contains(s) ? .allow : .cancel)
+        }
+
+        // Si una actualización descargada no arranca en 10 segundos, se deshace sola.
+        func webView(_ w: WKWebView, didFinish n: WKNavigation!) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 10) { [weak self] in
+                guard let self, !self.healthy, self.web != nil else { return }
+                if WebFiles.discardDownloaded() { self.parent.bridge.generation += 1 }
+            }
         }
 
         func webViewWebContentProcessDidTerminate(_ w: WKWebView) { w.reload() }
