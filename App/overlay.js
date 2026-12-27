@@ -34,7 +34,8 @@ const DICT = new Map();
   (DICT.get(p[0]) || DICT.set(p[0], []).get(p[0])).push(e);
 });
 for (const a of DICT.values()) a.sort((x, y) => y.p.length - x.p.length);
-const RARE = { 1: 1500, 2: 5000, 3: 12000 };
+// Nivel 0: frase entera en español. En los demás, a partir de qué rareza se traduce y cuántas cosas por línea.
+const RARE = { 0: 1e9, 1: 250, 2: 2500, 3: 10000 }, MAX = { 0: 0, 1: 3, 2: 2, 3: 2 };
 
 // Parte una frase en trozos: expresiones del diccionario o palabras sueltas.
 function parse(text) {
@@ -61,8 +62,8 @@ function parse(text) {
     }
     out.push(c); i += n;
   }
-  // Como mucho 2 traducciones por frase: primero las más difíciles.
-  out.filter(c => c.score && !S.known.includes(c.k)).sort((a, b) => b.score - a.score).slice(0, 2).forEach(c => c.show = true);
+  // Primero las más difíciles, sin pasar del máximo del nivel.
+  out.filter(c => c.score && !S.known.includes(c.k)).sort((a, b) => b.score - a.score).slice(0, MAX[S.lvl]).forEach(c => c.show = true);
   return out;
 }
 window.__subnivelParse = parse;
@@ -91,6 +92,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;po
 .box .ln button{background:#000;text-shadow:none}
 .ln i{font-style:normal}.t i{text-decoration:underline;text-decoration-color:#ffe27a;text-decoration-thickness:2px;text-underline-offset:.16em}
 .ln span{display:block;color:#ffe27a;font-size:.76em;line-height:1.2;min-height:1.2em}
+.full{color:#ffe27a;font-size:.86em;line-height:1.22;min-height:1.22em;text-align:center;max-width:34em;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 4px #000,0 0 10px #000b}.box .full{background:#000;text-shadow:none}
 .sel i{background:#fff;color:#000;text-shadow:none;border-radius:4px}
 .b{background:#fff;color:#111;font-weight:700;border-radius:8px;padding:.5em 1em;min-height:44px}.b.a{background:#ffffff30;color:#fff}
 #card{pointer-events:auto;background:#10191af2;border-radius:12px;padding:.8em 1.1em;margin-bottom:.6em;max-width:min(100%,640px);display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1.2em}
@@ -128,6 +130,10 @@ function draw() {
     });
     return d;
   }));
+  if (S.lvl === 0 && S.mode === "auto" && cur) {
+    const p = document.createElement("p"), t = cur.replace(/\n/g, " "); p.className = "full"; p.lang = "es"; $("sub").append(p);
+    tr(t).then(v => { p.textContent = v; }).catch(() => {});
+  }
 }
 function setText(t) { cur = t; chunks = t ? t.split("\n").map(parse) : []; draw(); }
 
@@ -196,7 +202,8 @@ function settings() {
   const done = () => { save(); look(); if (!frozen) setText(read()); settings(); };
   add("button", "b", "Listo", () => { a.hidden = true; });
   const seg = (title, key, opts) => { add("h3", "", title); const d = add("div", "seg", ""); for (const [v, n] of opts) add("button", S[key] === v ? "y" : "", n, () => { S[key] = v; done(); }, d); };
-  seg("Nivel", "lvl", [[1, "Fácil"], [2, "Medio"], [3, "Difícil"]]);
+  seg("Nivel", "lvl", [[0, "Desde cero"], [1, "Fácil"], [2, "Medio"], [3, "Difícil"]]);
+  add("p", "n", ["La frase entera en español debajo.", "Hasta 3 traducciones por línea, también palabras básicas.", "Hasta 2 por línea: expresiones y palabras menos comunes.", "Hasta 2 por línea: solo jerga y palabras raras."][S.lvl]).style.marginTop = ".5em";
   seg("Traducción", "mode", [["auto", "Automática"], ["tap", "Al tocar"]]);
   add("p", "n", "Pon el audio y los subtítulos en inglés en el menú del vídeo.").style.marginTop = ".6em";
   for (const [k, n] of [["on", "Subtítulos con traducción"], ["big", "Letra grande"], ["box", "Fondo negro"], ["fill", "Llenar la pantalla (recorta bordes)"]]) {
