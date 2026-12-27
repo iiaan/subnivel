@@ -1,1 +1,8 @@
-# subnivel
+# Subnivel
+Navegador para iPhone (iOS 18 o posterior) que abre Netflix con tu cuenta y pone, sobre el subtítulo en inglés, la traducción de lo que supera tu nivel.
+
+- La contraseña la escribes en la web de Netflix. La app no la lee ni la envía.
+- La traducción se hace dentro del iPhone, con el traductor de Apple.
+- `App/dict.txt` es el diccionario de expresiones: `inglés|español|nivel (1-3)|nota`. `_` vale por cualquier palabra.
+- Cada cambio compila la app en la pestaña Actions. El resultado es `Subnivel.ipa`, sin firmar.
+- `App/freq.txt` sale de wordfreq (Robyn Speer), datos con licencia CC BY-SA 4.0.

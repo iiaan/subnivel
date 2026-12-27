@@ -1,0 +1,305 @@
+gonna|ir a|1|Forma hablada de «going to».
+wanna|querer|1|Forma hablada de «want to».
+gotta|tener que|1|Forma hablada de «got to».
+kinda|un poco, más o menos|1|De «kind of».
+lemme|déjame|1|De «let me».
+gimme|dame|1|De «give me».
+used to|solía, antes|1|Algo que se hacía antes y ya no.
+have to|tener que|1
+has to|tiene que|1
+had to|tuvo que|1
+going to|ir a|1
+would have|habría|1
+should have|debería haber|1
+could have|podría haber|1
+must have|debe de haber|1
+have been|haber estado, llevar|1|Algo que empezó antes y sigue ahora.
+i've been|he estado, llevo|1
+had been|había estado|1
+there is|hay|1
+there are|hay|1
+there was|había, hubo|1
+let's|vamos a|1
+how come|cómo es que|1
+as well|también|1
+at least|al menos|1
+of course|por supuesto|1
+right now|ahora mismo|1
+in front of|delante de|1
+because of|por culpa de, debido a|1
+so far|hasta ahora|1
+a lot|mucho|1
+no longer|ya no|1
+look for|buscar|1
+wake up|despertarse|1
+get up|levantarse|1
+sit down|sentarse|1
+come back|volver|1
+didn't|no (pasado)|1
+won't|no (futuro)|1
+wouldn't|no (condicional)|1
+shouldn't|no debería|1
+haven't|no he/has/han|1
+hasn't|no ha|1
+ain't|no es, no hay|2|Muy coloquial.
+told|dijo, contó|1
+said|dijo|1
+knew|sabía|1
+thought|pensó, creía|1
+went|fue|1
+came|vino|1
+took|tomó, llevó|1
+gave|dio|1
+got|consiguió, recibió|1
+made|hizo|1
+saw|vio|1
+felt|sintió|1
+left|se fue, dejó|1
+kept|siguió, guardó|1
+brought|trajo|1
+bought|compró|1
+caught|pilló|1
+taught|enseñó|1
+found|encontró|1
+lost|perdió|1
+met|conoció|1
+heard|oyó|1
+ran|corrió, dirigió|1
+wrote|escribió|1
+spoke|habló|1
+broke|rompió|1
+forgot|olvidó|1
+chose|eligió|1
+stole|robó|1
+threw|tiró|1
+spent|gastó, pasó|1
+meant|quería decir|1
+become|convertirse en|1
+figure out|averiguar, entender|2
+find out|enterarse|2
+come on|venga ya|2
+show up|aparecer|2
+give up|rendirse|2
+hang out|pasar el rato|2
+hang on|espera|2
+hold on|espera|2
+call in sick|avisar de que estás malo|2
+call off|cancelar|2
+big deal|para tanto, algo importante|2
+not a big deal|no es para tanto|2
+no big deal|no pasa nada|2
+make up your mind|decídete|2
+make up|inventarse, reconciliarse|2
+make out|enrollarse; distinguir|2
+make fun of|burlarse de|2
+make sense|tener sentido|2
+make sure|asegurarse|2
+take care of|encargarse de|2
+take over|tomar el control|2
+take off|irse, quitarse|2
+take sides|tomar partido|2
+turn out|resultar|2
+turn down|rechazar|2
+break up|cortar (la relación)|2
+break down|derrumbarse, averiarse|2
+get over|superar|2
+get away with|salirse con la suya|2
+get along|llevarse bien|2
+get rid of|librarse de|2
+get back at|vengarse de|2
+get it over with|quitárselo de encima|2
+get fired|ser despedido|2
+go ahead|adelante|2
+go through|pasar por|2
+look forward to|tener ganas de|2
+look into|investigar|2
+look after|cuidar de|2
+run into|encontrarse con|2
+run out of|quedarse sin|2
+set up|montar; tender una trampa|2
+sign up|apuntarse|2
+stand up for|defender a|2
+put up with|aguantar|2
+put off|aplazar|2
+work out|salir bien; entrenar|2
+mess up|fastidiar, cagarla|2
+screw up|cagarla|2
+freak out|flipar, perder los nervios|2
+calm down|calmarse|2
+shut up|callarse|2
+cut it out|para ya|2
+knock it off|para ya|2
+back off|apártate|2
+end up|acabar|2
+point out|señalar|2
+bring up|sacar (un tema)|2
+pick up|recoger|2
+drop off|dejar (a alguien)|2
+catch up|ponerse al día|2
+suck up to|hacer la pelota a|2
+clean up after yourself|limpiar lo que ensucias|2
+lay off|despedir por recortes|2
+laid off|despedido por recortes|2
+fired|despedido|2
+downsizing|recorte de plantilla|2
+branch|sucursal|2
+corporate|la central|2|Los jefes de la empresa, en otra oficina.
+warehouse|almacén|2
+sales rep|comercial|2
+human resources|recursos humanos|2
+paperwork|papeleo|2
+raise|aumento (de sueldo)|2
+paycheck|nómina|2
+quit|dejar (el trabajo)|2
+overtime|horas extra|2
+deadline|fecha límite|2
+prank|broma|2
+budget|presupuesto|2
+surplus|excedente|2
+copier|fotocopiadora|2
+stapler|grapadora|2
+on purpose|a propósito|2
+by the way|por cierto|2
+all of a sudden|de repente|2
+in charge|al mando|2
+on my own|por mi cuenta|2
+never mind|da igual|2
+for good|para siempre|2
+kind of|un poco|2
+sort of|más o menos|2
+i mean|o sea|2
+you know what|¿sabes qué?|2
+what the hell|qué demonios|2
+none of your business|no es asunto tuyo|2
+it's up to you|tú decides|2
+feel free|con confianza|2
+fair enough|me parece justo|2
+my bad|culpa mía|2
+deal with|lidiar con|2
+be supposed to|se supone que|2
+supposed to|se supone que|2
+i guess|supongo|2
+as long as|siempre que|2
+ask out|pedir una cita|2
+crush|cuelgue, amor platónico|2
+hit on|ligar con|2
+awkward|incómodo|2
+creepy|que da mal rollo|2
+weird|raro|2
+jerk|imbécil|2
+dude|tío, colega|2
+throw me under the bus|venderme para salvarse|3|Literalmente, «tirarme debajo del autobús».
+throw _ under the bus|vender a alguien para salvarse|3|Literalmente, «tirar debajo del autobús».
+plead the fifth|negarse a contestar|3|Por la Quinta Enmienda: derecho a no declarar contra ti mismo.
+dmv|la «DGT» de allí|3|Oficina de tráfico, famosa por sus colas.
+hail mary|intento a la desesperada|3|Pase larguísimo al final de un partido de fútbol americano.
+wing it|improvisar|3
+play it by ear|ir viendo sobre la marcha|3
+drink the kool-aid|tragárselo todo|3|Creer ciegamente en algo. Viene de un suicidio colectivo de 1978.
+monday morning quarterback|criticar a toro pasado|3
+touch base|hablar un momento|3|Jerga de oficina que viene del béisbol.
+ballpark|aproximado|3|Del béisbol: una cifra a ojo.
+out of left field|sin venir a cuento|3|Del béisbol.
+step up to the plate|dar la cara|3|Del béisbol.
+curveball|imprevisto|3|Del béisbol: una bola con efecto.
+slam dunk|éxito seguro|3|Del baloncesto: un mate.
+drop the ball|fallar, cagarla|3
+move the goalposts|cambiar las reglas a mitad|3
+that's what she said|eso dijo ella|3|Broma que da doble sentido sexual a la frase anterior.
+break a leg|mucha suerte|3
+piece of cake|pan comido|3
+spill the beans|soltar el secreto|3
+beat around the bush|andarse con rodeos|3
+hit the road|ponerse en marcha|3
+hit the sack|irse a la cama|3
+under the weather|pachucho|3
+cut to the chase|ir al grano|3
+bite the bullet|apechugar|3
+cold feet|miedo de última hora|3
+cold turkey|dejarlo de golpe|3
+cut corners|hacer chapuzas para ahorrar|3
+kick the bucket|palmarla|3
+off the hook|librado|3
+on the same page|de acuerdo|3
+pull _ leg|tomar el pelo|3
+rain check|dejarlo para otro día|3|Del béisbol: la entrada que valía otro día si llovía.
+ring a bell|sonar de algo|3
+rip off|timo; timar|3
+rat out|chivarse de|3
+sleep on it|consultarlo con la almohada|3
+the last straw|la gota que colma el vaso|3
+through the roof|por las nubes|3
+long shot|algo muy improbable|3
+no strings attached|sin compromiso|3
+over the top|exagerado|3
+wild goose chase|búsqueda inútil|3
+elephant in the room|el tema que todos evitan|3
+low-hanging fruit|lo más fácil de conseguir|3
+think outside the box|pensar de forma original|3
+win-win|bueno para todos|3
+team player|persona que trabaja en equipo|3
+micromanage|controlarlo todo|3
+severance|indemnización por despido|3
+401k|plan de pensiones|3|El plan de jubilación típico de las empresas de EE. UU.
+ged|título de secundaria para adultos|3
+gpa|nota media|3
+sat|examen tipo selectividad|3
+ivy league|universidades de élite|3
+valedictorian|el mejor de la promoción|3
+frat|fraternidad universitaria|3
+sorority|hermandad de chicas universitarias|3
+homecoming|fiesta de antiguos alumnos|3
+prom|baile de graduación|3
+sophomore|alumno de segundo|3
+freshman|alumno de primero|3
+potluck|comida donde cada uno trae algo|3
+secret santa|amigo invisible|3
+yankee swap|amigo invisible con robo de regalos|3
+black friday|viernes negro de rebajas|3
+fourth of july|Día de la Independencia|3
+labor day|Día del Trabajo (septiembre)|3
+groundhog day|Día de la Marmota|3
+trailer park|barrio de caravanas|3
+redneck|paleto|3
+hillbilly|paleto de montaña|3
+dive bar|bar cutre|3
+happy hour|hora de copas baratas|3
+designated driver|el que no bebe para conducir|3
+shotgun|el asiento del copiloto|3|«Shotgun!»: pedirse ir delante.
+dibs|me lo pido|3
+jaywalking|cruzar por donde no toca|3
+irs|la Hacienda de allí|3
+social security|la Seguridad Social|3
+dea|agencia antidroga|3
+small claims court|juzgado de pequeñas demandas|3
+miranda rights|derechos del detenido|3
+misdemeanor|delito leve|3
+felony|delito grave|3
+bucks|dólares|3
+grand|mil dólares|3|Solo cuando se habla de dinero.
+hang in there|aguanta|3
+hot mess|desastre total|3
+shady|turbio|3
+badass|la leche, un crack|3
+douchebag|gilipollas|3
+wuss|gallina, cagado|3
+bail|largarse, rajarse|3
+binge|atracón|3
+swing by|pasarse por|3
+heads up|aviso|3
+no-brainer|decisión obvia|3
+nailed it|lo clavé|3
+sweet tooth|debilidad por lo dulce|3
+y'all|vosotros|3|Típico del sur de EE. UU.
+figure _ out|averiguar, entender|2
+turn _ down|rechazar|2
+bring _ up|sacar (un tema)|2
+make _ up|inventarse|2
+call _ off|cancelar|2
+pick _ up|recoger|2
+drop _ off|dejar (en un sitio)|2
+mess _ up|fastidiar|2
+freak _ out|asustar, poner nervioso|2
+lay _ off|despedir por recortes|2
+set _ up|tender una trampa a; organizar|2
+ask _ out|pedir una cita a|2

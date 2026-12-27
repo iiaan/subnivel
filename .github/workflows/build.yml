@@ -1,0 +1,17 @@
+name: Compilar app
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate
+      - run: |
+          set -o pipefail
+          xcodebuild -project Subnivel.xcodeproj -scheme Subnivel -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -60
+      - run: |
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/Subnivel.app Payload/
+          zip -qr Subnivel.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: Subnivel, path: Subnivel.ipa }
