@@ -1,9 +1,9 @@
 {
- "version": 5,
+ "version": 6,
  "api": 1,
  "files": {
-  "overlay.js": "c61fdd7ce7ded03744d1255249335d884344707003dae9077fcb7b4dd63e80ec",
+  "overlay.js": "2c8198f2dbf69b04787ebd2fe1704a6d63b73afe0a11a1c8646c16dd68cda523",
   "compat.js": "6ea3e20ff69d66c520cb809da7c447ee2c917fc224cd0877c48f834f3bd4473a",
-  "dict.txt": "137b0d0dd18fe3635b3fd8e8a5db4c213b5a52df4f29b4f6902029c94345c193"
+  "dict.txt": "c37cf935cbc600554d829e86bfb982b66472aca3dbb4a90e72c6425ff8156961"
  }
 }

@@ -125,6 +125,10 @@ function cueKnown(s) {
 // Línea entera en mayúsculas con varias palabras: acotación o cartel. "NO!" suelto no cuenta.
 const allCaps = s => !/[a-z]/.test(s) && (s.match(/[A-Z]{2,}/g) || []).length >= 2;
 
+// Traducir esto no ayuda a nadie.
+const TRIVIAL = new Set("ok okay hi hello hey bye goodbye yes yeah yep yup nope nah no oh ah uh um hmm huh wow whoa ooh aw ugh gosh please thanks thank sir miss mister mrs hotel taxi radio video email internet pizza restaurant normal idea animal final total".split(" "));
+const PARTICLE = /^(up|down|off|out|over|away|back|on|in|around|along|through|apart|together|ahead|aside|by|forward)$/;
+
 // Parte un trozo de diálogo en expresiones del diccionario o palabras sueltas.
 function parse(text) {
   const toks = text.split(/\s+/).filter(Boolean), out = [];
@@ -140,15 +144,24 @@ function parse(text) {
           && (!hit || e.p.length > hit.p.length)) hit = e;
       }
     }
-    const n = hit ? hit.p.length : 1, raw = toks.slice(i, i + n).join(" ");
-    const c = { raw, k: hit ? hit.en : w, w, e: hit, note: hit?.note, score: 0, voc: [] };
+    // Verbo con partícula: "settle down" es una sola cosa, no "settle" y "down".
+    let phr = "";
+    if ((!hit || hit.p.length === 1) && i + 1 < toks.length && !/[.?!,;:]$/.test(toks[i]) && PARTICLE.test(norm(toks[i + 1]))) phr = bases(w).map(b => b + " " + norm(toks[i + 1])).find(k => VOC.has(k)) || "";
+    let len = 2;   // también separado: "back me up"
+    if (!phr && (!hit || hit.p.length === 1) && i + 2 < toks.length && /^(me|you|him|her|it|us|them|this|that)$/.test(norm(toks[i + 1])) && PARTICLE.test(norm(toks[i + 2])) && !/[.?!,;:]$/.test(toks[i] + toks[i + 1])) {
+      phr = bases(w).map(b => b + " " + norm(toks[i + 2])).find(k => VOC.has(k)) || ""; len = 3;
+    }
+    if (phr) hit = null;
+    const n = hit ? hit.p.length : phr ? len : 1, raw = toks.slice(i, i + n).join(" ");
+    const c = { raw, k: hit ? hit.en : phr || w, w, phr, e: hit, note: hit?.note, score: 0, voc: [] };
     if (/^[A-Z][A-Z .'-]+:$/.test(toks[i])) { out.push(c); i++; c.raw = toks[i - 1]; c.e = null; c.label = true; continue; }   // MICHAEL:
-    const keys = hit && n > 1 ? [hit.en] : [...new Set(w ? bases(w) : [])];
+    const keys = phr ? [phr] : hit && n > 1 ? [hit.en] : [...new Set(w ? bases(w) : [])];
     for (const k of keys) if (VOC.has(k)) c.voc.push(...VOC.get(k).split(","));
     if (/^(would|should|could|must|have|had|i've) (have|been)$/.test(c.k)) c.voc = [];   // auxiliares: solos no dicen nada
     else if (hit && !/\(/.test(hit.es)) for (const x of hit.es.toLowerCase().split(/[,;] */)) for (const l of n > 1 && x.includes(" ") ? [x.replace(/ /g, "_")] : FORM.get(x) || []) c.voc.push(l);
     if (hit) c.score = hit.lvl >= S.lvl ? hit.lvl * 1e5 + n : 0;
-    else if (w.length > 2 && /^[a-z'-]+$/.test(w)) {
+    else if (phr) c.score = S.lvl < 3 ? 8e4 : 0;
+    else if (w.length > 2 && /^[a-z-]+$/.test(w) && !TRIVIAL.has(w)) {
       const r = Math.min(...bases(w).map(b => rank.get(b) ?? 1e6)), name = /^[^a-z]*[A-Z]/.test(toks[i]) && (i > 0 || r > 5000);
       // Las mayúsculas suelen ser nombres propios: no se traducen solas.
       if (r > RARE[S.lvl] && !name) c.score = Math.min(r, 9e4);
@@ -221,10 +234,16 @@ async function solve(a) {
   choose(a); a.done = true; return a;
 }
 // Primero las más difíciles, sin pasar del máximo del nivel, y solo las confirmadas.
+// Si falta por confirmar algo difícil, se enseña la frase entera: media ayuda confunde más.
 function choose(a) {
+  for (const u of a.units) {
+    const p = u.cue || !S.lvl ? [] : u.parts.filter(c => c.score && !c.label && !S.known.includes(c.k) && !/\(/.test(c.e?.es || ""));
+    u.full = !!u.es && p.some(c => !c.es);
+    for (const c of u.parts) c.full = u.full;
+  }
   for (const line of a.lines) {
     line.forEach(c => { c.show = !!c.cue && S.lvl > 0 && S.lvl < 3; });
-    line.filter(c => c.score && c.es && !c.cue && !S.known.includes(c.k)).sort((x, y) => y.score - x.score).slice(0, MAX[S.lvl]).forEach(c => c.show = true);
+    line.filter(c => c.score && c.es && !c.cue && !c.full && !S.known.includes(c.k)).sort((x, y) => y.score - x.score).slice(0, MAX[S.lvl]).forEach(c => c.show = true);
   }
 }
 window.__subnivel = { analyse, solve };
@@ -284,7 +303,7 @@ function draw() {
   const auto = S.mode === "auto";
   $("sub").replaceChildren(...now.lines.map(line => {
     // El hueco de la traducción se reserva desde el principio para que el texto no salte.
-    const d = document.createElement("div"); d.className = "ln" + (auto && S.lvl > 0 && line.some(c => c.show || (!now.done && (c.score || c.cue))) ? " gap" : "");
+    const d = document.createElement("div"); d.className = "ln" + (auto && S.lvl > 0 && line.some(c => c.show || (!now.done && (c.score || c.cue) && line === now.lines[now.lines.length - 1])) ? " gap" : "");
     line.forEach(c => {
       const x = document.createElement("button"), i = document.createElement("i"); i.textContent = c.raw; x.append(i);
       x.className = (c.show ? "t " : "") + (sel === c ? "sel" : "");
@@ -293,7 +312,8 @@ function draw() {
     });
     return d;
   }));
-  if (S.lvl === 0 && auto) { const p = document.createElement("p"); p.className = "full"; p.lang = "es"; p.textContent = now.done ? whole() : ""; $("sub").append(p); }
+  const full = S.lvl === 0 ? (now.done ? whole() : "") : now.done ? now.units.filter(u => u.full).map(u => u.es).join(" – ") : "";
+  if (auto && (S.lvl === 0 || full)) { const p = document.createElement("p"); p.className = "full"; p.lang = "es"; p.textContent = full; $("sub").append(p); }
 }
 const whole = () => now.units.map(u => u.cue ? "[" + u.es + "]" : u.es).filter(x => x && x !== "[]").join(now.units.filter(u => !u.cue).length > 1 ? " – " : " ");
 function setText(t) {

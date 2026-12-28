@@ -304,58 +304,977 @@ lay _ off|despedir por recortes|2
 set _ up|tender una trampa a; organizar|2
 ask _ out|pedir una cita a|2
 #VOCABULARIO
+go along:ir,deslizar,esfumar,pasar,seguir,transcurrir,seguir_el_corriente,continuar
+turn away:dar_el_espalda,torcer,apartar,desviar
+stand up:mantener_en_pie,convencer,alzar,levantar
+lose by:perder_por
+elaborate on:extender_sobre
+fall off:bajar_de_punto,desprender
+fall away:bajar_de_punto,agravar,bajar,deteriorar,empeorar
+sort out:poner_orden,clasificar,separar
+fall through:ir_al_traste,caer_de_plano,derrumbar,fracasar,hundir,irse_a_pique
+rush forward:arremeter
+run over:atropellar,pasar_por_encima
+depending on:según,según_y_como,según_y_conforme,contingente,eventual,incierto
+travel around:hacer_turismo
+deep down:en_el_fondo,de_corazón,por_dentro
+go on:continuar,seguir_adelante,acaecer,acontecer,llegar_a_ocurrir,llegar_a_pasar,ocurrir,pasar,sobrevenir,suceder,tener_lugar,proseguir,seguir
+stand out:destacar,insistir,resaltar,sobrepasar,sobresalir
+go forward:ir_de_frente,avanzar,continuar,proceder,seguir
+face up:hacer_frente,afrontar
+head on:de_frente
+go by:pasar_de_largo,pasar,llamar,dejar_atrás,deslizar,esfumar,seguir,transcurrir
+pass by:pasar_de_largo,dejar_atrás,pasar
+drop by:pasar_por,pasar
+come by:pasar_por,conseguir,pasar
 pick up:coger,recoger,pasar_a_buscar,captar,mejorar,descubrir,enterar,ver,arrestar,atrapar,capturar,clavar,detener,pillar
+go up:subir,remontar,ascender,montar,trepar,levantar,acercarse,aproximar,venir
+lean out:asomar
+fence in:vallar,cercar,rodear
+warm up:abrigar,acalorar,calentar
+dress up:disfrazar
+join up:acoplar
+bend down:agacharse
 hold on:esperar,aguantar,momento,agarrar,aferrar,asir,conservar,guardar,mantener,sostener
+speed up:agilizar,solicitar,acelerar,apresurar
+run away:ahuyentar
+light up:alumbrar,iluminar,prender,encender,abrir,aclarar,despejar,mejorar,salir_el_so,salir_el_sol
 calm down:calmar,tranquilizar
+tie up:amarrar,rematar,atar
+bring together:reunir,acoplar,unir
+settle down:calmar,tranquilizar,sentar,sentar_el_cabeza,sentar_cabeza,depositar
+take down:anotar,apuntar,arrasar,bajar
+get off:marchar,bajar,escapar,soltar,enviar,llevarse,mandar,remitir,colocar,drogar,saltar_ser,agacharse,desmontar,liviano
+take on:asumir,adquirir,enfrentar,jugar,aceptar,admitir,tomar
+carry out:realizar,llevar_a_cabo,sacar_adelante,ejecutar,completar
 deal with:tratar,lidiar,ocupar,encargar
 have to:deber,tener,haber_de,tener_que
+note down:apuntar
+check out:comprobar,repasar,revisar,girar,cobrar,correr_detrás,estar_tras,investigar,verificar,inspeccionar
 come back:volver,regresar,replicar,remontar,retornar_al_marcador
+come in:entrar,figurar,interponer,llegar,ingresar,moverse_adentro
+come out:salir,surgir,aparecer,emerger,brotar,entrar_en_erupción,hacer_erupción,figurar,resaltar,saltar,sobresalir,caer,acabar
+fall down:caer
 find out:descubrir,enterar,averiguar,saber,determinar,ver,encontrar
+give back:devolver,reembolsar,regresar,volver_a_pagar
 give up:dejar,abandonar,renunciar,rendir,desistir,retirarse,tirar_el_toalla,ceder,entregar,librar,perder,prescindir,liberar,dimitir
+go back:volver,recuperar,recurrir
+go down:bajar,dejar_de_funcionar,estropear,descender,establecer,hundir,ir_abajo,sumergir
+go in:entrar,ingresar,moverse_adentro
+go out:salir,dejar,partir
+hire out:contratar,alquilar
+jump over:saltar
+keep on:continuar,seguir
 make up:inventar,compensar,reconciliar,hacer,diseñar,idear,reponer,constituir,representar,ser
+line up:alinear,fila,cola,ajustar,arreglar,conseguir,encontrar
 look for:buscar,explorar,registrar
 look after:cuidar,vigilar,velar_por
 go through:pasar,revisar,pasar_por,ejecutar,realizar,examinar,repasar,consumir,devorar
+pull out:sacar
+wall off:amurallar
+wall in:amurallar
 end up:acabar,terminar
+round off:acabar,redondear,arreglar,completar
+send back:devolver,remitir
+send in:enviar
 set up:montar,preparar,organizar,tender,configurar,instalar,convocar,poner_en_marcha,armar,establecer,disponer,aparejar,equipar,poner
 show up:aparecer,presentar,venir,llegar,salir,surgir,destacar,resaltar
+shut down:cerrar,clausurar
 sit down:sentar,sentarse
+stir up:remover,agitar,incitar,levantar,provocar,encender,fomentar
+take away:quitar,sacar,retirar,llevarse,alejar,alejarse,dejar
 take off:quitar,despegar,ir,largar,sacar,deducir,extraer,restar,sustraer,ser_fatal,partir,levantar_vuelo
+take out:sacar,retirar,citar,extraer,quitar,exceptuar,excluir,obtener,invitar,invitar_a_salir,sacar_a_pasear
+slow down:despacio,frenar,ralentizar,ir_más_despacio,relajar,demorar
+trace back:remontar
+turn off:apagar,irritar
 turn out:resultar,salir,aparecer,despertarse,levantarse,comparecer,echar,apagar,dar,producir,acabar,demostrar,probar
+turn up:aparecer,salir,surgir,doblar,plegar,encontrar,excavar,descubrir,localizar,demostrar,probar
 wake up:despertar,despertarse,resucitar
 work out:entrenar,resolver,funcionar,ejercicio,salir,elaborar,ejercitar,trabajar,ofrecer,proponer,traer_a_colación,llevar_a_cabo,solucionar,calcular
+all over:por_todo_parte,completo
 at least:menos,al_menos,cuando_menos,por_él_menos,siquiera,como_mínimo
+given by:impartir_por
+headed by:al_mando_de
 of course:supuesto,claro,naturalmente,desde_luego,por_supuesto
 on purpose:propósito,adrede,querer,expresamente,a_propósito
+right away:enseguida
+right off:inmediatamente
+right through:completamente
+straight away:enseguida
+straight through:completamente
+fill up:rellenar,llenar
+fed up:harto
+bring down:bajar,cortar,rebajar,recortar,reducir,cargar,imponer,infligir
 all of a sudden:repente,pronto,de_repente,repentinamente,de_golpe
+all around:en_todo_parte
+on ahead:por_adelantado
 no longer:ya,ya_no
 get along:llevar,marchar,llevarse_bien,avanzar,progresar,andar,arreglar,ir,salir,viajar
+get away:escapar,desatar,huir,librar
+get back:volver,recuperar,sacar_el_espina
+get down:bajar,comenzar,empezar,iniciar,principiar,anotar,apuntar,asentar,registrar,tragar,abatir,deprimir,espantar,agacharse
+get in:entrar,ingresar,arribar,hacer_su_llegada,llegar,moverse_adentro
+get on:subir,envejecer,madurar,avanzar,progresar,montar,embarcar
+get out:salir,sacar,escapar,divulgar,coger,dejar,partir
 get up:levantar,levantarse,aparecer,despertarse,aumentar,crecer,organizar,preparar,alzar,elevar,subir
+upside down:al_revés
+inside out:al_revés,al_completo
+step forward:paso_adelante
+live in:habitar_en,ser_interno
+knock down:abatir,derribar,tumbar
+pull down:abatir,derribar,tumbar,arrasar
 by the way:cierto,por_cierto,a_propósito,de_paso
+further up:más_arriba
+further down:más_abajo
+further back:más_atrás
+inspired by:inspirar_en
 right now:ahora,ahora_mismo
+face down:boca_abajo
+watch over:velar_por,vigilar,observar
+fill in:rellenar,cumplimentar,completar
+move away:apartar,alejarse,alejar
+fire on:disparar_sobre
+fire off:disparar
+put off:aplazar,disuadir,aturdir,irritar,abatir,desalentar
+hike up:aumentar
+give off:emitir,despedir,desprender
+come off:salir,desprender,resultar,picar,apartar,desatar
+lose out:salir_perder
+set off:activar,provocar,incitar,levantar,desencadenar,partir,anular,compensar,contrarrestar
+be back:estar_de_vuelta
+scroll down:desplazar_hacia_abajo
+scroll up:desplazar_hacia_arriba
+shake up:reorganizar,agitar,inflar,mullir,remover,conmover,conmocionar,sacudir
+wipe off:limpiar,borrar
+wipe out:limpiar,borrar,anular,destruir,liquidar,disminuir,reducir,barrer
+wipe up:limpiar,fregar
+fade away:desvanecer,disolver
+wear out:desgastar,agotar,cansar
+wear away:desgastar,gastar
+foul up:estropear,arruinar
+put aside:dejar_de_lado,apartar,abandonar,dejar,guardar,reservar
+hang up:colgar
+come away:apartar,desatar
+move aside:apartar
+move over:apartar,mover,moverse,retirar
+worn out:gastar
+hail down:llover
+roll up:enrollar,envolver,hacer_uno_bulto,hacer_uno_manojo,llegar_conducir,acumular,juntar,recoger
+blow out:apagar,extinguir
+depend on:depender_de,depender,recaer
+piss off:cabrear
+rise up:sublevar,alzar,empinar
+throw out:tirar,echar,expulsar,absolver,rechazar,avanzar,exponer,proponer,propugnar,arrojar,descartar,desechar,deshacer,olvidar
+pay out:pagar
+serve up:servir
+dig up:desenterrar,encontrar,excavar
+dope off:dormir
 drop off:dejar,dormir,caer,disminuir,agravar,bajar,deteriorar,empeorar,abandonar,perder,replegar,retirarse,retroceder,descargar
+bed down:acostarse
+turn in:entregar,acostarse,echarse,estirar,ir_a_dormir,irse_al_catre,retirarse,tumbar,poner,presentar,librar
+sack out:acostarse,echarse,estirar,ir_a_dormir,irse_al_catre,retirarse,tumbar
+stay up:quedarse_levantar,velar
+sit up:quedarse_levantar,velar
+keep up:mantener_despierto,quedarse_despierto,quedarse_levantar,estar_al_corriente,estar_al_día,mantener_al_corriente,seguir,conservar,llevar,mantener,preservar,prolongar,sostener
+bring back:despertar,reanimar,reavivar,resucitar,volver_en_él,devolver,llevar_de_regreso,regresar,traer_de_regreso
+bring around:reavivar,despertar,reanimar,resucitar,volver_en_él,curar,sanar
+tense up:tensar
+loosen up:relajar,soltar,calentar,aflojar
+stretch out:extender,estirar,desplegar
+put out:apagar,extender,publicar,sacar,expulsar,ahogar,asfixiar,extinguir,sofocar,retirar,sacar_de_él,fastidiar,molestar
+hold out:extender,aguantar,aguantar_firme,resistir,soportar,durar,perdurar,persistir,sobrevivir
 break up:romper,cortar,separar,dejar,terminar,separarse,morirse_de_risa,partir_de_risa,descomponer,aplazar,deshacer,diluir,disolver,interrumpir
+crack up:morirse_de_risa,partir_de_risa
+clean up:asear,arreglar,limpiar,ordenar
+going away:partida,salida
+melt off:adelgazar,bajar_peso,perder_peso,rebajar,reducir
+slim down:adelgazar,bajar_peso,perder_peso,rebajar,reducir
+sweat off:adelgazar_sudar
+fit out:vestir
+strip down:desnudar
+have on:llevar,vestir
+breaking away:escape,escisión,ruptura
+knock up:dejar_embarazada,embarazar,fecundar,preñar
+bang up:dejar_embarazada,embarazar,fecundar,preñar,destrozar,quebrar
+tire out:agotar,cansar
+wear down:agotar,cansar
+throw up:devolver
+keep down:mantener
+taking over:sucesión
+operate on:operar
+dope up:dopar,drogar
+moving in:ocupación
+throwing away:rechazo
+work up:crecer,aumentar,elaborar,ofrecer,proponer,traer_a_colación,desarrollar,fortificar,intensificar,reforzar
+carrying out:cumplimiento,ejecución,realización,implementación
+tone up:estirar,fortalecer,hacer_ejercicio
+spit out:escupir
+clown around:hacer_payasada
+run down:atropellar,pasar_por_encima,dar_captura,perseguir_hasta_capturar,correr_hacia_abajo,explorar,hurgar,acabar,agotar,cansar,gastar,comprobar,correr_detrás,estar_tras
+pack on:aumentar,engordar
+forcing out:expulsión,proyección
+bear on:afectar,conmover,animar,incitar,atañer,concernir,referir,referirse,tratar,continuar,mantener,persistir,preservar,seguir
+touch on:afectar,conmover,arreglar,atender,reparar,aludir,tocar,atañer,concernir,referir,referirse,tratar
+tell on:repercutir,delatar,traicionar
+round out:redondear,completar,rellenar
+square up:cuadrar,acordar,decidir,determinar
+coming together:fusión,unión,encuentro,reunión
+climb up:subir,montar,trepar,ascender
+ease up:reducir,apartar,retirar
+ease off:reducir
+dead ahead:justo_delante
+bump up:subir
+run up:amontonar,contraer,coser,confeccionar_rápidamente,acrecentar,adeudar
+leading off:perversión
+build up:desarrollar,crecer,fortificar,intensificar,reforzar,armar
+fill out:completar,rellenar,cebar,estirar
+clear up:aclarar,despejar,retirar,solucionar,rematar,abrir,mejorar,salir_el_so,salir_el_sol
+clear off:despejar,quitar_el_estorbo
+clear away:despejar,quitar_el_estorbo
+mix in:mezclar,añadir,incorporar
+put on:poner,hacer,confundir,defraudar,embaucar,engañar,enredar,falsear,timar,falso,aplicar,montar,entregar,presentar
+stick in:insertar,introducir,meter,poner,colar,incluir
+put in:insertar,introducir,meter,poner,cortar,incorporar,interrumpir,tomar_parte,unir,interponer,instalar,acumular,almacenar
+feed in:alimentar,introducir
+string up:colgar
+jazz up:animar,estimular
+juice up:animar,estimular
+ginger up:animar,estimular
+spirit up:animar,inspirar
+cut up:dar_el_hacha,destrozar
+break in:controlar,domar,domesticar,entrenar,cortar,incorporar,interrumpir,tomar_parte,unir
+drop away:agravar,bajar,deteriorar,empeorar
+giving up:abandono,renuncia
+turn around:mejorar,inversión
 break down:estropear,derrumbar,averiar,descomponer,fallar,analizar,acabar_con,derribar,destruir,romper,ajar,arruinar,colapsar,desmoronar
+dry out:secar
+thin out:diluir,aclarar,cortar,reducir,podar
+heat up:calentar
+hot up:calentar
 screw up:arruinar,cagar,fastidiar,calentar
+mark off:distinguir,comprobar,revisar
+mark out:distinguir
+hold down:mantener_controlar,restringir,mantener
+scale down:disminuir,reducir
+blow up:hinchar,ampliar,subir,ensanchar,detonar,explotar
+dry up:secarse
+let up:ceder
+die away:ceder
 come on:ir,vengar,andar,vaya,avanzar,progresar,salir,surgir,acercarse,aproximar,subir,venir
+come along:avanzar,progresar,aparecer
+shape up:avanzar,progresar
+working out:elaboración
 turn down:rechazar,bajar,declinar,denegar
 get over:superar,ponerse_bien,reanimar,recuperar,dominar,vencer,atravesar,cruzar
+bounce back:ponerse_bien,reanimar,recuperar,superar
+eat away:desgastar,raer
+square away:arreglar,limpiar
+color in:colorar
+colour in:colorar
+cut off:cortar,interrumpir,parar,romper,suspender,detener
+tune up:acordar
+let out:ensanchar,declarar,manifestar,revelar,sacar
+go off:resultar,salir,descargar,disparar
+burst out:estallar,asomar
+black out:quedar_en_tiniebla,anular,borrar,silenciar,tachar
+draw out:alargar,prolongar,lograr,sacar
+screen off:separar,tapar
+separate off:separar,tapar
+pass off:pasar,acaecer,acontecer,llegar_a_ocurrir,llegar_a_pasar,ocurrir,sobrevenir,suceder,tener_lugar,desaparecer,desvanecer,esfumar,marchar
+fall out:acaecer,acontecer,llegar_a_ocurrir,llegar_a_pasar,ocurrir,pasar,sobrevenir,suceder,tener_lugar,romper,caer,salir
+go over:repasar,revisar,resultar,salir,comprobar,valorar
+come around:repetir,volver_a_ocurrir
+roll around:repetir,volver_a_ocurrir
+break out:entrar_en_erupción,hacer_erupción,irrumpir,desmontar
+start out:comenzar,empezar,iniciar,principiar,partir
+set out:comenzar,empezar,iniciar,principiar,disponer,partir
+strike out:irrumpir,salir,borrar,echar,retirar
+jump off:arrancar
+take up:retomar,absorber,reanudar,chupar,llenar,recoger,tomar,adoptar,comenzar,empezar,iniciar
+lead off:comenzar,empezar,iniciar,principiar
+close out:cerrar,liquidar,excluir,ignorar,impedir,imposibilitar,prohibir
+finish up:acabar,terminar,rematar
+land up:acabar,terminar
+wind up:acabar,terminar,calentar,determinar_el_sexo,encender,excitar,prender
+stamp out:matar
+using up:consumo
+pass away:asfixiar,caer_muerto,dejar_de_existir,entregar_el_alma,estirar_el_pata,expirar,fallecer,finar,morir,perder_el_vida,perecer,quedarse,sucumbir,torcer_el_cabeza
+pop off:asfixiar,caer_muerto,dejar_de_existir,entregar_el_alma,estirar_el_pata,expirar,fallecer,finar,morir,perder_el_vida,perecer,quedarse,sucumbir,torcer_el_cabeza
+cutting off:corte,recorte,escisión
+break off:suspender,abandonar,discontinuar,parar,romper,picar
+knock off:abandonar,dejar,liquidar,robar
+cool down:enfriar,congelar,refrescar,refrigerar
+burn down:arder,incendiar,quemar
+change over:cambiar,intercambiar,relevar
+turn back:invertir,poner_al_revés,regresar,contener,alejar
+blend in:añadir,incorporar,casar,combinar,fusionarse,ir
+cut in:interrumpir,cortar,incorporar,tomar_parte,unir,permitir
+fall apart:desmoronar
+gear up:disponer,preparar
+lay out:disponer,armar,montar,presentar
+take in:absorber,recibir,recoger,adoptar,asimilar,digerir,empapar,confundir,defraudar,embaucar,engañar,enredar,falsear,timar
+set in:establecer,alcanzar,alcanzar_el_orilla
+blow over:desaparecer,desvanecer,esfumar,marchar,pasar
+crop out:aflorar
+pop out:asomar,resaltar,salir,saltar,sobresalir
+break through:penetrar,abrirse_paso,atravesar,romper,traspasar,brotar,entrar_en_erupción,hacer_erupción,salir
+come through:superar,abrirse_paso,penetrar,conseguir,cumplir_él_prometido,salir_adelante,tener_éxito,triunfar,sobrevivir
+go away:desaparecer,disipar,esfumar,dejar,ir,marchar,partir,salir
+cut down:cortar,derribar,bajar,rebajar,recortar,reducir,tumbar,segar
+cut back:bajar,cortar,rebajar,recortar,reducir,podar
+trim down:bajar,cortar,rebajar,recortar,reducir
+trim back:bajar,cortar,rebajar,recortar,reducir
+give out:fallar,acabarse,agotar,distribuir,entregar,pasar,repartir,despedir,emitir
+wrap up:terminar,acabar,envolver,rematar
+rev up:acelerar,subir_de_revolucionar
+step up:acelerar,subir_de_revolucionar
+slow up:demorar
+freeze out:congelar,helar
+freeze down:congelar,helar
+fade out:disolver
+close together:aproximado
+clean out:limpiar,despachar,despedir,echar
+clear out:limpiar,despejar,sacar
+flow away:desembocar,drenar
+flow off:desembocar,drenar
+top off:llenar_hasta_arriba,completar,coronar,finalizar,redondear
+hold up:aguantar,esperar,demorar,sostener,lucir,asaltar,durar,perdurar,persistir,sobrevivir,desafiar,resistir,soportar
+all together:todo_junto
+stamp down:contener,dominar
+true up:equilibrar
+cancel out:anular,destruir
 get rid of:deshacer,librar,eliminar,acabar_con,extinguir,librar_de,quitar,remover,abolir
+knock out:destruir,dejar_inconsciente,dejar_sin_sentido,aturdir,dejar_pasmado,quedar_pasmado
+cut out:cortar,recortar,detener,eliminar,suprimir,tallar
+polish up:arreglar,completar
+brush up:arreglar,completar
+crush out:apagar,aplastar,extinguir
+press out:apagar,aplastar,extinguir,expulsar,imprimir
+nail down:finalizar,clavar,especificar,identificar_exactamente,reducir
+get through:rematar,superar
+finish off:rematar
+polish off:rematar,asesinar,borrar,cargar,despachar,echarse,eliminar,matar_violentamente,quitar_de_enmedio
+finish out:completar,redondear
+cap off:coronar,rematar
+follow through:ejecutar,realizar
+follow up:ejecutar,realizar
+follow out:ejecutar,realizar
+put through:ejecutar,realizar,comunicar
+keep apart:aislar,mantener_aislar,poner_aparte,segregar
+set apart:aislar,mantener_aislar,poner_aparte,segregar,asignar,diferenciar,especificar
+play down:acomodar
+wave off:ignorar
+play up:destacar
+lead up:conducir,llevar
+open up:abrir,desarrollar,hacer_disponible,iniciar,encender
+wash out:debilitar,desgastar,suspender_por_lluvia
+set aside:segregar,suspender,destinar,reservar
+flow out:brotar
+push through:brotar,entrar_en_erupción,hacer_erupción,salir
+dependent on:contingente,eventual,incierto
+run out:acabarse,agotar,fallar,derramar,drenar,vaciar
+wash away:eliminar,quitar
+drive out:despejar,sacar,alejar,empujar
+catch on:comprender
+cotton on:comprender
+write off:anular,borrar,eliminar
+wise up:aprender,enterar
+trip up:atrapar,pescar,colar,cometer_uno_error,equivocarse,chocar
+sweep up:abrazar
+hammer in:entrenar,machacar,reiterar
+drill in:entrenar,machacar,reiterar
+ram down:entrenar,machacar,reiterar
+beat in:entrenar,machacar,reiterar
+call back:recordar,volver_a_llamar,acordarse,rememorar,retirar
+call up:acordarse,recordar,rememorar,llamar,evocar,poner_en_consideración,llamada,llamamiento
+blank out:olvidar,quedarse_en_blanco
+think back:recordar
+leave out:omitir,exceptuar,excluir
+leave off:exceptuar,excluir
+pass over:saltar,limpiar,quitar,secar,atravesar,cruzar,transitar
+skip over:saltar
+slip up:colar,cometer_uno_error,equivocarse
 make out:enrollar,liar,besar,comprender,entender,completar,rellenar,cancelar,emitir,extender,redactar,joder,detectar,discernir
+think over:meditar,ponderar,reflexionar
+reason out:concluir,razonar
 figure out:resolver,averiguar,entender,descubrir,saber,pensar,solucionar
+puzzle out:resolver,solucionar
+average out:calcular_el_media,promediar
+factor in:contabilizar,descomponer_en_factor
+factor out:contabilizar,descomponer_en_factor
+add together:sumar
+take apart:analizar
+measure out:medir
+cast around:buscar,conseguir,investigar,rebuscar
+know apart:diferenciar,discriminar
+tell apart:distinguir,diferenciar,detectar,discernir,reconocer,sentir
+key out:denominar,describir,descubrir,distinguir,identificar,nombrar
 look into:investigar,mirar,comprobar,repasar,revisar,analizar
+check over:comprobar,repasar,revisar
+check off:comprobar,revisar
+stick out:aguantar,digerir,sobrellevar,soportar,sufrir,tolerar,destacar,sobresalir
+put up:levantar,aportar,aguantar,digerir,sobrellevar,soportar,sufrir,tolerar,designar,nominar,proponer,apostar,colocar,fijar
+bear up:sobrellevar
+pick out:coger,elegir,escoger,seleccionar,detectar,discernir,distinguir,reconocer,sentir
+single out:seleccionar
+rule out:descartar,eliminar,evitar,rechazar,excluir,ignorar,impedir,imposibilitar,prohibir
+look on:considerar,estimar,mirar,observar,ver
+draw up:componer,enderezar,erguir,pararse
+count on:calcular,estimar,prever
+tie in:asociar,conectar,ligar,relacionar,unir,vincular
+link up:conectar,unir,asociar,ligar,relacionar,vincular,acoplar,juntar
+pin down:clavar,especificar,identificar_exactamente,reducir,prender,atrapar
+narrow down:clavar,especificar,identificar_exactamente,reducir
+catch out:descubrir
+pass on:transmitir,comunicar,pasar,distribuir,repartir,transferir,ceder,dar,entregar,traspasar
+pass along:comunicar
+square off:acordar,decidir,determinar
+urge on:empujar,activar,animar,dar_ánimo,estimular,exhortar,incitar,motivar
+rope in:arrastrar,convencer,enganchar,persuadir,rodear
+win over:convencer
+put away:abandonar,dejar,guardar,reservar,devorar,sacrificar,encerrar,arrojar,descartar,desechar,deshacer,echar,expulsar,olvidar
+butt in:cortar,incorporar,interrumpir,tomar_parte,unir
+carry on:continuar,seguir,proseguir,conducir,llevar,mantener,persistir,preservar
+lead on:tentar,engañar
+call in:llamar,invitar,retirar,exigir_pago,pedir,cumplimentar,hacer_venir,visitar
+call on:suplicar
+trying on:prueba
+freeze off:rechazar
+pull back:retirar,retirarse,tirar
+back out:retirarse
+back away:retirarse
+cross off:borrar
+cross out:borrar
+strike off:borrar
+brush aside:descartar,excluir
+brush off:descartar,excluir
+push aside:descartar,excluir,apartar,sacar
+give in:ceder,claudicar,conceder,consentir,doblegar,acceder
+get by:escapar,pasar
+go around:atajar,dar_uno_rodeo,esquivar,evitar,saltar,circular,revolver,rodar
+get around:atajar,dar_uno_rodeo,esquivar,evitar,saltar,divulgar
+turn over:revolver,girar,invertir,volcar,considerar,rodar,volver,ceder,dar,entregar,pasar,traspasar
+talk over:discutir
+dress down:amonestar,censurar,criticar,dar_uno_paliza,discutir,echar_uno_reprimenda,increpar,llamar_el_atención,poner_verde,rechazar,regañar,reprender,reprender_a_grito,reprochar
+call down:amonestar,censurar,criticar,dar_uno_paliza,discutir,echar_uno_reprimenda,increpar,llamar_el_atención,poner_verde,rechazar,regañar,reprender,reprender_a_grito,reprochar
+tell off:increpar
+brush down:increpar
+pick apart:criticar
+come down:reprobar,descender,bajar,caer,precipitar
+breathing in:aspiración,inspiración
+give away:delatar,traicionar,declarar,manifestar,revelar,dar,donar,regalar,entregar
+horse around:hacer_el_tonto,tontear
+fool around:hacer_el_tonto,tontear
+sleeping around:promiscuidad,sexo_con_cualquiera
+root on:activar,animar,dar_ánimo,estimular,exhortar,incitar,motivar
+cheer up:alegrar,animar,divertir
+talk down:rebajar
+call out:retar,exclamar
+tip off:avisar
+feed back:facilitar,proporcionar
+look up:consultar
+put forward:exponer,proponer,afirmar,decir,declarar,presentar,designar,nominar,agitar,conjurar,despertar,evocar,invitar,invocar
+report out:informar
+swear off:jurar_renunciar_a
+tie down:atar,sujetar
+let off:excusar,eximir,liberar
+stick up:convencer,asaltar
+rub up:repaso
+sound off:lamentar,quejarse,opinar
+cry out:exclamar
+shout out:gritar,llamar
+pipe up:chillar,gritar
+throw in:interponer,abandonar,dejar,desistir,rendir,retirarse,tirar_el_toalla,añadir
 point out:señalar,distinguir,protestar,apuntar,comentar,hacer_notar,indicar,notar,observar
+left over:restante
+clue in:dar_pista
+let on:declarar,manifestar,revelar
+bring out:sacar,revelar,lanzar,declarar,manifestar,publicar,coger,desvelar,producir
+sell out:cantar,vender,liquidar
+roll off:recitar
+sum up:sumar,condensar,resumir
+add up:sumar
+flesh out:exponer,cebar
+clock in:marcar,picar
+punch in:marcar,picar
+clock on:marcar,picar
+pass around:difundir,distribuir,repartir
+trump out:aclamar
+sound out:articular,hablar,pronunciar
+put down:registrar,consignar,anotar,apuntar,asentar,destruir,matar,dejar,descargar,colocar,tumbar
+spell out:explicitar
+point up:acentuar,apuntar,enfatizar,incidir
+swear in:hacer_jurar
+write down:anotar,apuntar,asentar,registrar
+set down:anotar,apuntar,asentar,registrar,dejar,descargar,colocar
+dash down:anotar_apresuradamente
+dash off:anotar_apresuradamente
+fix up:arreglar,fijar,preparar,conseguir,proveer
+firm up:reforzar
 bring up:mencionar,sacar,advertir,aludir,citar,mentar,nombrar,referir,plantear,agitar,conjurar,despertar,evocar,exponer
+bring forward:evocar,poner_en_consideración
+slip in:colar,incluir,insertar,meter
+sneak in:colar,incluir,insertar,meter
+drag up:reprochar
+toss in:remarcar
+speak up:hablar,opinar
+speak out:opinar
+close up:callar,cerrar,clausurar
 shut up:callar,encerrar
+belt up:callar
+button up:callar
+mouth off:charlar
+rabbit on:charlar
+send off:enviar,remitir,llevarse,mandar,proyectar,despachar,enviar_ser
+time out:descanso,pausa,respiro
+come over:llegar
+hammer out:discutir_a_fondo,negociar
+write out:redactar,cancelar,emitir,extender
+run off:escapar,imprimir,alejar,correr_libre,derrochar
+drop out:abandonar,dejar,desistir,rendir,retirarse,tirar_el_toalla
+face off:sacar
+bully off:sacar
+fight back:oponerse,defender,derrotar,enfrentar,luchar,pelear
+fight down:defender,derrotar,enfrentar,luchar,oponerse,pelear
+count out:descartar
+beat out:aplastar,bombardear,dar_uno_paliza,derrotar,ganar,vencer,dar_golpe,golpear_al_ritmo
+rack up:arrasar,azotar,derrotar,destruir,vencer,anotar,marcar
+pull ahead:adelantar,avanzar
+get ahead:adelantar,avanzar
+win back:recuperar
+fall back:abandonar,perder,replegar,retirarse,retroceder
+hold off:resistir,esperar
+set on:asaltar,atacar
+bear down:cargar,pujar,subyugar,versar
+seal off:bloquear,cerrar
+block off:bloquear,cortar,cerrar
+look out:vigilar,proteger
+bringing up:educación
+ward off:detener,proteger,alejar,atajar,desviar,esquivar,evitar,obviar,prohibir
+hold back:contener,esconder,ocultar,tapar,retener,esperar
+loose off:disparar
+gun down:abatir,derribar
+bet on:arriesgar,aventurar,invertir
+double up:doblar,apostar,doblar_el_apuesta,doblarse_sobre_él
+hunt down:cazar
+track down:cazar
+pay back:coger,pagar,pillar,premiar
+pay off:liquidar,pagar,compensar,coger,pillar,extinguir
+eat up:disminuir,reducir,enterrar
+use up:disminuir,reducir,llevar
+run through:disminuir,reducir,examinar,repasar
+work through:examinar,repasar
+wash down:regar
+wolf down:devorar
+lap up:lamer
+sleep in:ser_interno
+dish out:servir,adjudicar,asignar,distribuir,repartir
+dish up:servir
+keep off:evitar
+try out:probar,catar,degustar,ensayar,examinar
+fool away:derrochar,disipar,malgastar
+suck in:chupar,absorber,tragar
+fire up:prender,encender
+trip out:colocar,drogar
+turn on:encender,excitar,colocar,drogar,conectar,calentar,determinar_el_sexo,prender,revolver,desplegar,depender,recaer
+closing off:aislamiento
+toss off:acabarse,beber,meter,servir,terminar
+bolt down:acabarse,beber,meter,servir,terminar
+belt down:acabarse,beber,meter,servir,terminar
+pour down:acabarse,beber,meter,servir,terminar
+drink down:acabarse,beber,meter,servir,terminar
+burn off:agotar,consumir,quemar
+burn up:agotar,consumir,quemar
+spread over:cubrir
+gather in:doblar,guardar,recoger
+shore up:apoyar,apuntalar
+egg on:incitar
+calling together:convocatoria
+paying back:contraataque,revancha
 run into:topar,encontrar,chocar,colisionar,golpear,golpear_contra,conocer,tropezar
+push down:derribar,tumbar
+rub down:corroer,desgastar,gastar,raer
+rub off:corroer,desgastar,gastar,raer
+wear off:desgastar,gastar
+strike down:derribar,cancelar,derogar
+chip off:picar
+break away:picar,abandonar
+brush on:pintar,untar
+fold up:doblar,plegar
+force out:arrancar,sacar,expulsar,excluir,empujar,dar_aviso,dejar_cesante,despachar,despedir,echar,poder
+chain up:encadenar
+blow off:arrebatar
+couple on:acoplar
+couple up:acoplar
+put back:devolver,reponer
+scratch up:rascar
+dig out:sacar
+do in:liquidar
+tag on:añadir
 hang on:esperar,aguantar,momento,añadir
+pin up:prender
+lock in:encerrar
+lock away:encerrar
+shut away:encerrar
+lock up:encerrar,cerrar
+stick on:pegar
+slap on:echar,tirar
+slam on:echar,tirar
+kick back:retroceder
+pull together:ensamblar,juntar,ordenar,recoger,recolectar,reunir
+come up:conseguir,ascender,aparecer,salir,surgir,concentrar,juntar,reunir,unir,sacar_a_relucir,llegar,venir,subir,elevar
+round up:reunir
+pull in:coleccionar,meter,atraer,arribar,entrar,hacer_su_llegada,ingresar,llegar,ganar
+beat up:conseguir,obtener,reclutar,golpear,pegar
+drum up:conseguir,obtener,reclutar
 mess up:arruinar,estropear,fastidiar,arrugar,perturbar,trastornar
+pack together:comprimir
+roll out:extender,enderezar,estirar
+work over:golpear,pegar
+raise up:agitar,remover
+plug in:conectar,enchufar
+stop up:tapar
+sleep together:joder
+spirit away:hacer_desaparecer
+spirit off:hacer_desaparecer
+send out:enviar,mandar,remitir
+mail out:enviar_por_correo,enviar_por_correspondencia
+swear out:citar,notificar,procesar
+cart off:despachar_en_vehículo,transportar
+cart away:despachar_en_vehículo,transportar
+haul off:despachar_en_vehículo,transportar
+haul away:despachar_en_vehículo,transportar
+separate out:colar
+filter out:colar
+soft on:loco
+butt on:bordear
+chuck out:echar,arrojar,descartar,desechar,deshacer,expulsar,olvidar,tirar
+boot out:echar,expulsar
+lay over:superponer,detenerse
+ask in:invitar
+throw together:mezclar,revolver
+shut off:cerrar,cortar
+close off:cerrar,cortar
+block out:cubrir,proteger
+block up:bloquear
+load down:cargar,empacar
+bunch up:agrupar,amontonar,envolver
+bundle up:enrollar,hacer_uno_bulto,hacer_uno_manojo
+weight down:asignar_uno_peso,cargar
+bomb up:cargar_con_bomba
+load up:cargar,montar
+place down:colocar
+pile up:amontonar,acumular,juntar,recoger
+stack up:amontonar
+draw in:atraer,arribar,entrar,hacer_su_llegada,ingresar,llegar
+switch on:conectar,encender
+switch off:apagar
+cast off:arrojar,dejar_caer,despojar,librar_de,mudar,quitar_de_encima,sacudir_algo,tirar,vaciar
+shake off:tirar,arrojar,dejar_caer,despojar,librar_de,mudar,quitar_de_encima,sacudir_algo,vaciar,deshacer,escapar,sacudir
+throw off:tirar,arrojar,dejar_caer,despojar,librar_de,mudar,quitar_de_encima,sacudir_algo,vaciar,deshacer,escapar,sacudir
+throw away:arrojar,tirar,dejar_caer,despojar,librar_de,mudar,quitar_de_encima,sacudir_algo,vaciar,descartar,desechar,deshacer,echar,expulsar
+suck up:absorber
+rub out:borrar
+score out:borrar
+scratch out:eliminar,suprimir
+break apart:estrellar,separar,terminar
+bust up:arruinar,desintegrar,destrozar,destruir
+smash up:destrozar,quebrar
+root out:extraer,sacar,exterminar
+press down:presionar
+spread out:extender,abrir,desplegar,difundir,diseminar,esparcir,tender
+swallow up:enterrar
+frame in:bordear,enmarcar
+close in:encerrar,rodear
+shut in:encerrar,rodear
+rope off:rodear
+pull off:arrancar,jalar,pelar,sacar,lograr
+pick off:arrancar,jalar,pelar,sacar
+drag down:versar
+weigh down:versar
+make over:rehacer
+sweep away:barrer,borrar
+think up:elaborar,pensar_en,soñar
+dream up:elaborar,pensar_en,soñar
+cook up:inventar
+trump up:maquinar,tramar
+carry through:completar
+phase in:introducir_por_etapa
+phase out:acabar_por_etapa
+spark off:desencadenar,provocar
+trigger off:desencadenar,provocar
+touch off:desencadenar,provocar
+bring on:inducir,provocar,lanzar,producir,sacar
+kick up:armar_jaleo,evocar,inspirar,ocasionar,provocar
+start up:comenzar,embarcar_en,empezar,arrancar,encender,poner_en_marcha
+put together:armar,juntar,montar
+mix up:confundir,desconcertar,mezclar
+closed in:cerrar
+tear down:arrasar
+whip up:improvisar
+work on:procesar,trabajar,transformar
+squeeze out:expulsar,sacar,extraer,excluir,recortar
+act out:reconstruir
+play along:acompañar,seguir_el_corriente
+sing along:cantar_en_conjunto
+grind out:reproducir
+write up:redactar,artículo,crónica,historia,relación,relato,reportaje
+charge up:excitar,revolver
+hype up:picar,pinchar
+eat on:consumir
+sweep off:barrer
+hold over:infundir_miedo,reservar,aplazar
+scare off:asustar,espantar
+scare away:asustar,espantar
+pissed off:molesto
+buck up:animar
+ball over:aturdir,chocar
+shout down:callar_a_grito
+cast down:abatir,deprimir,espantar
+drive up:rodar
+stick around:permanecer
+cut away:cortar
+flag down:hacer_detener,hacer_parar
+stop over:detenerse,parar
+bump around:conmocionar,sacudir
+bob around:desplazar_sin_sentido
+push out:echar_ser,lanzar_ser,sacar
+thrust out:echar_ser,lanzar_ser,sacar
+push away:apartar,sacar
+tap out:dar_golpe,golpear_al_ritmo
+jazz around:ir_de_fiesta,vagar
+cant over:inclinar
+bound off:brincar,desplazar_saltar
 call off:cancelar,suspender,llamar
+tip over:invertir,revolver,volcar
+move around:doblar,girar
+knock over:invertir,revolver,volcar
+bowl over:invertir,revolver,volcar
+walk around:deambular,caminar_alrededor,dar_el_vuelta,pasear
+cut through:atravesar,cruzar
+pass through:transitar
+move through:transitar
+file out:salir_en_fila
+hop on:montar
+mount up:montar
+jump on:montar
+climb on:montar
+hop out:bajar,saltar_ser
+fly on:continuar_en_vuelo,seguir_volar
+bundle off:despachar
+move up:ascender,subir
+let down:bajar
+lift up:recoger
+gather up:recoger,buscar
+drive in:llegar_en_coche
+shoot down:derribar,arrancar,cargar,despedir,disparar,sacudir,echar_a_perder,echar_abajo,frustrar,vencer,votar_en_contra
+rear back:alzar
+pull up:enderezar,erguir,pararse
+lie down:acostar,tender,tumbar,yacer
+drop down:caer,dejar_caer,hundir
+even up:cuadrar
+fall in:caer,ceder,colapsar,derrumbar,irse_a_pique,romper,formar,incorporar,unir
+cave in:caer,ceder,colapsar,derrumbar,irse_a_pique,romper
+bent on:decidir
+travel along:seguir
+set ahead:adelantar
+thrust ahead:irrumpir
+push forward:irrumpir
+chase away:alejar
+drive away:alejar
+drive off:alejar
+max out:llegar_al_tope,topar
+flood in:inundar
+walk off:irse,marcharse,llevarse
+walk away:irse,marcharse
+carry over:aplazar,trasladar,reservar
+carry forward:aplazar
+crowd out:excluir
+lift off:despegar,levantar_vuelo
+move in:arribar,entrar,hacer_su_llegada,ingresar,llegar
+hard up:pobre
+crowd together:meter
+send around:hacer_circular
+wheel around:girar,empujar,pasear
+spin around:girar
+cycle on:comenzar_uno_ciclo
+travel by:dejar_atrás,pasar
+come together:cubrir,juntar
+drive around:conducir
+rush off:salir_disparar
+rush away:salir_disparar
+fan out:desplegar,difundir,diseminar,esparcir
+double over:doblar,doblarse_sobre_él
+pour out:echar,decantar,servir,verter
+slip by:deslizar,esfumar,pasar,seguir,transcurrir
+slip away:deslizar,esfumar,pasar,seguir,transcurrir
+slide by:deslizar,esfumar,pasar,seguir,transcurrir
+take back:devolver,llevar_de_regreso,regresar,traer_de_regreso,recuperar
+bring in:introducir,presentar,traer,traspasar,alcanzar,ganar
+bug out:resaltar,salir,saltar,sobresalir
+sleep around:acostarse_con_cualquiera,ser_promiscuo
+smell out:oler
+nose out:oler
+turned on:caliente
+show off:presumir
+hide out:esconder,tapar
+hold in:esconder,ocultar,tapar,controlar,cercar,encerrar
+watch out:vigilar
+glance over:explorar,hurgar
+film over:velar
+beat down:pegar
+listen in:escuchar,escuchar_a_esconder
+gross out:rechazar
+cough up:escupir,soltar,soltar_pasta
+spit up:escupir,soltar,soltar_pasta
+hand out:distribuir,entregar,pasar,repartir
+pass out:distribuir,entregar,pasar,repartir
+rent out:alquilar
+farm out:alquilar
+keep back:retener
 take over:control,relevar,mando,encargar,asumir,absorber,aceptar,adoptar,tomar
+toss out:arrojar,descartar,desechar,deshacer,echar,expulsar,olvidar,tirar
+toss away:arrojar,descartar,desechar,deshacer,echar,expulsar,olvidar,tirar
+cast aside:arrojar,descartar,desechar,deshacer,echar,expulsar,olvidar,tirar
+cast out:arrojar,descartar,desechar,deshacer,echar,expulsar,olvidar,tirar
+cast away:arrojar,descartar,desechar,deshacer,echar,expulsar,olvidar,tirar
+hand down:dejar,heredar,legar,transmitir
+pass up:declinar,denegar,rechazar
+sell up:liquidar
+log in:entrar
+log on:entrar
+log out:salir
+log off:salir
+pay up:pagar
+default on:atrasar
+cash in:cambiar,cobrar
+trade in:entregar_a_cambio
+pension off:jubilar
+lay aside:ahorrar
+save up:ahorrar
+play out:acabar,agotar,cansar,gastar
+lay in:acumular,almacenar
+salt away:acumular,almacenar
+stack away:acumular,almacenar
+buy off:liquidar,pagar
+chance on:dar_con,descubrir,encontrar,hallar,lograr
+sleep off:dormir
+sack up:despedir,ganar_neto,liquidar
+hand over:entregar,librar
+fork over:entregar,librar
+fork out:entregar,librar
+fork up:entregar,librar
+shell out:adjudicar,asignar,distribuir,repartir
+deal out:adjudicar,asignar,distribuir,repartir
+snap up:arrebatar,coger
+lay away:acumular,amontonar
+chip in:aportar,contribuir
+kick in:aportar,contribuir
+draw off:quitar,retirar,sacar
+smooth out:arreglar
+mark up:incrementar
+mark down:rebajar
+buy in:proveer
+stock up:proveer
+sign away:traspasar
+sign over:traspasar
+bow out:retirarse,retirarse_dignamente
+step down:dejar,renunciar
+ask over:invitar
+step in:delegar,ofrecer,subrogar,sustituir
+kick off:empezar,inaugurar
+vote in:votar
+drum out:expulsar
+kick out:expulsar
+send away:echar,dar_aviso,dejar_cesante,despachar,despedir,poder,largar
 lay off:despedir,dejar,cesar,parar,terminar
+move out:quitar,retirar,sacar
+sign on:contratar
 sign up:apuntar,inscribir,contratar
+walk out:abandonar_el_trabajo,declarar_en_huelga,estar_en_huelga
+plug away:trabajar_duramente
+get together:reunir,colaborar,incorporar,unir,encontrar,agrupar,congregar,juntar,encuentro,reunión
+bottle up:reprimir
+close down:cerrar,clausurar
+split up:distanciar,separarse,dividir,partir,repartir,separar
+keep out:excluir,privar
+shut out:excluir,privar
+lock out:cerrar_el_puerta
+let in:admitir,incluir,integrar
+set back:frenar,retrasar,aplazar
+head off:alejar,atajar,desviar,detener,esquivar,evitar,obviar,prohibir
+vote down:votar_en_contra,voltear_el_pulgar,echar_a_perder,echar_abajo,frustrar,vencer
+vote out:echar_a_perder,echar_abajo,frustrar,vencer,votar_en_contra
+bump off:asesinar,borrar,cargar,despachar,echarse,eliminar,matar_violentamente,quitar_de_enmedio
 ask out:invitar,salir,citar,invitar_a_salir,sacar_a_pasear
+invite out:citar,invitar,invitar_a_salir,sacar_a_pasear
+drop in:pasar
+allow in:admitir
+do by:tratar
+breeze through:pasar_sin_dificultad,ser_campeón
+sweep through:pasar_sin_dificultad,ser_campeón
+sail through:pasar_sin_dificultad,ser_campeón
+bring off:lograr
+carry off:lograr
+luck out:acertar,tener_suerte
+ball up:arruinar
+fuck up:arruinar
+grow up:crecer,madurar
+wait on:asistir,atender,cuidar,servir
+back up:apoyar,respaldar,retroceder
+rip off:estafar
+rain out:suspender_por_lluvia
+sit in:asistir_de_oyente
+live down:deshacer,olvidar
+live on:durar,perdurar,persistir,sobrevivir
+last out:aguantar,mantener,perdurar,resistir,sobrevivir
+ride out:aguantar,mantener,perdurar,resistir,sobrevivir
+pull through:sobrevivir,superar
+bridge over:conectar
+bob up:aparecer,despertar,emerger,surgir
+well up:brotar
+stand by:apoyar,esperar
+stick by:apoyar
+put over:aplazar
+lodge in:residir,vivir
+live together:convivir
+sleep over:pasar_el_noche,quedarse_a_dormir
+stay over:pasar_el_noche,quedarse_a_dormir
+lie in:consistir,residir,yacer
+camp out:acampar
+stand back:apartar,atrás,alejarse,mantener_distancia,mantener_alejado
+stay away:alejarse,mantener_distancia,mantener_alejado
+bear out:confirmar,corroborar,sostener,sustentar
+rest on:descansar
+build on:descansar
+rely on:depender
+leap out:destacar
+jump out:destacar
+focus on:centrar,concentrar,enfocar
+center on:centrar,concentrar,enfocar
+concentrate on:centrar,concentrar,enfocar
+run on:continuar,seguir
+fit in:encajar
+drag on:alargar,arrastrar
+drag out:alargar,arrastrar
+rail in:cercar
+push up:empujar
+stay on:permanecer,seguir
+head up:encabezar
+rain down:llover,precipitar
+shower down:llover_profusamente
+way out:salida
+water back:calentador_de_chimenea
 freak out:asustar,flipar,entrar,alucinar,desorientación,pérdida_del_autocontrol
+dressing down:bronca,golpiza,regaño,reprobación,tirón_de_oreja
+blowing up:bronca,explosión,llamada_de_atención
+pointing out:indicación
+falling out:ruptura
+coming back:regreso,vuelta
+eating away:erosión
+wearing away:erosión
+falling off:caída
 figure _ out:averiguar,entender,descubrir,resolver,saber,pensar
 hang out:quedar,pasar,salir
 big deal:importar,importante,cosa,tanto
@@ -389,6 +1308,11 @@ would have:haber
 should have:deber,haber
 could have:poder,haber
 must have:deber
+back off:apartar,retroceder,alejar
+sit back:relajar,recostar
+chill out:relajar,calmar,tranquilizar
+listen up:escuchar,atención
+hurry up:prisa,apurar
 get:coger,llegar,alcanzar,conseguir,recibir,obtener,adquirir,hacer,capturar,lograr,tener,engendrar,sufrir,contraer
 new:nuevo,novedoso,contemporáneo,moderno,temprano,fresco,novel
 people:pueblo,poblar,gente,persona,masa,multitud
@@ -2423,7 +3347,7 @@ andrew:andrew,andrés,santo_andrés,santo_andrés_apóstol
 assume:asumir,suponer,tomar,adquirir,presumir,adoptar,fingir,hacer,simular,aceptar
 bbc:bbc
 bottle:botella,embotellar,bote
-bunch:puñado,ramo,agrupar,envolver,conjunto,cuadrilla,montón,totalidad,panda,pandilla
+bunch:puñado,agrupar,montón,amontonar,grupo,ramo,envolver,conjunto,cuadrilla,totalidad,panda,pandilla
 category:categoría,clase,familia
 chat:charla,charlar,chat,plática
 cheese:queso,dejar
@@ -14559,9 +15483,11 @@ abrevadero:0:
 abreviación:0:
 abreviatura:11:s
 abridor:0:
+abrigar:6:
 abrigo:6:s
 abril:0:
 abrir:2:ierto,ierta,re,rió,ren,ra,riendo,rieron,rí,ran,rirá,rimos,res,ría,riera,rirlo,rirán,rirle,riría,rirla,rían,rirme,rirnos,rirte,riste,rieran,rirlos,ramos,rís,riremos,rirles,riré,rid,rirlas,rirían
+abrirse:4:éndose
 abrumador:9:a,as
 abrumar:6:do,da,,dos
 abruptamente:0:
@@ -14603,6 +15529,7 @@ academia:8:s
 académicamente:0:
 académico:8:os,a,as
 acaecer:5:idos,ido,ida
+acalorar:7:da,do
 acampada:0:
 acampar:6:ndo,do,ron,dos
 acantilado:10:s
@@ -14885,6 +15812,7 @@ afueras:0:
 afán:0:
 afín:0:
 agachar:5:a,ado,ó,ada
+agacharse:0:
 agalla:6:s
 agarrada:0:
 agarrar:2:arra,arró,arro,arran,arren,arré,arrando,arraron,arras,arramos,arraba,arrarse,arraste,arrarlo,arrate,arrarme,arrarte,árrate,arrarla,arrándose,arraban,arrarle
@@ -14895,6 +15823,7 @@ agenda:6:s
 agente:6:s
 agigantar:8:dos
 agilidad:0:
+agilizar:0:
 agitación:7:ones
 agitar:4:ado,ada,a,ando,ados,an,ó,e,adas,aba
 aglomerado:0:
@@ -14956,6 +15885,7 @@ ahora:0:
 ahorcar:5:ó
 ahorrar:5:a,ado,ando,an,as,e,arse,amos,ará,arte,ó,aría,en,arnos,é,arme
 ahorro:6:s
+ahuyentar:8:
 ahí:0:
 ahínco:0:
 aidan:0:
@@ -15853,6 +16783,7 @@ atribuir:6:ye,yen,ido,yó,ida,idas,idos,irse,yeron,ía,yendo,irle,ían
 atributo:8:s
 atrincherar:10:do
 atrio:0:
+atropellar:8:ado,ó,a,ada,an,ados,aron
 atroz:4:ces
 atrás:0:
 atuendo:7:s
@@ -16457,6 +17388,7 @@ broma:5:s
 bromear:5:ando,a,ó,aba,an,o
 bromista:0:
 bromo:0:
+bronca:6:s
 bronce:6:s
 bronceado:0:
 broncear:7:da
@@ -16605,6 +17537,7 @@ cable:5:s
 cableado:0:
 cabo:4:s
 cabra:5:s
+cabrear:6:do,da,,dos
 cacahuete:9:s
 cacao:0:
 cacerola:8:s
@@ -17902,6 +18835,7 @@ convertir:4:irtió,ierte,ertido,ierten,irtieron,irtiendo,ierta,ertirá,ertiría,
 convexo:6:a
 convicción:8:ones
 convincente:11:s
+convivir:6:en,e,iendo,ido,ió
 convocar:5:cado,ca,có,cada,cados,can,cadas,cando,caron,que,cará,camos,caba,co,quen,cara
 convocatoria:12:s
 convoy:0:
@@ -17984,6 +18918,7 @@ corrida:7:s
 corriente:9:s
 corro:0:
 corroborar:8:a,ado,an,ó
+corroer:6:
 corromper:7:ido,e,en,ida,idos
 corrosivo:0:
 corrosión:0:
@@ -18668,6 +19603,7 @@ desenfadar:9:do
 desengaño:0:
 desenmascarar:0:
 desenredar:0:
+desenterrar:0:
 desenvolver:6:uelve,olverse,uelven
 desenvolvimiento:0:
 deseo:5:s
@@ -18716,6 +19652,7 @@ desmayo:7:s
 desmentir:4:iente,intió,ienten,intiendo
 desmilitarizar:13:da
 desmond:0:
+desmontar:8:,ndo,do
 desmoronar:9:,rse
 desmán:4:anes
 desnivelar:8:es
@@ -19408,6 +20345,7 @@ embajador:9:es,a
 embalaje:8:s
 embalar:0:
 embalse:7:s
+embarazada:10:s
 embarazar:8:do,
 embarazo:8:s
 embarazoso:9:a
@@ -19580,6 +20518,7 @@ engañar:5:ado,a,an,ando,ados,ó,ada,as,aron,en,e,es,arnos,emos,aba,arse,arme,ar
 engaño:6:s
 engañoso:7:a,as,os
 engendrar:7:a,ado,ó
+engordar:7:,ndo,n,do
 engranaje:9:s
 engrosamiento:0:
 enhorabuena:0:
@@ -20135,6 +21074,7 @@ exasperar:8:do
 excarcelación:0:
 excavación:8:ones
 excavadora:10:s
+excavar:6:do
 excedente:9:s
 exceder:5:e,en,a,ido,ió,an,iendo,erse
 excelencia:10:s
@@ -20205,6 +21145,7 @@ expirar:5:a,ado,ó
 explicación:9:ones
 explicar:4:ica,icó,ican,icado,ico,ique,icando,icarle,icaba,icarlo,icaron,icarme,icas,iqué,icarte,icaría,icarles,icamos,iquen,icarse,icada,ícame,icame,icarnos,icará,icara,icaré,icaban,icadas,icados,iques,icaremos,icándole,icárselo,icaste,icarán
 explicativo:10:os,a,as
+explicitar:9:
 exploración:9:ones
 explorador:10:es,a
 explorar:6:a,ando,ado,an,ó,e,ados,amos,adas
@@ -20367,6 +21308,7 @@ febrero:0:
 fecha:5:s
 fechar:5:do,da,dos
 fecundación:0:
+fecundar:7:
 fecundidad:0:
 federación:8:ones
 federal:7:es
@@ -20993,6 +21935,7 @@ golpe:5:s
 golpeador:0:
 golpear:5:ó,a,ado,ando,aron,an,ada,aba,ados,e,arlo,aban,ara,adas,arme,en,as,arse,arla,arte,arlos
 golpecito:9:s
+golpiza:0:
 goma:4:s
 gomar:3:es
 gong:0:
@@ -21681,6 +22624,7 @@ improbable:10:s
 impronta:0:
 improperio:10:s
 impropio:7:a
+improvisar:9:do,da,dos,das,ndo,
 improviso:0:
 imprudente:10:s
 impuesto:8:s
@@ -21724,6 +22668,7 @@ incesto:0:
 incidencia:10:s
 incidental:0:
 incidente:9:s
+incidir:5:e,en,iendo,ido
 incienso:0:
 incierto:7:a,os,as
 incinerar:8:do,dos
@@ -23186,6 +24131,7 @@ marcelo:0:
 march:0:
 marcha:6:s
 marchar:5:ó,an,ando,aron,ado,e,aba,o,aban,en,arme,é,ara,ará,arán,arte,aría,aremos,aste
+marcharse:0:
 marchitar:8:,s
 marcia:0:
 marcial:7:es
@@ -23842,6 +24788,7 @@ muir:3:
 mujer:5:es
 mujercita:0:
 muller:0:
+mullir:4:en
 mulo:3:a,as
 multa:5:s
 multar:5:do,n,dos
@@ -24698,6 +25645,7 @@ pasillo:7:s
 pasito:6:s
 pasivo:6:s
 pasión:4:ones
+pasmado:0:
 pasmoso:6:a
 paso:4:s
 pasta:5:s
@@ -25460,6 +26408,7 @@ previo:5:a,os,as
 previsible:10:s
 previsión:7:ones
 preámbulo:9:s
+preñar:5:da
 prima:5:s
 primar:4:e,ado
 primariamente:0:
@@ -25572,6 +26521,8 @@ prometer:4:eto,etió,ete,eten,etieron,etí,etiendo,etía,etiste,etemos,etes,etim
 prometido:8:a,os,as
 prominencia:0:
 prominente:10:s
+promiscuidad:0:
+promiscuo:0:
 promocional:11:es
 promocionar:9:ando,a,ado,an,ó,arse,arlo,ada
 promoción:7:ones
@@ -25873,6 +26824,7 @@ rafael:0:
 rahul:0:
 raja:4:s
 raleigh:0:
+ralentizar:9:
 rallar:5:do
 rally:0:
 ralph:0:
@@ -25970,6 +26922,7 @@ rebelde:7:s
 rebelión:6:ones
 rebotar:5:a,an,ó,ando
 rebote:6:s
+rebuscar:7:do,ndo
 recabar:6:ndo
 recaer:4:e,yó,en,ído,iga,ía,erá
 recambio:8:s
@@ -26041,6 +26994,7 @@ recorrer:6:e,iendo,ió,en,ieron,ía,ida,í,ían,imos,erá,a,emos,idas,o
 recorrido:9:s
 recortar:6:ado,a,ando,ada,an,ó,adas,ados
 recorte:7:s
+recostar:7:do,da
 recoveco:8:s
 recreación:8:ones
 recrear:6:,ndo,do,n
@@ -26136,6 +27090,7 @@ regateo:0:
 regazo:0:
 regañadiente:12:s
 regañar:6:,do
+regaño:0:
 regencia:0:
 regeneración:0:
 regenerar:8:rse,
@@ -26265,6 +27220,7 @@ renuncia:8:s
 renunciar:7:ó,ado,e,ando,o,aron,an,en,é,ara,aría,aba,es,ará,amos
 reordenación:0:
 reorganización:0:
+reorganizar:10:
 reparación:8:ones
 reparar:5:ado,a,ando,an,e,ó,arlo,ados,arla,amos,en
 reparo:6:s
@@ -26273,11 +27229,13 @@ repartidor:10:es
 repartir:6:e,idos,iendo,en,ido,idas,ieron,ió,ida,irse,ían,ía,a,an,imos
 reparto:7:s
 repasar:6:,ndo,mos,do
+repaso:0:
 repeler:6:,n
 repente:0:
 repentinamente:0:
 repentino:8:a,os,as
 repercusión:9:ones
+repercutir:8:e,en,ió
 repertorio:10:s
 repetición:8:ones
 repetidamente:0:
@@ -26308,6 +27266,9 @@ representativo:13:a,os,as
 represión:7:ones
 reprimenda:0:
 reprimir:6:ido,e,ida,idos,iendo,en,ió,idas
+reprobación:0:
+reprobar:4:ueba,obó
+reprochar:7:a,ó
 reproducción:10:ones
 reproducir:7:ce,cen,cido,ciendo,cida,jo,cimos,cidos,cidas,zca,zcan,cirlo,zco
 reproducirse:0:
@@ -26445,6 +27406,7 @@ reunión:5:ones
 reuters:0:
 reutilizable:12:s
 reutilización:0:
+revancha:0:
 revelación:8:ones
 revelador:9:a,es,as
 revelar:5:a,ó,an,ado,aron,ando,ada,e,aba,ará,adas,arse,aría,ara,en,o,aban,arán,amos
@@ -26856,6 +27818,7 @@ sebastiar:8:n
 secador:0:
 secadora:0:
 secar:2:cas,que,can,cando,có,quen
+secarse:0:
 sección:5:ones
 secesión:0:
 seco:3:a,os
@@ -26888,6 +27851,7 @@ seducción:0:
 seducir:4:ce,cido,jo,cen,ciendo
 seductor:8:a,es
 sedán:0:
+segar:4:
 segmentación:0:
 segmento:8:s
 segregación:0:
@@ -27093,6 +28057,7 @@ silas:0:
 silbar:5:ndo
 silbato:7:s
 silbido:7:s
+silenciar:8:do,da,,dos
 silencio:8:s
 silenciosamente:0:
 silencioso:9:a,os,as
@@ -27234,6 +28199,7 @@ sodio:0:
 sofia:0:
 sofisticación:0:
 sofisticar:9:do,da,dos,das
+sofocar:6:do,da
 software:8:s
 sofá:4:s
 sofía:0:
@@ -27385,6 +28351,7 @@ subida:6:s
 subir:1:ube,ubió,ubiendo,ubido,uben,uba,ubieron,ubo,uban,ubí,ubimos,ubía,ubirse,ubes,ubas,ubirá,ubirlo,ubiré,ubirme,ubiera,ubidos,ubiste,ubían,ubirla,ubirán,ubirte,ubiría,ubís,ubamos,ubiremos,ubirlas,ubirle,ubieran,ubirlos,úbete
 subjetivo:8:a,as,os
 sublevación:9:ones
+sublevar:7:dos,do
 sublime:7:s
 submarino:8:os,a,as
 submundo:0:
@@ -27409,6 +28376,7 @@ subvención:8:ones
 subversivo:9:os,a,as
 subvertir:0:
 subyacente:10:s
+subyugar:0:
 succionar:0:
 succión:0:
 suceder:5:e,ió,iendo,a,en,ieron,erá,ía,iera,ería,an,ían,erle,erán
@@ -27866,6 +28834,7 @@ timón:0:
 tina:0:
 tinción:0:
 tinglado:0:
+tiniebla:8:s
 tino:0:
 tinte:5:s
 tinto:4:a,os
@@ -27932,6 +28901,7 @@ tonto:4:a,os,as
 tony:0:
 top:3:s
 topar:3:ado,a,é,ó,amos,arse,aron,an,as
+tope:4:s
 topo:4:s
 topografía:0:
 topología:0:
@@ -28491,6 +29461,7 @@ vernáculo:8:a
 verona:0:
 veronica:0:
 verosímil:0:
+versar:5:,do
 versatilidad:0:
 versión:5:ones
 verso:5:s

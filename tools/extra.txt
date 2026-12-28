@@ -194,3 +194,24 @@ actually|en realidad
 answer|contestar,responder,respuesta
 quit|dejar,dimitir,renunciar
 miss|echar de menos,perder,señorita
+settle down|calmar,tranquilizar,sentar
+calm down|calmar,tranquilizar
+back off|apartar,retroceder,alejar
+back up|apoyar,retroceder,respaldar
+bunch|amontonar,agrupar,apiñar,montón,grupo,puñado
+bunch up|amontonar,agrupar,apiñar
+sit back|relajar,recostar
+stand by|esperar,apoyar
+stand back|apartar,atrás
+move over|apartar,mover
+line up|fila,alinear,cola
+chill out|relajar,calmar,tranquilizar
+grow up|madurar,crecer
+listen up|escuchar,atención
+hurry up|prisa,apurar
+speak up|hablar
+wrap up|terminar,acabar
+hold up|esperar,aguantar
+slow down|despacio,frenar,ralentizar
+loosen up|relajar,soltar
+cheer up|animar,alegrar
