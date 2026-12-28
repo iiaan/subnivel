@@ -1,0 +1,196 @@
+ring|sonar,timbre,anillo,llamar,tono
+rings|sonar,anillo,timbre
+ringing|sonar,timbre
+realize|dar cuenta,darse cuenta
+figure|entender,averiguar,calcular,suponer
+guy|tipo,hombre,chico,tío
+guys|chicos,tíos,muchachos
+kid|niño,chaval,hijo,crío,broma
+kidding|broma,bromear
+stuff|cosa,rollo,material
+mean|significar,querer decir,decir,referir
+talk|hablar,charla
+call|llamar,llamada,telefonear
+branch|sucursal,rama,delegación
+fire|despedir,fuego,incendio,disparar,echar
+fired|despedir,echar
+raise|aumento,subir,subida,levantar,criar
+left|dejar,irse,ir,marchar,salir,quedar,izquierda,izquierdo
+right|bien,derecha,derecho,razón,correcto,verdad,cierto
+fine|bien,vale,multa
+great|genial,estupendo,gran,grande
+cool|guay,genial,fresco,tranquilo
+sure|seguro,claro,seguramente
+actually|en realidad,realidad,realmente,hecho
+wait|esperar
+leave|irse,ir,dejar,salir,marchar,baja
+work|trabajar,trabajo,funcionar,empleo
+meeting|reunión,junta
+paper|papel,periódico,trabajo
+boss|jefe
+office|oficina,despacho
+manager|gerente,jefe,encargado,director
+sales|ventas,venta
+deal|trato,acuerdo,lidiar
+check|comprobar,mirar,revisar,cheque,cuenta
+hang|colgar,quedar,esperar
+date|cita,fecha,salir
+party|fiesta,partido
+funny|gracioso,divertido,raro
+weird|raro,extraño
+crazy|loco,locura
+stupid|estúpido,tonto,idiota
+awesome|genial,increíble,impresionante
+happen|pasar,ocurrir,suceder
+happened|pasar,ocurrir,suceder
+told|decir,contar
+said|decir
+got|tener,conseguir,recibir,coger,llegar
+knew|saber,conocer
+thought|pensar,creer,pensamiento,idea
+went|ir
+came|venir,llegar
+took|llevar,tomar,coger,quitar
+gave|dar
+made|hacer
+saw|ver,sierra
+felt|sentir,parecer
+kept|seguir,guardar,mantener
+brought|traer,llevar
+bought|comprar
+caught|pillar,coger,atrapar,sorprender
+taught|enseñar
+found|encontrar,descubrir
+lost|perder,perdido
+met|conocer,ver,quedar
+heard|oír,escuchar
+ran|correr,dirigir
+wrote|escribir
+spoke|hablar
+broke|romper,arruinado
+forgot|olvidar
+chose|elegir,escoger
+stole|robar
+threw|tirar,lanzar,arrojar
+spent|pasar,gastar
+meant|querer decir,significar,referir
+become|convertir,volver,hacer
+tomorrow|mañana
+tonight|esta noche,noche
+yesterday|ayer
+whole|todo,entero,completo
+already|ya
+still|todavía,aún,seguir
+anyway|en fin,bueno,modo
+maybe|quizá,quizás,igual,vez
+wrong|mal,equivocar,malo,equivocado,pasar
+sorry|sentir,perdón,lamentar,disculpar
+job|trabajo,empleo,puesto
+phone|teléfono,móvil,telefónico
+money|dinero,pasta
+sit|sentar
+stay|quedar,seguir
+show|enseñar,mostrar,programa,serie,espectáculo
+try|intentar,probar,tratar
+need|necesitar,necesidad,hacer falta,falta
+start|empezar,comenzar
+stop|parar,dejar,detener,basta
+door|puerta
+knock|llamar,golpe,golpear,tocar
+laugh|reír,risa
+laughs|risa,reír
+sigh|suspirar,suspiro
+sighs|suspirar,suspiro
+clear|claro,despejar,carraspear
+clears|carraspear,aclarar
+throat|garganta,carraspear
+figure out|averiguar,entender,descubrir,resolver,saber,pensar
+figure _ out|averiguar,entender,descubrir,resolver,saber,pensar
+find out|enterar,averiguar,descubrir,saber
+come on|vamos,venga,anda,vaya
+show up|aparecer,presentar,venir,llegar
+give up|rendir,dejar,renunciar,abandonar
+hang out|quedar,pasar,salir
+hang on|esperar,aguantar,momento
+hold on|esperar,aguantar,momento
+call off|cancelar,suspender
+big deal|importar,importante,cosa,tanto
+make up|inventar,reconciliar,compensar
+make _ up|inventar,compensar
+make out|enrollar,liar,besar
+make fun of|burlar,reír
+make sense|sentido
+make sure|asegurar
+take care of|encargar,cuidar,ocupar
+take over|control,relevar,mando,encargar
+take off|quitar,ir,despegar,largar
+turn out|resultar,salir
+turn down|rechazar,bajar
+turn _ down|rechazar,bajar
+break up|romper,cortar,dejar,separar
+break down|estropear,derrumbar,averiar
+get over|superar
+get along|llevar
+get rid of|deshacer,librar
+get fired|despedir,echar
+go ahead|adelante
+go through|pasar,revisar
+look for|buscar
+look into|investigar,mirar
+look after|cuidar
+run into|encontrar,topar
+run out of|quedar sin,agotar,acabar
+set up|montar,preparar,organizar,tender,configurar
+set _ up|montar,preparar,organizar,tender
+sign up|apuntar,inscribir
+work out|funcionar,entrenar,ejercicio,resolver
+mess up|estropear,fastidiar,arruinar
+mess _ up|estropear,fastidiar,arruinar
+screw up|cagar,fastidiar,arruinar
+freak out|asustar,flipar,entrar,alucinar
+freak _ out|asustar,flipar,alucinar
+calm down|calmar,tranquilizar
+shut up|callar
+end up|acabar,terminar
+point out|señalar
+bring up|mencionar,sacar
+bring _ up|mencionar,sacar
+pick up|recoger,coger
+pick _ up|recoger,coger
+drop off|dejar
+drop _ off|dejar
+lay off|despedir,dejar
+lay _ off|despedir,dejar
+laid off|despedir
+ask out|invitar,salir
+ask _ out|invitar,salir
+on purpose|propósito,adrede,queriendo
+by the way|cierto
+all of a sudden|repente,pronto
+in charge|cargo,mando,responsable
+never mind|importar,igual,olvidar
+supposed to|suponer
+i guess|suponer,creer
+deal with|lidiar,tratar,ocupar,encargar
+wake up|despertar
+get up|levantar
+sit down|sentar
+come back|volver,regresar
+at least|menos
+of course|supuesto,claro
+right now|ahora
+so far|ahora
+no longer|ya
+used to|soler,solía,antes
+have to|tener,deber
+has to|tener,deber
+had to|tener,deber
+would have|haber
+should have|deber,haber
+could have|poder,haber
+must have|deber
+finally|por fin,finalmente
+actually|en realidad
+answer|contestar,responder,respuesta
+quit|dejar,dimitir,renunciar
+miss|echar de menos,perder,señorita
