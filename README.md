@@ -10,3 +10,7 @@ Navegador para iPhone (iOS 18 o posterior) que abre Netflix con tu cuenta y pone
 
 ## Cambiar algo sin reinstalar
 Edita `App/overlay.js`, `App/compat.js` o `App/dict.txt`, ejecuta `python3 tools/manifest.py` y sube el cambio. La app lo coge al abrirse (el repositorio tiene que ser público). Solo hay que reinstalar si cambian los archivos `.swift`.
+
+## Traducción con IA (opcional)
+Ajustes → «Traducción con IA (Gemini)» → «Poner la clave». Cada persona usa la suya, de Google AI Studio; se guarda en el llavero del iPhone y no está en este repositorio.
+Con ella, los subtítulos del capítulo se envían a Google en bloques. Sin clave, sin internet o sin cupo se usa el traductor del iPhone.

@@ -75,6 +75,11 @@ struct PlayerWebView: UIViewRepresentable {
             case "copy": UIPasteboard.general.string = text; replyHandler(true, nil)
             case "ready": healthy = true; replyHandler(true, nil)
             case "home": web?.load(URLRequest(url: Self.home)); replyHandler(true, nil)
+            case "aiStatus": replyHandler(Gemini.key != nil, nil)
+            case "aiKey": Gemini.askKey { replyHandler($0, nil) }
+            case "ai":
+                let model = b["model"] as? String ?? ""
+                Task { let (out, err) = await Gemini.call(model: model, body: text); replyHandler(out, err) }
             case "compat": replyHandler(true, nil); parent.compat.toggle()
             default: replyHandler(nil, "Orden desconocida")
             }

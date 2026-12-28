@@ -1,10 +1,10 @@
 (() => {
 "use strict";
 if (window.__subnivel) return;
-const ask = (op, text = "") => webkit.messageHandlers.app.postMessage({ op, text });
+const ask = (op, text = "", more) => webkit.messageHandlers.app.postMessage({ op, text, ...more });
 
 /* ---------- Ajustes ---------- */
-const S = { lvl: 2, mode: "auto", big: false, box: false, fill: false, on: true, known: [] };
+const S = { lvl: 2, mode: "auto", big: false, box: false, fill: false, on: true, ai: true, known: [] };
 try { Object.assign(S, JSON.parse(localStorage.getItem("subnivel") || "{}")); } catch {}
 const save = () => { try { localStorage.setItem("subnivel", JSON.stringify(S)); } catch {} };
 
@@ -271,9 +271,11 @@ function analyse(text) {
     }
     return out;
   });
-  return { lines, units };
+  return { lines, units, key: text };
 }
 async function solve(a) {
+  const g = AI.get(a.key);
+  if (g) { regroup(a, g); choose(a); a.done = true; return a; }
   await Promise.all(a.units.map(async u => {
     if (!u.es && /\p{L}/u.test(u.src)) u.es = await trNames(u.src, u.cue);
     if (u.cue) u.parts[0].es = u.es || ""; else align(u.parts, u.es || "");
@@ -285,12 +287,35 @@ async function solve(a) {
 function choose(a) {
   for (const u of a.units) {
     const p = u.cue || !S.lvl ? [] : u.parts.filter(c => c.score && !c.label && !S.known.includes(c.k) && !/\(/.test(c.e?.es || ""));
-    u.full = !!u.es && p.some(c => !c.es);
+    u.full = !!u.es && (u.ai ? u.miss : p.some(c => !c.es));
     for (const c of u.parts) c.full = u.full;
   }
   for (const line of a.lines) {
     line.forEach(c => { c.show = !!c.cue && S.lvl > 0 && S.lvl < 3; });
     line.filter(c => c.score && c.es && !c.cue && !c.full && !S.known.includes(c.k)).sort((x, y) => y.score - x.score).slice(0, MAX[S.lvl]).forEach(c => c.show = true);
+  }
+}
+/* ---------- Traducción con IA (opcional) ---------- */
+// AI: texto del subtítulo → por cada parte { es, g: [[expresión, significado]] }. Lo rellena aiFill().
+const AI = new Map();
+function regroup(a, g) {
+  let n = 0;
+  for (const u of a.units) {
+    const d = u.es && u.cue ? null : g[n++]; if (d) u.es = d.es;
+    if (u.cue) { u.parts[0].es = u.es || ""; continue; }
+    u.ai = true; const gl = (d && d.g || []).map(([en, es]) => ({ w: en.split(/\s+/).map(norm).filter(Boolean), es })).filter(x => x.w.length && x.es);
+    const all = [];
+    for (const line of a.lines) {
+      if (!line.some(c => u.parts.includes(c))) continue;
+      const one = line.flatMap(c => !u.parts.includes(c) ? [c] : c.raw.split(/\s+/).map(raw => ({ raw, k: norm(raw), w: norm(raw), es: "", score: 0, voc: [], label: c.label, mine: true })));
+      for (const x of gl) {
+        if (x.used) continue;
+        const i = one.findIndex((_, j) => x.w.every((w, q) => one[j + q]?.mine && !one[j + q].es && one[j + q].k === w)); if (i < 0) continue;
+        x.used = true; one.splice(i, x.w.length, { raw: one.slice(i, i + x.w.length).map(c => c.raw).join(" "), k: x.w.join(" "), w: x.w[0], es: x.es, score: 1e5, voc: [], mine: true });
+      }
+      line.splice(0, line.length, ...one); all.push(...one.filter(c => c.mine));
+    }
+    u.parts = all; u.miss = gl.some(x => !x.used);   // partida entre dos líneas: frase entera
   }
 }
 window.__subnivel = { analyse, solve };
@@ -381,7 +406,7 @@ function setText(t) {
   let shown = false; const show = () => { if (now !== a || cur !== t) return; if (!shown || a.done) { shown = true; draw(); } };
   a.wait.then(show); setTimeout(() => { if (!shown) show(); }, WAIT);
 }
-const again = () => { ready.clear(); };   // al cambiar de nivel o de palabras sabidas
+const again = () => { ready.clear(); if (ai.lvl !== S.lvl) aiLoad(); ai.rest = ai.rest === Infinity ? Infinity : 0; aiFill(); };   // al cambiar de nivel o de palabras sabidas
 
 /* ---------- Traducir por adelantado ---------- */
 let tracks = [], track = null, shift = 0, busy = false;
@@ -417,7 +442,7 @@ function readTrack(raw) {
 }
 addEventListener("message", e => {
   if (e.origin !== location.origin || typeof e.data?.subnivelTrack !== "string") return;
-  try { const t = readTrack(e.data.subnivelTrack); if (t && !tracks.some(o => o.cues.length === t.cues.length && o.cues[0].t === t.cues[0].t)) { if (/^en|^$/i.test(t.lang) && learnNames(t.cues)) ready.clear(); tracks.push(t); if (tracks.length > 6) tracks.shift(); ahead(cur); } } catch {}
+  try { const t = readTrack(e.data.subnivelTrack); if (t && !tracks.some(o => o.cues.length === t.cues.length && o.cues[0].t === t.cues[0].t)) { if (/^en|^$/i.test(t.lang) && learnNames(t.cues)) ready.clear(); tracks.push(t); if (tracks.length > 6) tracks.shift(); ahead(cur); aiFill(); } } catch {}
 });
 window.postMessage({ subnivelAsk: true }, location.origin);
 // Con la frase que está sonando se sabe por dónde vamos; se preparan las siguientes.
@@ -430,6 +455,83 @@ function ahead(t) {
   }
   fill();
 }
+/* La IA traduce por bloques, con lo anterior como contexto, y va siempre por delante del vídeo. */
+const ai = { key: null, models: null, n: 0, busy: false, rest: 0, fails: 0, state: "", lvl: -1, id: "" };
+const aiOn = () => S.ai && ai.key === true;
+ask("aiStatus").then(k => { ai.key = !!k; aiFill(); }).catch(() => { ai.key = null; });   // null: app antigua, sin IA
+const episode = () => (location.pathname.match(/\/watch\/(\d+)/) || [])[1] || "";
+const LEVEL = { 1: "un principiante no sabría: hasta 3 por texto, también palabras corrientes", 2: "alguien de nivel intermedio no sabría: hasta 2 por texto; nada de palabras básicas", 3: "alguien avanzado no sabría: solo jerga, juegos de palabras y cosas muy de Estados Unidos, hasta 2 por texto, y a menudo ninguna" };
+function aiPrompt(items, before) {
+  const title = document.querySelector('[data-uia="video-title"]')?.innerText?.replace(/\s+/g, " ").slice(0, 120) || document.title.replace(/netflix/i, "").trim();
+  return `Traduce subtítulos de inglés a español de España para alguien que está aprendiendo inglés.${title ? " Título: " + title + "." : ""}
+- Traduce por el sentido y según la escena, como lo diría un español hablando. Nada literal: ironía, bromas, dobles sentidos y frases hechas tienen que entenderse.
+- Breve: es un subtítulo. Los nombres propios, también los de mascotas, se dejan igual.
+- Los textos con "c":1 son sonidos o acotaciones; tradúcelos como tales, en minúscula y sin corchetes ("suena el teléfono").
+- Una frase puede seguir en el texto siguiente: traduce cada texto por separado, pero que encajen.${S.lvl ? `
+- "g": expresiones que ${LEVEL[S.lvl]}. Cada una es [trozo copiado exacto y seguido del inglés, su significado en ESTA frase, de 1 a 4 palabras]. Los verbos con partícula y frases hechas van enteros. Nada de nombres propios ni obviedades como "okay". Si no hay, [].` : ""}
+Lo que se ha dicho justo antes, solo como contexto: ${JSON.stringify(before)}
+Traduce: ${JSON.stringify(items)}
+Responde solo con un array JSON, un objeto por texto y con su mismo "i": ${S.lvl ? '{"i":0,"es":"...","g":[["...","..."]]}' : '{"i":0,"es":"..."}'}`;
+}
+async function aiModels() {
+  if (ai.models) return ai.models;
+  const l = JSON.parse(await ask("ai", "", { model: "" })).models || [];
+  const v = l.filter(m => (m.supportedGenerationMethods || []).includes("generateContent")).map(m => m.name.replace("models/", "")).map(n => [n, n.match(/^gemini-(\d+(?:\.\d+)?)-flash(-lite)?$/)]).filter(x => x[1]);
+  v.sort((a, b) => (!!a[1][2] - !!b[1][2]) || (b[1][1] - a[1][1]));   // primero los Flash más nuevos, luego los Lite
+  ai.models = v.map(x => x[0]).slice(0, 8); if (!ai.models.length) throw new Error("No hay modelos disponibles");
+  return ai.models;
+}
+async function aiAsk(prompt) {
+  const models = await aiModels(), body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: .3, responseMimeType: "application/json" } });
+  let last;
+  for (let t = 0; t < models.length; t++) {
+    const m = models[(ai.n + t) % models.length];
+    try {
+      const r = JSON.parse(await ask("ai", body, { model: m })), txt = (r.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("");
+      const out = JSON.parse(txt.replace(/^[^[]*/, "").replace(/[^\]]*$/, "")); if (!Array.isArray(out)) throw new Error("respuesta rara");
+      ai.n = (ai.n + t) % models.length; ai.model = m; return out;
+    } catch (e) { last = e; if (/HTTP 40[13]|API key|SIN_CLAVE/.test(e.message || e)) throw e; }   // clave mala: no insistir
+  }
+  throw last;
+}
+// Lo traducido se guarda por capítulo: volver a verlo o recargar no gasta peticiones.
+const aiSlot = () => `subnivel-ia-${episode()}-${S.lvl}`;
+function aiLoad() {
+  const id = episode(); if (ai.id === id && ai.lvl === S.lvl) return; ai.id = id; ai.lvl = S.lvl; AI.clear(); ready.clear();
+  try { for (const [k, v] of JSON.parse(localStorage.getItem(aiSlot()) || "[]")) AI.set(k, v); } catch {}
+}
+function aiSave() {
+  const name = aiSlot(), text = JSON.stringify([...AI]);
+  for (let n = 0; n < 4; n++) {
+    try { localStorage.setItem(name, text); const l = Object.keys(localStorage).filter(k => k.startsWith("subnivel-ia-")); if (l.length <= 6) return; const old = l.find(k => k !== name); localStorage.removeItem(old); return; }
+    catch { const old = Object.keys(localStorage).find(k => k.startsWith("subnivel-ia-") && k !== name); if (!old) return; localStorage.removeItem(old); }
+  }
+}
+async function aiFill() {
+  if (ai.busy || !aiOn() || Date.now() < ai.rest || !watching() || !S.on) return;
+  const v = video(), o = track || tracks.find(x => /^en/i.test(x.lang)); if (!v || !o) return;
+  aiLoad(); const p = v.currentTime - shift, from = o.cues.findIndex(c => c.a > p - 2 && !AI.has(c.t));
+  if (from < 0 || o.cues[from].a > p + 420) return;
+  const near = o.cues[from].a < p + 30, list = [], seen = new Set();
+  for (let i = from; i < o.cues.length && list.length < (near ? 14 : 45); i++) if (!AI.has(o.cues[i].t) && !seen.has(o.cues[i].t)) { seen.add(o.cues[i].t); list.push(o.cues[i]); }
+  const items = [], where = [], lvl = S.lvl, id = ai.id;
+  list.forEach((c, k) => { let n = 0; for (const u of analyse(c.t).units) if (!(u.cue && u.es)) { where.push([k, n++]); items.push(u.cue ? { i: items.length, t: u.src, c: 1 } : { i: items.length, t: u.src }); } });
+  ai.busy = true;
+  try {
+    const got = items.length ? await aiAsk(aiPrompt(items, o.cues.slice(Math.max(0, from - 10), from).map(c => flat(c.t)))) : [];
+    if (lvl !== S.lvl || id !== episode()) return;
+    const acc = list.map(() => []), need = list.map(() => 0); where.forEach(([k]) => need[k]++);
+    for (const x of got) { const w = where[x && x.i]; if (w && typeof x.es === "string" && x.es.trim()) acc[w[0]][w[1]] = { es: x.es.trim(), g: Array.isArray(x.g) ? x.g.filter(y => Array.isArray(y) && typeof y[0] === "string" && typeof y[1] === "string") : [] }; }
+    let ok = 0; list.forEach((c, k) => { if (Object.keys(acc[k]).length === need[k]) { AI.set(c.t, acc[k]); ready.delete(c.t); ok++; } });
+    if (!ok) throw new Error("respuesta incompleta");
+    ai.fails = 0; ai.state = "funcionando (" + ai.model + ")"; aiSave(); fill();
+  } catch (e) {
+    const m = String(e.message || e); ai.fails++;
+    if (/HTTP 40[013].*(API key|API_KEY)|HTTP 40[13]|SIN_CLAVE/i.test(m)) { ai.state = "la clave no vale"; ai.rest = Infinity; }
+    else { ai.state = /HTTP 429/.test(m) ? "límite gratis alcanzado; usando el del iPhone" : "fallo: " + m.slice(0, 120); ai.rest = Date.now() + Math.min(15, ai.fails * ai.fails) * 60000; }
+  } finally { ai.busy = false; if (!ai.rest || Date.now() >= ai.rest) setTimeout(aiFill, 4500); }
+}
+
 async function fill() {
   if (busy) return; busy = true;
   try {
@@ -440,7 +542,7 @@ async function fill() {
     }
   } finally { busy = false; }
 }
-setInterval(() => { if (tracks.length && watching()) fill(); }, 3000);
+setInterval(() => { if (tracks.length && watching()) { aiFill(); fill(); } }, 3000);
 
 function card(en, es, note, known) {
   const c = $("card"); c.hidden = false; c.replaceChildren();
@@ -526,7 +628,7 @@ function info() {
   return [`Versión: ${"__VERSION__"}`, `Página: ${location.pathname}`, `Compatibilidad: ${"__COMPAT__" === true ? "sí" : "no"}`, `MediaSource: ${"MediaSource" in window}`, `ManagedMediaSource: ${"ManagedMediaSource" in window}`,
     `FairPlay: ${drm}`,
     `EME: ${"requestMediaKeySystemAccess" in navigator} / WebKit: ${"WebKitMediaKeys" in window}`, `Vídeo: ${v ? `estado ${v.readyState}, ${v.videoWidth}x${v.videoHeight}, pausa ${v.paused}` : "no hay"}`,
-    `Error del vídeo: ${e ? e.code + " " + e.message : "ninguno"}`, `Por adelantado: ${tracks.length} archivos, ${track ? "en uso" : "sin usar"}; a tiempo ${stats.ahead}, con espera ${stats.late}`, `Subtítulo de la web: ${document.querySelector(BOX) ? "encontrado" : "no encontrado"}`,
+    `Error del vídeo: ${e ? e.code + " " + e.message : "ninguno"}`, `Por adelantado: ${tracks.length} archivos, ${track ? "en uso" : "sin usar"}; a tiempo ${stats.ahead}, con espera ${stats.late}`, `IA: ${ai.key === null ? "no disponible" : ai.key ? ai.state || "con clave" : "sin clave"}, ${AI.size} frases`, `Subtítulo de la web: ${document.querySelector(BOX) ? "encontrado" : "no encontrado"}`,
     `Mensaje: ${(document.querySelector("[data-uia*=error],.error-page,.nfp-fatal-error")?.innerText || "ninguno").slice(0, 300)}`, `iOS: ${navigator.userAgent.slice(0, 90)}`].join("\n");
 }
 function settings() {
@@ -541,6 +643,15 @@ function settings() {
   add("p", "n", "Pon el audio y los subtítulos en inglés en el menú del vídeo.").style.marginTop = ".6em";
   for (const [k, n] of [["on", "Subtítulos con traducción"], ["big", "Letra grande"], ["box", "Fondo negro"], ["fill", "Llenar la pantalla (recorta bordes)"]]) {
     const b = add("button", "sw" + (S[k] ? " y" : ""), n, () => { S[k] = !S[k]; done(); }); add("b", "", S[k] ? "Sí" : "No", null, b); }
+  if (ai.key !== null) {
+    add("h3", "", "Traducción con IA (Gemini)");
+    if (ai.key) { const b = add("button", "sw" + (S.ai ? " y" : ""), "Usar la IA", () => { S.ai = !S.ai; if (!S.ai) AI.clear(), ai.id = ""; done(); }); add("b", "", S.ai ? "Sí" : "No", null, b); }
+    add("p", "n", ai.key ? "Estado: " + (S.ai ? ai.state || "empieza al poner un capítulo" : "apagada") + "." : "Entiende el contexto y las bromas. Los subtítulos de lo que ves se envían a Google. Sin clave se usa el traductor del iPhone.");
+    const n = document.createElement("nav"); n.style.marginTop = ".5em"; a.append(n);
+    add("button", "b a", ai.key ? "Cambiar o borrar la clave" : "Poner la clave", async () => {
+      const r = await ask("aiKey"); if (r === "guardada" || r === "borrada") { ai.key = r === "guardada"; ai.models = null; ai.rest = 0; ai.fails = 0; ai.state = ""; if (!ai.key) { AI.clear(); ai.id = ""; } ready.clear(); aiFill(); } settings();
+    }, n);
+  }
   add("h3", "", "Palabras que ya te sabes"); const kn = document.createElement("div"); kn.id = "known"; a.append(kn);
   if (!S.known.length) add("p", "n", "Ninguna todavía.", null, kn);
   S.known.forEach(k => add("button", "", k + " ×", () => { S.known = S.known.filter(x => x !== k); done(); }, kn));
