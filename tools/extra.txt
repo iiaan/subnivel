@@ -215,3 +215,6 @@ hold up|esperar,aguantar
 slow down|despacio,frenar,ralentizar
 loosen up|relajar,soltar
 cheer up|animar,alegrar
+surge|subidón,oleada,aumento,subida
+rush|prisa,subidón,correr
+bandit|bandido

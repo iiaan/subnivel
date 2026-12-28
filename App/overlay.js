@@ -116,11 +116,58 @@ thud|golpe seco
 crash|estruendo`.split("\n").forEach(l => { const i = l.lastIndexOf("|"); CUES[l.slice(0, i)] = l.slice(i + 1); });
 const CUE = Object.entries(CUES).map(([r, es]) => [new RegExp("^(?:" + r + ")$"), es]);
 function cueText(s) { return s.replace(/[[\]()♪*]/g, " ").replace(/\s+/g, " ").trim().replace(/[.!:]+$/, "").toLowerCase(); }
+/* Nombres propios que también son palabras: Bandit, Creed, Holly. No se traducen.
+   Se sacan del archivo de subtítulos: van con mayúscula en mitad de frase y nunca en minúscula. */
+const NAMES = new Set("bandit creed holly sprinkles".split(" "));
+const NOTNAME = new Set("i god lord jesus christ satan devil christmas easter thanksgiving halloween hanukkah internet bible earth heaven hell mom mommy mama dad daddy papa grandma grandpa nana aunt uncle doctor sir madam captain officer president king queen prince princess coach professor father mother sister brother honey sweetie boss monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december north south east west congress senate army navy state office company team party news times street avenue road park lake river city county beach island hotel bank".split(" "));
+function learnNames(cues) {
+  const solo = {}, low = {}, subj = {};
+  for (const { t } of cues) for (const line of t.split("\n")) {
+    const cue = line.match(/^[\[(]\s*([A-Za-z]+) ([a-z]+s|[A-Z]+S)\b/); if (cue) subj[cue[1].toLowerCase()] = 1;
+    if (!/[a-z]/.test(line)) continue;
+    const w = line.split(/\s+/);
+    w.forEach((x, i) => {
+      const n = norm(x).replace(/'s$/, ""); if (!/^[a-z]{3,}$/.test(n)) return;
+      const up = /^[^A-Za-z]*[A-Z][a-z]/.test(x);
+      if (!up) { low[n] = (low[n] || 0) + 1; return; }
+      const prev = w[i - 1], next = w[i + 1];
+      if (!prev || /[.?!:"“\])♪-]$/.test(prev)) return;                       // principio de frase: no dice nada
+      if (/^[A-Z][a-z]/.test(prev) || (next && /^[A-Z][a-z]/.test(next) && !/[.?!,]$/.test(x))) return;   // "Party Planning Committee"
+      solo[n] = (solo[n] || 0) + 1;
+    });
+  }
+  let added = false;
+  for (const n in solo) if (!low[n] && (solo[n] > 1 || subj[n]) && VOC.has(n) && !NOTNAME.has(n) && !/(ish|ese|ian|ean|ican)$/.test(n) && !NAMES.has(n)) { NAMES.add(n); added = true; }
+  return added;
+}
+// Para que el traductor no los toque, se cambian por un nombre que no significa nada y luego se devuelven.
+const MASK = ["Marlon", "Selma", "Dexter"];
+async function trNames(text, cue) {
+  const found = [...new Set((text.match(/[A-Za-z]+/g) || []).filter(w => NAMES.has(w.toLowerCase()) && (cue || /^[A-Z]/.test(w))))].slice(0, 3);
+  if (!found.length) return polish(await tr(text), text);
+  let t = text; found.forEach((w, i) => { t = t.replace(new RegExp("\\b" + w + "\\b", "g"), MASK[i]); });
+  let es = await tr(t);
+  if (!found.every((w, i) => es.includes(MASK[i]))) return polish(await tr(text), text);
+  found.forEach((w, i) => { es = es.split(MASK[i]).join(w[0].toUpperCase() + w.slice(1).toLowerCase()); });
+  return polish(es, text);
+}
+// Retoques de estilo: correcto pero que nadie dice.
+const STYLE = [
+  [/\bsurge\b|\brush\b/i, /\b(la|una|esa|esta) (oleada|ola|subida|ráfaga|avalancha|corriente)( repentina)? de (miedo|adrenalina|energía|emoción|euforia|poder|confianza)/gi, (m, a, b, c, d) => ({ la: "el", una: "un", esa: "ese", esta: "este" })[a.toLowerCase()] + " subidón de " + d],
+  [/\bsurge\b|\brush\b/i, /\b(oleada|ola|subida|ráfaga|avalancha|corriente) de (miedo|adrenalina|energía|emoción|euforia|poder|confianza)/gi, "subidón de $2"],
+];
+function polish(es, en) { for (const [w, a, b] of STYLE) if (w.test(en)) es = es.replace(a, b); return es; }
+
+const WHO = { man: "Un hombre", woman: "Una mujer", boy: "Un niño", girl: "Una niña", baby: "Un bebé", cat: "Un gato", kitten: "Un gatito", dog: "Un perro", crowd: "El público", audience: "El público" };
+const DOES = { meows: "maúlla", meowing: "maúlla", purrs: "ronronea", purring: "ronronea", hisses: "bufa", hissing: "bufa", barks: "ladra", barking: "ladra", growls: "gruñe", whimpers: "gimotea", laughs: "se ríe", laughing: "se ríe", chuckles: "se ríe un poco", chuckling: "se ríe un poco", sighs: "suspira", sighing: "suspira", scoffs: "resopla con desprecio", groans: "se queja", groaning: "se queja", grunts: "gruñe", grunting: "gruñe", gasps: "se queda sin aliento", screams: "grita", screaming: "grita", whispers: "susurra", whispering: "susurra", coughs: "tose", coughing: "tose", exhales: "suelta el aire", "clears throat": "carraspea", sobs: "llora", sobbing: "llora", cries: "llora", crying: "llora", yawns: "bosteza", sneezes: "estornuda", snores: "ronca", snoring: "ronca", sniffles: "se sorbe la nariz", sings: "canta", singing: "canta" };
 function cueKnown(s) {
   const find = t => CUE.find(([r]) => r.test(t))?.[1]; if (/^[♪\s]+$/.test(s)) return "suena música";
   const t = cueText(s), hit = find(t); if (hit) return hit;
-  const m = t.match(/^([a-z]+) (.+)$/), v = m && !rank.has(m[1] + "s") && /^(sighs|laughs|chuckles|scoffs|groans|grunts|gasps|screams|whispers|coughs|exhales|clears throat|sobs|yawns|sneezes)$/.test(m[2]) && find(m[2]);
-  return v ? m[1][0].toUpperCase() + m[1].slice(1) + (m[2] === "laughs" ? " se ríe" : m[2] === "chuckles" ? " se ríe un poco" : " " + v) : "";
+  if (DOES[t]) return DOES[t];
+  // "BANDIT MEOWS": quien va delante, sin artículo, es un nombre y se deja como está.
+  const m = t.match(/^([a-z]+) (.+)$/), v = m && DOES[m[2]]; if (!v) return "";
+  if (WHO[m[1]]) return WHO[m[1]] + " " + v;
+  return /^(both|all|they|everyone|people|men|women|children|students|employees|others?)$/.test(m[1]) ? "" : m[1][0].toUpperCase() + m[1].slice(1) + " " + v;
 }
 // Línea entera en mayúsculas con varias palabras: acotación o cartel. "NO!" suelto no cuenta.
 const allCaps = s => !/[a-z]/.test(s) && (s.match(/[A-Z]{2,}/g) || []).length >= 2;
@@ -161,7 +208,7 @@ function parse(text) {
     else if (hit && !/\(/.test(hit.es)) for (const x of hit.es.toLowerCase().split(/[,;] */)) for (const l of n > 1 && x.includes(" ") ? [x.replace(/ /g, "_")] : FORM.get(x) || []) c.voc.push(l);
     if (hit) c.score = hit.lvl >= S.lvl ? hit.lvl * 1e5 + n : 0;
     else if (phr) c.score = S.lvl < 3 ? 8e4 : 0;
-    else if (w.length > 2 && /^[a-z-]+$/.test(w) && !TRIVIAL.has(w)) {
+    else if (w.length > 2 && /^[a-z-]+$/.test(w) && !TRIVIAL.has(w) && !(NAMES.has(w.replace(/'s$/, "")) && /^[^a-z]*[A-Z]/.test(toks[i]))) {
       const r = Math.min(...bases(w).map(b => rank.get(b) ?? 1e6)), name = /^[^a-z]*[A-Z]/.test(toks[i]) && (i > 0 || r > 5000);
       // Las mayúsculas suelen ser nombres propios: no se traducen solas.
       if (r > RARE[S.lvl] && !name) c.score = Math.min(r, 9e4);
@@ -228,7 +275,7 @@ function analyse(text) {
 }
 async function solve(a) {
   await Promise.all(a.units.map(async u => {
-    if (!u.es && /\p{L}/u.test(u.src)) u.es = await tr(u.src);
+    if (!u.es && /\p{L}/u.test(u.src)) u.es = await trNames(u.src, u.cue);
     if (u.cue) u.parts[0].es = u.es || ""; else align(u.parts, u.es || "");
   }));
   choose(a); a.done = true; return a;
@@ -370,7 +417,7 @@ function readTrack(raw) {
 }
 addEventListener("message", e => {
   if (e.origin !== location.origin || typeof e.data?.subnivelTrack !== "string") return;
-  try { const t = readTrack(e.data.subnivelTrack); if (t && !tracks.some(o => o.cues.length === t.cues.length && o.cues[0].t === t.cues[0].t)) { tracks.push(t); if (tracks.length > 6) tracks.shift(); ahead(cur); } } catch {}
+  try { const t = readTrack(e.data.subnivelTrack); if (t && !tracks.some(o => o.cues.length === t.cues.length && o.cues[0].t === t.cues[0].t)) { if (/^en|^$/i.test(t.lang) && learnNames(t.cues)) ready.clear(); tracks.push(t); if (tracks.length > 6) tracks.shift(); ahead(cur); } } catch {}
 });
 window.postMessage({ subnivelAsk: true }, location.origin);
 // Con la frase que está sonando se sabe por dónde vamos; se preparan las siguientes.

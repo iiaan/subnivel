@@ -3736,7 +3736,7 @@ regardless:a_todo_costa,independientemente,no_obstante
 relative:relativo,pariente,comparativo,proporcional
 rescue:rescatar,rescate,salvamento,entrega,liberación,salvación,liberar
 resulting:resultante
-rush:prisa,apresurar,precipitación,urgencia,estimular,provocar,emoción,entusiasmo,excitación,benjamín_rush,rush
+rush:prisa,subidón,correr,apresurar,precipitación,urgencia,estimular,provocar,emoción,entusiasmo,excitación,benjamín_rush,rush
 sarah:sarah,sara
 sessions:roger_sessions
 sharp:agudo,afilado,cortante,penetrante,astuto,definido,brusco,repentino,súbito,fino
@@ -7827,7 +7827,7 @@ slate:pizarra,poner_en_agenda,programar
 stimulus:estímulo
 strengthening:fortalecimiento,refuerzo
 sunrise:amanecer,orto
-surge:subida,remontar,oleada
+surge:subida,oleada,subidón,aumento,remontar
 timothy:timothy
 token:simbólico,recuerdo,reliquia,souvenir,señal
 tornado:tornado
@@ -28348,6 +28348,7 @@ subcontratación:0:
 subdivisión:9:ones
 subespecie:0:
 subida:6:s
+subidón:0:
 subir:1:ube,ubió,ubiendo,ubido,uben,uba,ubieron,ubo,uban,ubí,ubimos,ubía,ubirse,ubes,ubas,ubirá,ubirlo,ubiré,ubirme,ubiera,ubidos,ubiste,ubían,ubirla,ubirán,ubirte,ubiría,ubís,ubamos,ubiremos,ubirlas,ubirle,ubieran,ubirlos,úbete
 subjetivo:8:a,as,os
 sublevación:9:ones
