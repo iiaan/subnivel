@@ -316,10 +316,84 @@ function draw() {
   if (auto && (S.lvl === 0 || full)) { const p = document.createElement("p"); p.className = "full"; p.lang = "es"; p.textContent = full; $("sub").append(p); }
 }
 const whole = () => now.units.map(u => u.cue ? "[" + u.es + "]" : u.es).filter(x => x && x !== "[]").join(now.units.filter(u => !u.cue).length > 1 ? " – " : " ");
-function setText(t) {
-  cur = t; const a = now = t ? analyse(t) : null; draw();
-  if (a) a.wait = solve(a).then(() => { if (now === a) draw(); }).catch(e => { a.err = "No se pudo traducir: " + (e.message || e); });
+// Inglés y español salen siempre a la vez. Casi siempre la traducción ya está hecha de antes;
+// si no, se espera un momento a tenerla (como mucho WAIT) en vez de enseñar primero uno y luego otro.
+const WAIT = 600, ready = new Map();
+const stats = { ahead: 0, late: 0 };
+const needs = a => S.mode === "auto" && (S.lvl === 0 || a.lines.some(l => l.some(c => c.score || c.cue)));
+function prepare(t) {
+  let a = ready.get(t); if (a) return a;
+  a = analyse(t); ready.set(t, a); if (ready.size > 400) ready.delete(ready.keys().next().value);
+  a.wait = solve(a).catch(e => { a.err = "No se pudo traducir: " + (e.message || e); a.done = true; ready.delete(t); });
+  return a;
 }
+function setText(t) {
+  cur = t; const a = t ? prepare(t) : null; ahead(t);
+  if (!a || a.done || !needs(a)) { if (a && a.done && needs(a)) stats.ahead++; now = a; draw(); if (a && !a.done) a.wait.then(() => { if (now === a) draw(); }); return; }
+  now = null; draw(); now = a; stats.late++;
+  let shown = false; const show = () => { if (now !== a || cur !== t) return; if (!shown || a.done) { shown = true; draw(); } };
+  a.wait.then(show); setTimeout(() => { if (!shown) show(); }, WAIT);
+}
+const again = () => { ready.clear(); };   // al cambiar de nivel o de palabras sabidas
+
+/* ---------- Traducir por adelantado ---------- */
+let tracks = [], track = null, shift = 0, busy = false;
+const flat = t => t.replace(/\s+/g, " ").trim();
+function seconds(v, rate) {
+  if (!v) return NaN; let m;
+  if ((m = v.match(/^([\d.]+)t$/))) return m[1] / rate;
+  if ((m = v.match(/^([\d.]+)(ms|s|m|h)$/))) return m[1] * { ms: .001, s: 1, m: 60, h: 3600 }[m[2]];
+  if ((m = v.match(/^(?:(\d+):)?(\d+):(\d+)([.,:]\d+)?$/))) return (m[1] || 0) * 3600 + m[2] * 60 + +m[3] + (m[4] && m[4][0] !== ":" ? +m[4].replace(",", ".") : 0);
+  return NaN;
+}
+function readTrack(raw) {
+  const cues = []; let lang = "";
+  if (/^\s*\uFEFF?\s*WEBVTT/.test(raw)) {
+    for (const b of raw.replace(/\r/g, "").split(/\n\n+/)) {
+      const m = b.match(/([\d:.]+) --> ([\d:.]+)[^\n]*\n([\s\S]+)/);
+      if (m) cues.push({ a: seconds(m[1]), t: m[3].replace(/<[^>]+>/g, "").replace(/&lrm;|&rlm;/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ") });
+    }
+  } else {
+    const x = new DOMParser().parseFromString(raw, "text/xml"), root = x.documentElement;
+    lang = root.getAttribute("xml:lang") || ""; const rate = +(root.getAttribute("ttp:tickRate") || 1e7);
+    for (const p of x.getElementsByTagNameNS("*", "p")) {
+      let t = ""; (function walk(n) { if (n.nodeType === 3) t += n.data.replace(/\s+/g, " "); else if (n.localName === "br") t += "\n"; else n.childNodes.forEach(walk); })(p);
+      cues.push({ a: seconds(p.getAttribute("begin"), rate), t });
+    }
+  }
+  const out = [];
+  for (const c of cues) {
+    c.t = c.t.split("\n").map(flat).filter(Boolean).join("\n"); if (!c.t || isNaN(c.a)) continue;
+    const l = out[out.length - 1]; if (l && Math.abs(l.a - c.a) < .01) l.t += "\n" + c.t; else out.push(c);
+  }
+  return out.length > 5 ? { lang, cues: out.sort((p, q) => p.a - q.a) } : null;
+}
+addEventListener("message", e => {
+  if (e.origin !== location.origin || typeof e.data?.subnivelTrack !== "string") return;
+  try { const t = readTrack(e.data.subnivelTrack); if (t && !tracks.some(o => o.cues.length === t.cues.length && o.cues[0].t === t.cues[0].t)) { tracks.push(t); if (tracks.length > 6) tracks.shift(); ahead(cur); } } catch {}
+});
+window.postMessage({ subnivelAsk: true }, location.origin);
+// Con la frase que está sonando se sabe por dónde vamos; se preparan las siguientes.
+function ahead(t) {
+  const v = video(); if (!v || !tracks.length || !watching()) return;
+  if (t) {
+    const k = flat(t); let best = null;
+    for (const o of [track, ...tracks]) if (o) for (const c of o.cues) if (flat(c.t) === k) { const d = Math.abs(v.currentTime - c.a - shift); if (!best || d < best.d - .01) best = { o, c, d }; }
+    if (best) { track = best.o; const d = v.currentTime - best.c.a; if (Math.abs(d - shift) > 3) shift = d; }
+  }
+  fill();
+}
+async function fill() {
+  if (busy) return; busy = true;
+  try {
+    for (;;) {
+      const v = video(), o = track || tracks.find(x => /^en/i.test(x.lang)); if (!v || !o || !S.on || !watching()) break;
+      const p = v.currentTime - shift, c = o.cues.find(c => c.a > p - .5 && c.a < p + 60 && !ready.has(c.t)); if (!c) break;
+      await prepare(c.t).wait; if (!ready.has(c.t)) break;   // si falla la traducción no se insiste
+    }
+  } finally { busy = false; }
+}
+setInterval(() => { if (tracks.length && watching()) fill(); }, 3000);
 
 function card(en, es, note, known) {
   const c = $("card"); c.hidden = false; c.replaceChildren();
@@ -327,7 +401,7 @@ function card(en, es, note, known) {
   for (const [k, v] of [["en", en], ["es", es], ["n", note]]) if (v) { const p = document.createElement("p"); p.className = k; p.textContent = v; d.append(p); }
   const go = document.createElement("button"); go.className = "b"; go.textContent = "Seguir"; go.onclick = () => close(true); n.append(go);
   if (known) { const b = document.createElement("button"), is = S.known.includes(known); b.className = "b a"; b.textContent = is ? "Volver a traducirla" : "Ya me la sé";
-    b.onclick = () => { S.known = is ? S.known.filter(x => x !== known) : [...S.known, known]; save(); close(true); }; n.append(b); }
+    b.onclick = () => { S.known = is ? S.known.filter(x => x !== known) : [...S.known, known]; save(); again(); close(true); }; n.append(b); }
   c.append(d, n);
 }
 function stop() { const v = video(); if (!frozen) resume = !!v && !v.paused; frozen = true; v?.pause(); }
@@ -405,13 +479,13 @@ function info() {
   return [`Versión: ${"__VERSION__"}`, `Página: ${location.pathname}`, `Compatibilidad: ${"__COMPAT__" === true ? "sí" : "no"}`, `MediaSource: ${"MediaSource" in window}`, `ManagedMediaSource: ${"ManagedMediaSource" in window}`,
     `FairPlay: ${drm}`,
     `EME: ${"requestMediaKeySystemAccess" in navigator} / WebKit: ${"WebKitMediaKeys" in window}`, `Vídeo: ${v ? `estado ${v.readyState}, ${v.videoWidth}x${v.videoHeight}, pausa ${v.paused}` : "no hay"}`,
-    `Error del vídeo: ${e ? e.code + " " + e.message : "ninguno"}`, `Subtítulo de la web: ${document.querySelector(BOX) ? "encontrado" : "no encontrado"}`,
+    `Error del vídeo: ${e ? e.code + " " + e.message : "ninguno"}`, `Por adelantado: ${tracks.length} archivos, ${track ? "en uso" : "sin usar"}; a tiempo ${stats.ahead}, con espera ${stats.late}`, `Subtítulo de la web: ${document.querySelector(BOX) ? "encontrado" : "no encontrado"}`,
     `Mensaje: ${(document.querySelector("[data-uia*=error],.error-page,.nfp-fatal-error")?.innerText || "ninguno").slice(0, 300)}`, `iOS: ${navigator.userAgent.slice(0, 90)}`].join("\n");
 }
 function settings() {
   const a = $("set"); a.hidden = false; a.replaceChildren();
   const add = (tag, cls, txt, fn, to = a) => { const x = document.createElement(tag); x.className = cls; x.textContent = txt; if (fn) x.onclick = fn; to.append(x); return x; };
-  const done = () => { save(); look(); if (!frozen) setText(read()); settings(); };
+  const done = () => { save(); again(); look(); if (!frozen) setText(read()); settings(); };
   add("button", "b", "Listo", () => { a.hidden = true; });
   const seg = (title, key, opts) => { add("h3", "", title); const d = add("div", "seg", ""); for (const [v, n] of opts) add("button", S[key] === v ? "y" : "", n, () => { S[key] = v; done(); }, d); };
   seg("Nivel", "lvl", [[0, "Desde cero"], [1, "Fácil"], [2, "Medio"], [3, "Difícil"]]);
