@@ -14,3 +14,6 @@ Edita `App/overlay.js`, `App/compat.js` o `App/dict.txt`, ejecuta `python3 tools
 ## Traducción con IA (opcional)
 Ajustes → «Traducción con IA (Gemini)» → «Poner la clave». Cada persona usa la suya, de Google AI Studio; se guarda en el llavero del iPhone y no está en este repositorio.
 Con ella, los subtítulos del capítulo se envían a Google en bloques. Sin clave, sin internet o sin cupo se usa el traductor del iPhone.
+
+## Español oficial de Netflix
+Al empezar un capítulo la app activa un momento la pista de subtítulos en español para que la web baje su archivo y vuelve a dejar la inglesa. Cada frase inglesa se empareja por tiempo con la española. Si el título no tiene español, se usa el traductor.

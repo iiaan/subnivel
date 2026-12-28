@@ -4,7 +4,7 @@ if (window.__subnivel) return;
 const ask = (op, text = "", more) => webkit.messageHandlers.app.postMessage({ op, text, ...more });
 
 /* ---------- Ajustes ---------- */
-const S = { lvl: 2, mode: "auto", big: false, box: false, fill: false, on: true, ai: true, known: [] };
+const S = { lvl: 2, mode: "auto", big: false, box: false, fill: false, on: true, ai: true, nf: true, known: [] };
 try { Object.assign(S, JSON.parse(localStorage.getItem("subnivel") || "{}")); } catch {}
 const save = () => { try { localStorage.setItem("subnivel", JSON.stringify(S)); } catch {} };
 
@@ -899,7 +899,7 @@ function analyse(text) {
 }
 const plain = t => !/[[(♪]|^\s*[-–—]|\n\s*[-–—]|^[A-Z][A-Z .'-]+:/.test(t) && !allCaps(t), ends = t => /[.?!…]["”'’]?\s*$/.test(t) && !/\b(Mr|Mrs|Ms|Dr|St)\.$/.test(t);
 function spread(key) {
-  const o = track || tracks.find(x => /^en|^$/i.test(x.lang)); if (!o || !plain(key)) return null;
+  const o = english(); if (!o || !plain(key)) return null;
   const now = (video()?.currentTime || 0) - shift; let at = -1;
   o.cues.forEach((c, i) => { if (c.t === key && (at < 0 || Math.abs(c.a - now) < Math.abs(o.cues[at].a - now))) at = i; }); if (at < 0) return null;
   let i = at, j = at; const q = o.cues, near = (x, y) => y.a - x.a < 9 && plain(x.t) && plain(y.t) && !ends(x.t);
@@ -925,6 +925,15 @@ function share(en, es) {
   return out;
 }
 async function solve(a) {
+  if (a.nf) {   // español oficial: se reparte entre quienes hablan y el resto se queda igual
+    const talk = a.units.filter(u => !u.cue), said = a.nf.split(/\n(?=\s*[-–—])/).map(x => flat(x.replace(/^\s*[-–—]\s*/, ""))).filter(Boolean);
+    a.joined = talk.length > 1 && said.length !== talk.length; const all = a.joined || talk.length < 2 ? said.join(" – ") : "";
+    await Promise.all(a.units.map(async u => {
+      if (u.cue) { if (!u.es && /\p{L}/u.test(u.src)) u.es = await trCue(u.src).catch(() => ""); u.parts[0].es = u.es || ""; return; }
+      u.es = all || said[talk.indexOf(u)]; align(u.parts, u.es);
+    }));
+    choose(a); a.done = true; return a;
+  }
   const g = AI.get(a.key);
   if (g) { regroup(a, g); choose(a); a.done = true; return a; }
   await Promise.all(a.units.map(async u => {
@@ -1041,19 +1050,22 @@ function draw() {
     });
     return d;
   }));
-  const full = S.lvl === 0 ? (now.done ? whole() : "") : now.done ? now.units.filter(u => u.full).map(u => u.es).join(" – ") : "";
+  const full = S.lvl === 0 ? (now.done ? whole() : "") : now.done ? once(now.units.filter(u => u.full).map(u => u.es)).join(" – ") : "";
   if (auto && (S.lvl === 0 || full)) { const p = document.createElement("p"); p.className = "full"; p.lang = "es"; p.textContent = full; $("sub").append(p); }
 }
-const whole = () => now.units.map(u => u.cue ? "[" + u.es + "]" : u.es).filter(x => x && x !== "[]").join(now.units.filter(u => !u.cue).length > 1 ? " – " : " ");
+const once = l => now.joined ? [...new Set(l)] : l;
+const whole = () => once(now.units.map(u => u.cue ? "[" + u.es + "]" : u.es)).filter(x => x && x !== "[]").join(now.units.filter(u => !u.cue).length > 1 ? " – " : " ");
 // Inglés y español salen siempre a la vez. Casi siempre la traducción ya está hecha de antes;
 // si no, se espera un momento a tenerla (como mucho WAIT) en vez de enseñar primero uno y luego otro.
 const WAIT = 600, ready = new Map();
 const stats = { ahead: 0, late: 0 };
 const needs = a => S.mode === "auto" && (S.lvl === 0 || a.lines.some(l => l.some(c => c.score || c.cue)));
-function prepare(t) {
-  let a = ready.get(t); if (a) return a;
-  a = analyse(t); ready.set(t, a); if (ready.size > 400) ready.delete(ready.keys().next().value);
-  a.wait = solve(a).catch(e => { a.err = "No se pudo traducir: " + (e.message || e); a.done = true; ready.delete(t); });
+// La misma frase puede tener otra traducción en otro momento: con el español oficial va por subtítulo, no por texto.
+const slot = (t, c) => { const nf = official(c); return { nf, k: nf ? t + "\u0001" + c.a : t }; };
+function prepare(t, c = findCue(t)) {
+  const { nf, k } = slot(t, c); let a = ready.get(k); if (a) return a;
+  a = analyse(t); a.nf = nf; ready.set(k, a); if (ready.size > 400) ready.delete(ready.keys().next().value);
+  a.wait = solve(a).catch(e => { a.err = "No se pudo traducir: " + (e.message || e); a.done = true; ready.delete(k); });
   return a;
 }
 function setText(t) {
@@ -1080,28 +1092,83 @@ function readTrack(raw) {
   if (/^\s*\uFEFF?\s*WEBVTT/.test(raw)) {
     for (const b of raw.replace(/\r/g, "").split(/\n\n+/)) {
       const m = b.match(/([\d:.]+) --> ([\d:.]+)[^\n]*\n([\s\S]+)/);
-      if (m) cues.push({ a: seconds(m[1]), t: m[3].replace(/<[^>]+>/g, "").replace(/&lrm;|&rlm;/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ") });
+      if (m) cues.push({ a: seconds(m[1]), b: seconds(m[2]), t: m[3].replace(/<[^>]+>/g, "").replace(/&lrm;|&rlm;/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ") });
     }
   } else {
     const x = new DOMParser().parseFromString(raw, "text/xml"), root = x.documentElement;
     lang = root.getAttribute("xml:lang") || ""; const rate = +(root.getAttribute("ttp:tickRate") || 1e7);
     for (const p of x.getElementsByTagNameNS("*", "p")) {
       let t = ""; (function walk(n) { if (n.nodeType === 3) t += n.data.replace(/\s+/g, " "); else if (n.localName === "br") t += "\n"; else n.childNodes.forEach(walk); })(p);
-      cues.push({ a: seconds(p.getAttribute("begin"), rate), t });
+      cues.push({ a: seconds(p.getAttribute("begin"), rate), b: seconds(p.getAttribute("end"), rate), t });
     }
   }
   const out = [];
   for (const c of cues) {
     c.t = c.t.split("\n").map(flat).filter(Boolean).join("\n"); if (!c.t || isNaN(c.a)) continue;
-    const l = out[out.length - 1]; if (l && Math.abs(l.a - c.a) < .01) l.t += "\n" + c.t; else out.push(c);
+    const l = out[out.length - 1]; if (l && Math.abs(l.a - c.a) < .01) { l.t += "\n" + c.t; if (c.b > l.b) l.b = c.b; } else out.push(c);
   }
-  return out.length > 5 ? { lang, cues: out.sort((p, q) => p.a - q.a) } : null;
+  out.sort((p, q) => p.a - q.a); out.forEach((c, i) => { if (!(c.b > c.a)) c.b = Math.min(c.a + 4, out[i + 1] ? out[i + 1].a : c.a + 4); });
+  if (!lang) {   // sin idioma puesto: se mira por las palabras más corrientes
+    const s = " " + out.slice(0, 200).map(c => c.t).join(" ").toLowerCase().replace(/[^\p{L}']+/gu, " ") + " ", n = r => (s.match(r) || []).length, e = n(/ (the|you|and|is|it's|to)(?= )/g), h = n(/ (que|de|el|la|no|es|en)(?= )/g);
+    lang = e > h * 2 ? "en" : h > e * 2 ? "es" : "";
+  }
+  return out.length > 5 ? { lang, cues: out } : null;
 }
 addEventListener("message", e => {
   if (e.origin !== location.origin || typeof e.data?.subnivelTrack !== "string") return;
-  try { const t = readTrack(e.data.subnivelTrack); if (t && !tracks.some(o => o.cues.length === t.cues.length && o.cues[0].t === t.cues[0].t)) { if (/^en|^$/i.test(t.lang) && learnNames(t.cues)) ready.clear(); tracks.push(t); if (tracks.length > 6) tracks.shift(); ahead(cur); aiFill(); } } catch {}
+  try { const t = readTrack(e.data.subnivelTrack); if (t && !tracks.some(o => o.cues.length === t.cues.length && o.cues[0].t === t.cues[0].t)) { if (/^en|^$/i.test(t.lang) && learnNames(t.cues)) ready.clear(); t.asked = grabbing; tracks.push(t); if (tracks.length > 10) tracks.splice(tracks.findIndex(o => o !== track), 1); if (/^es/i.test(t.lang)) fresh(); ahead(cur); aiFill(); } } catch {}
 });
 window.postMessage({ subnivelAsk: true }, location.origin);
+const english = () => track || [...tracks].reverse().find(x => /^en/i.test(x.lang)) || tracks.find(x => !x.lang);
+
+/* ---------- El español oficial de Netflix ---------- */
+// Lo ha hecho un traductor viendo la escena. Se empareja con el inglés por el momento en que sale cada frase.
+let grabbing = false, nfState = "", nfFor = "", nfTries = 0, nfNext = 0;
+const PAIR = new WeakMap(), COVER = new WeakMap();
+function spanish(en) {
+  if (!en || !S.nf) return null; const n = tracks.length + ":" + (tracks.at(-1)?.cues.length || 0), k = PAIR.get(en); if (k && k.n === n) return k.es;
+  const starts = en.cues.filter(c => !/^[[(♪]/.test(c.t)).slice(0, 400); let best = null, top = 0;
+  for (const o of tracks) if (/^es/i.test(o.lang) && o.cues.length > en.cues.length * .3) {
+    let j = 0, hit = 0; for (const c of starts) { while (j < o.cues.length && o.cues[j].a < c.a - .4) j++; if (o.cues[j] && o.cues[j].a <= c.a + .4) hit++; }
+    const f = hit / (starts.length || 1); if (f > (o.asked ? .33 : .45) && f > top) { top = f; best = o; }
+  }
+  PAIR.set(en, { n, es: best }); return best;
+}
+function findCue(t) {
+  const o = english(); if (!o || !t) return null; const k = flat(t), at = (video()?.currentTime || 0) - shift; let best = null;
+  for (const c of o.cues) if (flat(c.t) === k && (!best || Math.abs(c.a - at) < Math.abs(best.a - at))) best = c;
+  return best;
+}
+// Lo que dice Netflix en español mientras está en pantalla este subtítulo inglés.
+function official(c) {
+  const es = c && spanish(english()); if (!es) return ""; const k = COVER.get(c); if (k && k.es === es) return k.t;
+  const got = [], some = []; for (const q of es.cues) { if (q.a > c.b) break; const o = Math.min(q.b, c.b) - Math.max(q.a, c.a); if (o <= .15) continue; some.push([o, q]); if (o >= .5 * Math.min(q.b - q.a, c.b - c.a)) got.push(q); }
+  if (!got.length && some.length) got.push(some.sort((x, y) => y[0] - x[0])[0][1]);
+  const t = got.map(q => q.t.replace(/\[[^\]]*\]|\([^)]*\)|♪/g, " ").replace(/[^\S\n]+/g, " ").split("\n").map(l => l.trim()).filter(l => /\p{L}|\d/u.test(l)).join("\n")).filter(Boolean).join("\n");
+  COVER.set(c, { es, t }); return t;
+}
+function fresh() { ready.clear(); if (cur && !frozen) setText(cur); fill(); }
+function wantSpanish() {
+  const v = video(), id = episode(); if (!S.nf || !S.on || !watching() || !v || v.readyState < 3 || grabbing) return;
+  if (nfFor !== id) { nfFor = id; nfTries = 0; nfNext = 0; nfState = ""; if (track && !findCue(read())) { track = null; shift = 0; } }
+  if (track ? spanish(track) : tracks.some(o => /^es/i.test(o.lang) && o.ep === id)) { nfState = "listo"; return; }
+  if (nfTries >= 2 || Date.now() < nfNext || /^no hay/.test(nfState)) return;
+  nfNext = Date.now() + 15000; window.postMessage({ subnivelWant: true }, location.origin);
+}
+addEventListener("message", e => {
+  const s = e.origin === location.origin && e.data?.subnivelES; if (typeof s !== "string") return;
+  if (s === "espera") { nfNext = Date.now() + 2000; return; }
+  nfState = s; if (s === "cambiando") { nfTries++; grabbing = true; clearTimeout(wantSpanish.t); wantSpanish.t = setTimeout(() => { grabbing = false; }, 9000); }
+  else { grabbing = false; if (s === "listo") for (const o of tracks) if (o.asked && !o.ep) o.ep = episode(); }
+  check();
+});
+setInterval(wantSpanish, 1000); setInterval(() => { if (grabbing) check(); }, 200);
+// Mientras está puesta la pista española, el inglés se saca del archivo y no de la pantalla.
+function spoken(t) {
+  const o = english(); if (!o) return grabbing ? cur : t; const k = flat(t);
+  const strange = grabbing || (k && !o.cues.some(c => flat(c.t) === k) && tracks.some(x => /^es/i.test(x.lang) && x.cues.some(c => flat(c.t) === k)));
+  if (!strange) return t; const p = (video()?.currentTime || 0) - shift; return o.cues.find(c => c.a <= p && c.b > p)?.t || "";
+}
 // Con la frase que está sonando se sabe por dónde vamos; se preparan las siguientes.
 function ahead(t) {
   const v = video(); if (!v || !tracks.length || !watching()) return;
@@ -1165,12 +1232,12 @@ function aiSave() {
   }
 }
 async function aiFill() {
-  if (ai.busy || !aiOn() || Date.now() < ai.rest || !watching() || !S.on) return;
-  const v = video(), o = track || tracks.find(x => /^en/i.test(x.lang)); if (!v || !o) return;
-  aiLoad(); const p = v.currentTime - shift, from = o.cues.findIndex(c => c.a > p - 2 && !AI.has(c.t));
+  if (ai.busy || grabbing || !aiOn() || Date.now() < ai.rest || !watching() || !S.on) return;
+  const v = video(), o = english(); if (!v || !o) return;
+  aiLoad(); const p = v.currentTime - shift, from = o.cues.findIndex(c => c.a > p - 2 && !AI.has(c.t) && !official(c));
   if (from < 0 || o.cues[from].a > p + 420) return;
   const near = o.cues[from].a < p + 30, list = [], seen = new Set();
-  for (let i = from; i < o.cues.length && list.length < (near ? 14 : 45); i++) if (!AI.has(o.cues[i].t) && !seen.has(o.cues[i].t)) { seen.add(o.cues[i].t); list.push(o.cues[i]); }
+  for (let i = from; i < o.cues.length && list.length < (near ? 14 : 45); i++) if (!AI.has(o.cues[i].t) && !official(o.cues[i]) && !seen.has(o.cues[i].t)) { seen.add(o.cues[i].t); list.push(o.cues[i]); }
   const items = [], where = [], lvl = S.lvl, id = ai.id;
   list.forEach((c, k) => { let n = 0; for (const u of analyse(c.t).units) if (!(u.cue && u.es)) { where.push([k, n++]); items.push(u.cue ? { i: items.length, t: u.src, c: 1 } : { i: items.length, t: u.src }); } });
   ai.busy = true;
@@ -1193,9 +1260,9 @@ async function fill() {
   if (busy) return; busy = true;
   try {
     for (;;) {
-      const v = video(), o = track || tracks.find(x => /^en/i.test(x.lang)); if (!v || !o || !S.on || !watching()) break;
-      const p = v.currentTime - shift, c = o.cues.find(c => c.a > p - .5 && c.a < p + 60 && !ready.has(c.t)); if (!c) break;
-      await prepare(c.t).wait; if (!ready.has(c.t)) break;   // si falla la traducción no se insiste
+      const v = video(), o = english(); if (!v || !o || !S.on || !watching()) break;
+      const p = v.currentTime - shift, c = o.cues.find(c => c.a > p - .5 && c.a < p + 60 && !ready.has(slot(c.t, c).k)); if (!c) break;
+      await prepare(c.t, c).wait; if (!ready.has(slot(c.t, c).k)) break;   // si falla la traducción no se insiste
     }
   } finally { busy = false; }
 }
@@ -1211,7 +1278,7 @@ function card(en, es, note, known) {
   c.append(d, n);
 }
 function stop() { const v = video(); if (!frozen) resume = !!v && !v.paused; frozen = true; v?.pause(); }
-function close(play) { sel = null; frozen = false; $("card").hidden = true; if (play && resume) video()?.play().catch(() => {}); setText(read()); }
+function close(play) { sel = null; frozen = false; $("card").hidden = true; if (play && resume) video()?.play().catch(() => {}); setText(spoken(read())); }
 async function pick(c) {
   const a = now; stop(); sel = c; draw(); const en = c.raw.replace(/[.,?!]+$/, "");
   card(en, "Traduciendo…", "", c.cue ? "" : c.k); await a.wait; if (sel !== c) return;
@@ -1238,7 +1305,7 @@ function read() {
   return out.join("\n");
 }
 let queued = false;
-function check() { queued = false; if (!host.isConnected) document.documentElement.append(host); if (!frozen) { const t = read(); if (t !== cur) setText(t); } }
+function check() { queued = false; if (!host.isConnected) document.documentElement.append(host); if (!frozen) { const t = spoken(read()); if (t !== cur) setText(t); } }
 new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(check); } }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
 
 /* ---------- Volver del segundo plano ---------- */
@@ -1285,13 +1352,13 @@ function info() {
   return [`Versión: ${"__VERSION__"}`, `Página: ${location.pathname}`, `Compatibilidad: ${"__COMPAT__" === true ? "sí" : "no"}`, `MediaSource: ${"MediaSource" in window}`, `ManagedMediaSource: ${"ManagedMediaSource" in window}`,
     `FairPlay: ${drm}`,
     `EME: ${"requestMediaKeySystemAccess" in navigator} / WebKit: ${"WebKitMediaKeys" in window}`, `Vídeo: ${v ? `estado ${v.readyState}, ${v.videoWidth}x${v.videoHeight}, pausa ${v.paused}` : "no hay"}`,
-    `Error del vídeo: ${e ? e.code + " " + e.message : "ninguno"}`, `Por adelantado: ${tracks.length} archivos, ${track ? "en uso" : "sin usar"}; a tiempo ${stats.ahead}, con espera ${stats.late}`, `IA: ${ai.key === null ? "no disponible" : ai.key ? ai.state || "con clave" : "sin clave"}, ${AI.size} frases`, `Subtítulo de la web: ${document.querySelector(BOX) ? "encontrado" : "no encontrado"}`,
+    `Error del vídeo: ${e ? e.code + " " + e.message : "ninguno"}`, `Por adelantado: ${tracks.length} archivos, ${track ? "en uso" : "sin usar"}; a tiempo ${stats.ahead}, con espera ${stats.late}`, `Español de Netflix: ${S.nf ? spanish(english()) ? "en uso" : "no" : "apagado"}; ${nfState || "sin pedir"}; intentos ${nfTries}; idiomas ${tracks.map(o => (o.lang || "?") + o.cues.length).join(" ") || "ninguno"}`, `IA: ${ai.key === null ? "no disponible" : ai.key ? ai.state || "con clave" : "sin clave"}, ${AI.size} frases`, `Subtítulo de la web: ${document.querySelector(BOX) ? "encontrado" : "no encontrado"}`,
     `Mensaje: ${(document.querySelector("[data-uia*=error],.error-page,.nfp-fatal-error")?.innerText || "ninguno").slice(0, 300)}`, `iOS: ${navigator.userAgent.slice(0, 90)}`].join("\n");
 }
 function settings() {
   const a = $("set"); a.hidden = false; a.replaceChildren();
   const add = (tag, cls, txt, fn, to = a) => { const x = document.createElement(tag); x.className = cls; x.textContent = txt; if (fn) x.onclick = fn; to.append(x); return x; };
-  const done = () => { save(); again(); look(); if (!frozen) setText(read()); settings(); };
+  const done = () => { save(); again(); look(); if (!frozen) setText(spoken(read())); settings(); };
   add("button", "b", "Listo", () => { a.hidden = true; });
   const seg = (title, key, opts) => { add("h3", "", title); const d = add("div", "seg", ""); for (const [v, n] of opts) add("button", S[key] === v ? "y" : "", n, () => { S[key] = v; done(); }, d); };
   seg("Nivel", "lvl", [[0, "Desde cero"], [1, "Fácil"], [2, "Medio"], [3, "Difícil"]]);
@@ -1300,6 +1367,8 @@ function settings() {
   add("p", "n", "Pon el audio y los subtítulos en inglés en el menú del vídeo.").style.marginTop = ".6em";
   for (const [k, n] of [["on", "Subtítulos con traducción"], ["big", "Letra grande"], ["box", "Fondo negro"], ["fill", "Llenar la pantalla (recorta bordes)"]]) {
     const b = add("button", "sw" + (S[k] ? " y" : ""), n, () => { S[k] = !S[k]; done(); }); add("b", "", S[k] ? "Sí" : "No", null, b); }
+  { const b = add("button", "sw" + (S.nf ? " y" : ""), "Español oficial de Netflix", () => { S.nf = !S.nf; nfFor = ""; done(); }); add("b", "", S.nf ? "Sí" : "No", null, b);
+    if (S.nf) add("p", "n", spanish(english()) ? "En uso: la traducción es la de Netflix." : /^no hay/.test(nfState) ? "Este título no tiene español; se usa el traductor." : watching() ? "Buscándolo… (" + (nfState || "esperando al vídeo") + ")" : "Empieza al poner un capítulo."); }
   if (ai.key !== null) {
     add("h3", "", "Traducción con IA (Gemini)");
     if (ai.key) { const b = add("button", "sw" + (S.ai ? " y" : ""), "Usar la IA", () => { S.ai = !S.ai; if (!S.ai) AI.clear(), ai.id = ""; done(); }); add("b", "", S.ai ? "Sí" : "No", null, b); }
