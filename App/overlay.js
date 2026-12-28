@@ -54,7 +54,9 @@ for (const a of DICT.values()) a.sort((x, y) => y.p.length - x.p.length);
 const RARE = { 0: 1e9, 1: 250, 2: 2500, 3: 10000 }, MAX = { 0: 0, 1: 3, 2: 2, 3: 2 };
 // Expresiones con un solo significado posible: valen aunque la frase traducida lo diga de otra forma.
 const SURE = new Set("dmv irs ged gpa 401k sophomore freshman valedictorian potluck redneck hillbilly sorority frat homecoming prom jaywalking misdemeanor felony dibs douchebag badass wuss no-brainer downsizing severance micromanage yankee-swap".split(" "));
-const sure = e => (e.p.length > 1 && e.lvl === 3) || SURE.has(e.en);
+// Expresiones hechas a mano que casi siempre quieren decir lo mismo, traduzca lo que traduzca Netflix.
+const FIRM = new Set("all of the sudden;as a matter of fact;as far as i know;as soon as possible;ask out;at first sight;at least;at the end of the day;because of;better late than never;big deal;by all means;by the way;call in sick;calm down;can't help it;can't stand;change my mind;change your mind;close call;cost an arm and a leg;crush on;cut it out;deal with;end up;every now and then;fair enough;fall asleep;fall in love;feel free;fingers crossed;for crying out loud;for god's sake;for heaven's sake;freak out;from now on;from scratch;get a grip;get a life;get along;get away with;get back at;get carried away;get fired;get in trouble;get into trouble;get off my back;get out of here;get rid of;get this straight;get to the point;get used to;give me a break;give up;good for you;had better;have a crush on;have a point;hit the nail on the head;how come;how dare you;human resources;i can't wait;i couldn't care less;in charge of;in front of;in no time;in the long run;in the meantime;it doesn't matter;just kidding;keep an eye on;keep in touch;keep it down;kid me;knock it off;leave me alone;let the cat out of the bag;long story short;look after;look forward to;lose my mind;lose your mind;make a living;make ends meet;make fun of;make it up to you;make sure;make yourself at home;mess with her;mess with him;mess with me;mess with them;mess with you;might as well;mind your own business;my bad;never mind;no big deal;no kidding;no longer;no offense;no way;no wonder;none taken;of course;on my own;on purpose;on second thought;on the other hand;on the verge of;once in a while;out of the blue;out of your mind;pain in the ass;pain in the neck;pay attention;pull yourself together;put up with;right now;sales rep;screw up;shut up;son of a bitch;sooner or later;speak of the devil;stab in the back;stab me in the back;stand up for;such a jerk;suck up to;take advantage of;take care of;take for granted;take it easy;take sides;take your time;that makes two of us;throw a party;to be honest;what a shame;what the hell;what's going on;what's the matter;what's wrong with you;who's in charge;would rather;you're welcome".split(";"));
+const sure = e => FIRM.has(e.en) || (e.p.length > 1 && e.lvl === 3) || e.p.length > 3 || SURE.has(e.en);
 
 /* Sonidos y acotaciones: [PHONE RINGING]. Se traducen siempre enteros. */
 const CUES = {};
@@ -917,7 +919,7 @@ function align(parts, es) {
   }
   for (const x of got.values()) { const t = ids(x).map(q => T[q].r).join(" "); x.c.es = /^\p{Lu}{2,}$/u.test(t) ? t : t.toLowerCase(); }
   for (const c of parts) {
-    if (c.e && sure(c.e)) c.es = c.e.es;
+    if (c.e && sure(c.e)) c.es = c.es || c.e.es.split(/, /)[0];
     // Se dice (casi) igual en los dos idiomas: no hace falta ni traducirla ni enseñar la frase entera.
     c.same = !c.label && !c.phr && (norm(c.es) === c.w || T.some(t => bare(t.r) === bare(c.w)));
     if (c.same) c.es = "";
@@ -998,11 +1000,13 @@ async function solve(a) {
   choose(a); a.done = true; return a;
 }
 // Primero las más difíciles, sin pasar del máximo del nivel, y solo las confirmadas.
-// Si falta por confirmar algo difícil, se enseña la frase entera: media ayuda confunde más.
+// Lo que no se puede confirmar se queda sin traducir; tocándolo sale la frase.
+const brief = es => es.split(/\s+/).length <= 3 && es.length <= 24;
 function choose(a) {
   for (const u of a.units) {
     const p = u.cue || !S.lvl ? [] : u.parts.filter(c => c.score && !c.label && !S.known.includes(c.k) && !/\(/.test(c.e?.es || ""));
-    u.full = !!u.es && (u.ai ? u.miss : p.some(c => !c.es && !c.same));
+    // La frase entera no da tiempo a leerla: solo sale si es tan corta como una palabra suelta ("Me ha vendido").
+    u.full = !!u.es && brief(u.es) && (u.ai ? u.miss : p.some(c => !c.es && !c.same));
     for (const c of u.parts) c.full = u.full;
   }
   for (const line of a.lines) {
@@ -1411,7 +1415,7 @@ function settings() {
   add("button", "b", "Listo", () => { a.hidden = true; });
   const seg = (title, key, opts) => { add("h3", "", title); const d = add("div", "seg", ""); for (const [v, n] of opts) add("button", S[key] === v ? "y" : "", n, () => { S[key] = v; done(); }, d); };
   seg("Nivel", "lvl", [[0, "Desde cero"], [1, "Fácil"], [2, "Medio"], [3, "Difícil"]]);
-  add("p", "n", ["La frase entera en español debajo.", "Hasta 3 por línea, también palabras básicas.", "Hasta 2 por línea: expresiones y palabras menos comunes.", "Hasta 2 por línea: solo jerga y palabras raras."][S.lvl]).style.marginTop = ".5em";
+  add("p", "n", ["La frase entera en español debajo.", "Hasta 3 palabras por línea, también básicas. Para ver la frase, tócala.", "Hasta 2 por línea: expresiones y palabras menos comunes.", "Hasta 2 por línea: solo jerga y palabras raras."][S.lvl]).style.marginTop = ".5em";
   seg("Traducción", "mode", [["auto", "Automática"], ["tap", "Al tocar"]]);
   add("p", "n", "Pon el audio y los subtítulos en inglés en el menú del vídeo.").style.marginTop = ".6em";
   for (const [k, n] of [["on", "Subtítulos con traducción"], ["big", "Letra grande"], ["box", "Fondo negro"], ["fill", "Llenar la pantalla (recorta bordes)"]]) {

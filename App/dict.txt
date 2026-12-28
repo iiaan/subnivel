@@ -26,7 +26,7 @@ at least|al menos|1
 of course|por supuesto|1
 right now|ahora mismo|1
 in front of|delante de|1
-because of|por culpa de, debido a|1
+because of|por, por culpa de|1
 so far|hasta ahora|1
 a lot|mucho|1
 no longer|ya no|1
@@ -304,6 +304,116 @@ lay _ off|despedir por recortes|2
 set _ up|tender una trampa a; organizar|2
 ask _ out|pedir una cita a|2
 sooner or later|tarde o temprano|2
+mess with you|vacilarte|2
+mess with me|vacilarme|2
+mess with him|vacilarle|2
+mess with her|vacilarle|2
+mess with them|vacilarles|2
+kid me|tomarme el pelo|2
+no kidding|no me digas|2
+just kidding|es broma|2
+crush on|estar colado por|2
+pain in the neck|un pesado|2
+pain in the ass|un coñazo|2
+close call|por los pelos|2
+get this straight|aclarar esto|2
+for crying out loud|por el amor de Dios|2
+for god's sake|por el amor de Dios|2
+for heaven's sake|por el amor de Dios|2
+out of the blue|de repente|2
+once in a while|de vez en cuando|2
+every now and then|de vez en cuando|2
+in the long run|a la larga|2
+at the end of the day|al fin y al cabo|2
+as far as i know|que yo sepa|2
+it doesn't matter|da igual|2
+how dare you|cómo te atreves|2
+give me a break|venga ya|2
+get a grip|contrólate|2
+get a life|búscate una vida|2
+get off my back|déjame en paz|2
+get out of here|lárgate, anda ya|2
+leave me alone|déjame en paz|2
+mind your own business|métete en lo tuyo|2
+what's the matter|qué pasa|2
+what's going on|qué pasa|2
+what's wrong with you|qué te pasa|2
+same here|yo también|2
+sounds good|me parece bien|2
+good for you|me alegro por ti|2
+fingers crossed|crucemos los dedos|2
+keep in touch|seguir en contacto|2
+keep an eye on|vigilar|2
+keep it down|no hagáis ruido|2
+on second thought|pensándolo mejor|2
+on the other hand|por otro lado|2
+in the meantime|mientras tanto|2
+from now on|a partir de ahora|2
+from scratch|desde cero|2
+all of the sudden|de repente|2
+as a matter of fact|de hecho|2
+as soon as possible|cuanto antes|2
+at first sight|a primera vista|2
+by all means|por supuesto|2
+by the time|para cuando|2
+no way|ni hablar|2
+no wonder|no me extraña|2
+not at all|en absoluto|2
+long story short|resumiendo|2
+better late than never|más vale tarde que nunca|2
+get carried away|dejarse llevar|2
+get to the point|ir al grano|2
+get used to|acostumbrarse a|2
+get in trouble|meterse en un lío|2
+get into trouble|meterse en un lío|2
+have a crush on|estar colado por|2
+have a point|tener razón|2
+make a living|ganarse la vida|2
+make it up to you|compensarte|2
+make ends meet|llegar a fin de mes|2
+make yourself at home|estás en tu casa|2
+take it easy|tómatelo con calma|2
+take your time|sin prisa|2
+take it back|retirarlo|2
+take for granted|dar por hecho|2
+take advantage of|aprovecharse de|2
+change your mind|cambiar de idea|2
+change my mind|cambiar de idea|2
+lose my mind|volverme loco|2
+lose your mind|volverte loco|2
+out of your mind|estás loco|2
+you're welcome|de nada|2
+speak of the devil|hablando del rey de Roma|2
+that makes two of us|ya somos dos|2
+i couldn't care less|me importa un bledo|2
+i can't wait|qué ganas|2
+can't help it|no puedo evitarlo|2
+can't stand|no soportar|2
+would rather|preferiría|2
+might as well|ya puestos|2
+had better|más vale que|2
+pay attention|prestar atención|2
+fall asleep|dormirse|2
+fall in love|enamorarse|2
+in a row|seguidos|2
+in no time|enseguida|2
+on the verge of|a punto de|2
+on my way|de camino|2
+to be honest|sinceramente|2
+what a shame|qué pena|2
+such a jerk|menudo capullo|2
+son of a bitch|hijo de puta|2
+who's in charge|quién manda|2
+in charge of|al cargo de|2
+hit the nail on the head|dar en el clavo|2
+cost an arm and a leg|costar un ojo de la cara|2
+let the cat out of the bag|irse de la lengua|2
+pull yourself together|tranquilízate|2
+stab me in the back|traicionarme|2
+stab in the back|puñalada por la espalda|2
+throw a party|hacer una fiesta|2
+no offense|sin ánimo de ofender|2
+none taken|no me ofendo|2
 #VOCABULARIO
 go along:ir,deslizar,esfumar,pasar,seguir,transcurrir,continuar
 turn away:dar_el_espalda,torcer,apartar,desviar

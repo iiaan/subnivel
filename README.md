@@ -22,6 +22,6 @@ Al empezar un capítulo la app activa un momento la pista de subtítulos en espa
 1. Se parte de la frase española entera (la oficial de Netflix si la hay).
 2. Cada palabra inglesa difícil propone traducciones: primero las que más usan los traductores de verdad (`tools/parejas.txt`, aprendido con eflomal de 145.000 pares de Tatoeba), luego las de diccionario.
 3. Solo valen las que están en esa frase, en cualquier conjugación. Se emparejan de una en una, de la más segura a la menos (*competitive linking*).
-4. Si falta alguna difícil por confirmar, sale la frase entera.
+4. Lo que no se confirma se queda sin traducir (tocándolo sale la frase), salvo expresiones hechas a mano. La frase entera solo sale en «Desde cero».
 
 `tools/medir/` mide el resultado con 3.634 frases que no se usaron para aprender.
