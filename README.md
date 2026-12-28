@@ -17,3 +17,11 @@ Con ella, los subtítulos del capítulo se envían a Google en bloques. Sin clav
 
 ## Español oficial de Netflix
 Al empezar un capítulo la app activa un momento la pista de subtítulos en español para que la web baje su archivo y vuelve a dejar la inglesa. Cada frase inglesa se empareja por tiempo con la española. Si el título no tiene español, se usa el traductor.
+
+## Cómo se decide la palabra que sale debajo
+1. Se parte de la frase española entera (la oficial de Netflix si la hay).
+2. Cada palabra inglesa difícil propone traducciones: primero las que más usan los traductores de verdad (`tools/parejas.txt`, aprendido con eflomal de 145.000 pares de Tatoeba), luego las de diccionario.
+3. Solo valen las que están en esa frase, en cualquier conjugación. Se emparejan de una en una, de la más segura a la menos (*competitive linking*).
+4. Si falta alguna difícil por confirmar, sale la frase entera.
+
+`tools/medir/` mide el resultado con 3.634 frases que no se usaron para aprender.

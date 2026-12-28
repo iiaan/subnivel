@@ -83,7 +83,7 @@ already|ya
 still|todavía,aún,seguir
 anyway|en fin,bueno,modo
 maybe|quizá,quizás,igual,vez
-wrong|mal,equivocar,malo,equivocado,pasar
+wrong|mal,equivocar,malo,equivocado
 sorry|sentir,perdón,lamentar,disculpar
 job|trabajo,empleo,puesto
 phone|teléfono,móvil,telefónico

@@ -1,13 +1,16 @@
 """Crea la parte de vocabulario de App/dict.txt (inglés -> posibles palabras en español, y formas del español).
 Fuentes: Apertium eng-spa (GPL-2.0), Open Multilingual WordNet / MCR (CC BY 3.0), simplemma (MIT), wordfreq (CC BY-SA 4.0).
-Uso: python3 tools/vocabulario.py CARPETA_DE_DATOS"""
+Y tools/parejas.txt: lo que de verdad usan los traductores (Tatoeba, CC BY 2.0 FR), que manda en el orden.
+Uso: python3 tools/vocabulario.py CARPETA_DE_DATOS UNIMORPH_SPA"""
 import collections, re, sys, xml.etree.ElementTree as ET
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import simplemma
+from morfo import Morfo
 from wordfreq import top_n_list
 D = sys.argv[1]
-lem = lambda w: simplemma.lemmatize(w, lang="es").lower()
-rank = {w: i for i, w in enumerate(top_n_list("en", 25000))}
-es_forms = [w for w in top_n_list("es", 70000) if re.fullmatch(r"[a-záéíóúüñ]+", w)]
+M = Morfo(sys.argv[2]); lem = M.lemma
+rank = {w: i for i, w in enumerate(top_n_list("en", 60000))}
+es_forms = [w for w in top_n_list("es", 90000) if re.fullmatch(r"[a-záéíóúüñ]+", w)]
 es_rank = {w: i for i, w in enumerate(es_forms)}
 PH = {l.split("|")[0] for l in open("tools/extra.txt", encoding="utf8") if " " in l.split("|")[0]}
 PART = set("up down off out over away back on in around along through apart together ahead aside by forward".split())
@@ -42,24 +45,52 @@ for line in open("tools/extra.txt", encoding="utf8"):
         en, es = line.strip().split("|")
         for x in es.split(","): add(en, x, 9)
 forms = collections.defaultdict(set)
-for w in es_forms: forms[lem(w)].add(w)
+for w in es_forms:
+    for l in M.lemmas(w): forms[l].add(w)
 MAN = {"ir": "voy vas va vamos vais van iba ibas íbamos iban fui fuiste fue fuimos fueron iré irás irá iremos irán iría vaya vayas vayan vayamos ve vete yendo ido", "ser": "soy eres es somos sois son era eras éramos eran fui fuiste fue fuimos fueron será serás serán sería serían sea seas sean seamos sido siendo", "venir": "vino viene vienen ven", "ver": "ve ven vio visto vea veo", "creer": "creo cree", "sentir": "siento siente sintió", "sentar": "siento siéntate", "decir": "di dime dilo diga", "hacer": "haz hazlo hecho", "saber": "sé sepa", "dar": "di dame dé"}
 for k, v in MAN.items(): forms[k] |= set(v.split())
+STAT = {}
+for l in open("tools/parejas.txt", encoding="utf8"):
+    w, r = l.strip().split("|"); STAT[w] = [(x.split(":")[0], float(x.split(":")[1])) for x in r.split(",")]
+FUNC = set("el la los las lo un una de del al a en que se le les me te nos os y o su sus mi tu".split())
+HAND = collections.defaultdict(list)
+for l in open("tools/extra.txt", encoding="utf8"):
+    if "|" in l: HAND[l.split("|")[0].lower().strip()] += [x.strip() for x in l.strip().split("|")[1].split(",")]
+for w in STAT:
+    if w in rank and rank[w] >= 60: V[w]
 used, out = set(), []
 for en in sorted(V, key=lambda w: rank.get(w, -1)):
-    best = []
-    for es, n in V[en].most_common():
+    best = []; st = STAT.get(en, [])
+    LIGHT = {"hacer", "ser", "ir", "tener", "estar", "haber", "dar", "querer", "poder", "poner", "decir", "bien", "tiempo", "cosa"}
+    st = [(x, p) for x, p in st if x in V[en] or x in HAND.get(en, []) or p >= (.3 if x in LIGHT else .05)]
+    order = [x for x, p in st if p >= .15] + HAND.get(en, []) + [x for x, p in st if p < .15] + [x for x, _ in V[en].most_common()]
+    for es in order:
+        if es in FUNC: continue
         ws = [lem(x) if x not in forms else x for x in es.split()]
         if all(w in forms for w in ws):
             k = "_".join(ws)
             if k not in best: best.append(k)
-    if best: best = best[:14]; out.append(en + ":" + ",".join(best)); used |= {w for b in best for w in b.split("_")}
-fl = []
+    if best: best = best[:16]; out.append(en + ":" + ",".join(best)); used |= {w for b in best for w in b.split("_")}
+# Conjugaciones completas de los verbos que se usan. Muchos se conjugan igual: se guarda cada modelo una vez.
+verb = collections.defaultdict(set)
+for l in open(sys.argv[2], encoding="utf8"):
+    p = l.rstrip("\n").split("\t")
+    if len(p) == 3 and p[0] in used and p[2][0] == "V" and re.fullmatch(r"[a-záéíóúüñ]+", p[1]): verb[p[0]].add(p[1])
+fl, models = [], {}
 for l in sorted(used):
-    fs = sorted(forms[l] - {l}, key=lambda w: es_rank.get(w, 1e9))[:45]
+    fs = sorted((forms[l] | verb.get(l, set())) - {l}, key=lambda w: (es_rank.get(w, 1e9), w))
+    if l not in verb: fs = fs[:45]
+    if l in verb: fs = sorted(verb[l] - {l}); 
     c = 0                                      # prefijo común, para que ocupe menos
     while fs and c < len(l) and all(f[:c + 1] == l[:c + 1] for f in fs): c += 1
-    fl.append(f"{l}:{c}:" + ",".join(f[c:] for f in fs))
+    x = ",".join(f[c:] for f in fs); fl.append([l, c, x])
+    if l in verb:
+        ex = sorted(forms[l] - verb[l] - {l})  # lo que solo trae la otra fuente
+        if ex: fl.append([l, 0, ",".join(ex)])
+n = collections.Counter(x for _, _, x in fl if len(x) > 30)
+for x, k in n.items():
+    if k > 1: models[x] = f"@{len(models)}"
+fl = [f"={m[1:]}:{x}" for x, m in models.items()] + [f"{l}:{c}:{models.get(x, x)}" for l, c, x in fl]
 base = open("App/dict.txt", encoding="utf8").read().split("\n#VOCABULARIO\n")[0].rstrip("\n")
 open("App/dict.txt", "w", encoding="utf8").write(base + "\n#VOCABULARIO\n" + "\n".join(out) + "\n#FORMAS\n" + "\n".join(fl) + "\n")
 print(len(out), "palabras inglesas;", len(fl), "lemas españoles")

@@ -337,3 +337,6 @@ proprietary programs.  If your program is a subroutine library, you may
 consider it more useful to permit linking proprietary applications with the
 library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.
+
+Además: tools/parejas.txt se ha calculado con frases de Tatoeba (tatoeba.org, CC BY 2.0 France) y las conjugaciones
+del español salen de UniMorph (github.com/unimorph/spa, CC BY-SA 3.0).

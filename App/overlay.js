@@ -28,7 +28,13 @@ function bases(w) {
   if (/'s$/.test(w)) o.push(w.slice(0, -2));
   return o;
 }
-const DICT = new Map(), VOC = new Map(), FORM = new Map();
+const LEMMA = new Set(), DICT = new Map(), VOC = new Map();
+// Forma española → posibles palabras de diccionario: "murió" → morir.
+const FORM = { root: new Map(), memo: new Map(), get(w) {
+  let o = this.memo.get(w); if (o !== undefined) return o; o = LEMMA.has(w) ? [w] : [];
+  for (let i = w.length; i >= 0; i--) for (const [l, s] of this.root.get(w.slice(0, i)) || []) if (l !== w && s().has(w.slice(i)) && !o.includes(l)) o.push(l);
+  o = o.length ? o : undefined; if (this.memo.size > 20000) this.memo.clear(); this.memo.set(w, o); return o;
+} };
 {
   const [exprs, rest = ""] = "__DICT__".split("\n#VOCABULARIO\n"), [voc, forms = ""] = rest.split("\n#FORMAS\n");
   exprs.split("\n").filter(Boolean).forEach(l => {
@@ -36,8 +42,12 @@ const DICT = new Map(), VOC = new Map(), FORM = new Map();
     (DICT.get(p[0]) || DICT.set(p[0], []).get(p[0])).push(e);
   });
   for (const l of voc.split("\n")) { const i = l.indexOf(":"); if (i > 0) VOC.set(l.slice(0, i), l.slice(i + 1)); }
-  const put = (f, l) => { const a = FORM.get(f); if (!a) FORM.set(f, [l]); else if (!a.includes(l)) a.push(l); };
-  for (const l of forms.split("\n")) if (l) { const [w, n, f] = l.split(":"), pre = w.slice(0, +n); put(w, w); if (f) for (const x of f.split(",")) put(pre + x, w); }
+  // Cada lema guarda su raíz y sus terminaciones; las formas se buscan al vuelo, sin desplegarlas todas.
+  const models = [], set = x => { let v; return () => v || (v = new Set(x.split(","))); };
+  for (const l of forms.split("\n")) if (l) {
+    const [w, n, f] = l.split(":"); if (w[0] === "=") { models[+w.slice(1)] = set(n); continue; }
+    const pre = w.slice(0, +n), e = [w, f ? f[0] === "@" ? models[+f.slice(1)] : set(f) : null], a = FORM.root.get(pre); LEMMA.add(w); if (e[1]) a ? a.push(e) : FORM.root.set(pre, [e]);
+  }
 }
 for (const a of DICT.values()) a.sort((x, y) => y.p.length - x.p.length);
 // Nivel 0: frase entera en español. En los demás, a partir de qué rareza se traduce y cuántas cosas por línea.
@@ -797,8 +807,10 @@ const allCaps = s => !/[a-z]/.test(s) && (s.match(/[A-Z]{2,}/g) || []).length >=
 const TRIVIAL = new Set("ok okay hi hello hey bye goodbye yes yeah yep yup nope nah no oh ah uh um hmm huh wow whoa ooh aw ugh gosh please thanks thank sir miss mister mrs hotel taxi radio video email internet pizza restaurant normal idea animal final total".split(" "));
 const PARTICLE = /^(up|down|off|out|over|away|back|on|in|around|along|through|apart|together|ahead|aside|by|forward)$/;
 
+// Contracciones: gramática básica, no vocabulario.
+const SHORT = /^(i|you|he|she|it|we|they|this|that|there|here|what|who|how|where|when|why|let|do|does|did|is|are|was|were|have|has|had|wo|ca|could|should|would|must|might|need|ain|does|don|doesn|didn|isn|aren|wasn|weren|haven|hasn|hadn|won|can|couldn|shouldn|wouldn|mustn|mightn|needn)(n't|'(s|re|ve|ll|d|m|t))('ve)?$/;
 // Parte un trozo de diálogo en expresiones del diccionario o palabras sueltas.
-function parse(text) {
+function parse(text, solo) {
   const toks = text.split(/\s+/).filter(Boolean), out = [];
   for (let i = 0; i < toks.length;) {
     const w = norm(toks[i]); let hit = null;
@@ -806,6 +818,8 @@ function parse(text) {
       for (const e of DICT.get(b) || []) {
         // Las siglas (SAT, IRS) solo cuentan en mayúsculas; "sat" es el pasado de "sit".
         if (/^(sat|ged|gpa|dea|irs|dmv)$/.test(e.en) && !/[A-Z]{3}/.test(toks[i])) continue;
+        // "what kind of music" es "qué clase de", no "un poco".
+        if (e.en === "kind of" && /^(what|this|that|some|any|the|a|which|every|other|same|these|those|all|right|my|of)$/.test(norm(toks[i - 1] || ""))) continue;
         // Las formas irregulares de nivel fácil solo valen si coinciden tal cual.
         if (e.p.length === 1 && b !== w && e.lvl === 1) continue;
         if (e.p.every((q, j) => { const t = norm(toks[i + j] || ""); return t && (q === "_" || bases(t).includes(q)) && (j === e.p.length - 1 || !/[.?!,]$/.test(toks[i + j])); })
@@ -814,9 +828,9 @@ function parse(text) {
     }
     // Verbo con partícula: "settle down" es una sola cosa, no "settle" y "down".
     let phr = "";
-    if ((!hit || hit.p.length === 1) && i + 1 < toks.length && !/[.?!,;:]$/.test(toks[i]) && PARTICLE.test(norm(toks[i + 1]))) phr = bases(w).map(b => b + " " + norm(toks[i + 1])).find(k => VOC.has(k)) || "";
+    if (!solo && (!hit || hit.p.length === 1) && i + 1 < toks.length && !/[.?!,;:]$/.test(toks[i]) && PARTICLE.test(norm(toks[i + 1]))) phr = bases(w).map(b => b + " " + norm(toks[i + 1])).find(k => VOC.has(k)) || "";
     let len = 2;   // también separado: "back me up"
-    if (!phr && (!hit || hit.p.length === 1) && i + 2 < toks.length && /^(me|you|him|her|it|us|them|this|that)$/.test(norm(toks[i + 1])) && PARTICLE.test(norm(toks[i + 2])) && !/[.?!,;:]$/.test(toks[i] + toks[i + 1])) {
+    if (!solo && !phr && (!hit || hit.p.length === 1) && i + 2 < toks.length && /^(me|you|him|her|it|us|them|this|that)$/.test(norm(toks[i + 1])) && PARTICLE.test(norm(toks[i + 2])) && !/[.?!,;:]$/.test(toks[i] + toks[i + 1])) {
       phr = bases(w).map(b => b + " " + norm(toks[i + 2])).find(k => VOC.has(k)) || ""; len = 3;
     }
     if (phr) hit = null;
@@ -825,12 +839,12 @@ function parse(text) {
     if (/^[A-Z][A-Z .'-]+:$/.test(toks[i])) { out.push(c); i++; c.raw = toks[i - 1]; c.e = null; c.label = true; continue; }   // MICHAEL:
     const keys = phr ? [phr] : hit && n > 1 ? [hit.en] : [...new Set(w ? bases(w) : [])];
     for (const k of keys) if (VOC.has(k)) c.voc.push(...VOC.get(k).split(","));
-    if (/^(would|should|could|must|have|had|i've) (have|been)$/.test(c.k)) c.voc = [];   // auxiliares: solos no dicen nada
+    if (/^(would|should|could|must|have|had|i've) (have|been)$/.test(c.k)) { c.voc = []; c.aux = true; }   // auxiliares: solos no dicen nada
     else if (hit && !/\(/.test(hit.es)) for (const x of hit.es.toLowerCase().split(/[,;] */)) for (const l of n > 1 && x.includes(" ") ? [x.replace(/ /g, "_")] : FORM.get(x) || []) c.voc.push(l);
-    if (hit) c.score = hit.lvl >= S.lvl ? hit.lvl * 1e5 + n : 0;
+    if (c.aux) c.score = 0; else if (hit) c.score = hit.lvl >= S.lvl && !(n === 1 && SHORT.test(w)) ? hit.lvl * 1e5 + n : 0;
     else if (phr) c.score = S.lvl < 3 ? 8e4 : 0;
-    else if (w.length > 2 && /^[a-z-]+$/.test(w) && !TRIVIAL.has(w) && !(NAMES.has(w.replace(/'s$/, "")) && /^[^a-z]*[A-Z]/.test(toks[i]))) {
-      const r = Math.min(...bases(w).map(b => rank.get(b) ?? 1e6)), name = /^[^a-z]*[A-Z]/.test(toks[i]) && (i > 0 || r > 5000);
+    else if (w.length > 2 && /^[a-z-]+$/.test(w) && !TRIVIAL.has(w) && !SHORT.test(norm(toks[i])) && !(NAMES.has(w.replace(/'s$/, "")) && /^[^a-z]*[A-Z]/.test(toks[i]))) {
+      const r = Math.min(...bases(w).map(b => rank.get(b) ?? 1e6)), name = /^[^a-z]*[A-Z]/.test(toks[i]) && (i > 0 || r > 5000 || !bases(w).some(b => VOC.has(b)) || CAST.has(w));
       // Las mayúsculas suelen ser nombres propios: no se traducen solas.
       if (r > RARE[S.lvl] && !name) c.score = Math.min(r, 9e4);
     }
@@ -848,8 +862,30 @@ const lemmas = w => {
   if (m) { const s = m[1].normalize("NFD").replace(/([aeiou])\u0301/g, "$1").normalize("NFC"); l = FORM.get(m[1]) || FORM.get(s); }
   return l || [];
 };
+const bare = w => w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+// Parecido de escritura (0 a 1): trozo común más largo respetando el orden. "eczema"/"eccema".
+function alike(a, b) {
+  a = bare(a); b = bare(b); let p = new Array(b.length + 1).fill(0);
+  for (const x of a) { const q = [0]; for (let j = 0; j < b.length; j++) q.push(x === b[j] ? p[j] + 1 : Math.max(p[j + 1], q[j])); p = q; }
+  return p[b.length] / Math.max(a.length, b.length);
+}
+// "live in", "travel by": si no se confirma como verbo compuesto, se mira cada palabra por separado.
+function relax(a, u, es) {
+  if (!u.parts.some(c => c.phr && !c.es)) return; const out = [];
+  for (const c of u.parts) {
+    if (!c.phr || c.es) { out.push(c); continue; }
+    const l = a.lines.find(l => l.includes(c)), n = parse(c.raw, true); if (l) l.splice(l.indexOf(c), 1, ...n); out.push(...n);
+  }
+  u.parts = out; align(u.parts, es);
+}
+const LIGHT = new Set("hacer ser ir tener estar haber dar querer poder poner decir llevar pasar".split(" "));
+const W = { rank: .5, pos: 6 };   // pesos ajustados con 3.600 frases traducidas por personas (tools/medir)
 function align(parts, es) {
-  const T = (es.match(/[\p{L}\p{N}]+/gu) || []).map(r => ({ r, l: lemmas(r.toLowerCase()) })), C = [], n = parts.length;
+  const T = (es.match(/[\p{L}\p{N}]+/gu) || []).map((r, i, all) => {
+    let l = lemmas(r.toLowerCase());   // "fue" es de "ser" o de "ir" según lo que tenga alrededor
+    if (/^(fui|fuiste|fue|fuimos|fuisteis|fueron|fuera|fueran)$/i.test(r)) { const go = /^(a|al|hacia|para|de|del|por|con|hasta|corriendo|directo)$/i.test(all[i + 1] || "") && !/^(de|del|por|para|con)$/i.test(all[i + 1]) || /^(se|me|te|nos)$/i.test(all[i - 1] || "") || i === all.length - 1; l = go ? ["ir"] : ["ser"]; }
+    return { r, l };
+  }), C = [], n = parts.length;
   parts.forEach((c, i) => {
     c.es = ""; if (c.label) return;
     c.voc.forEach((v, k) => {
@@ -857,21 +893,34 @@ function align(parts, es) {
       for (let j = 0; j + p.length <= T.length; j++) {
         if (!p.every((x, q) => T[j + q].l.includes(x) || T[j + q].r.toLowerCase() === x)) continue;
         const far = Math.abs((i + .5) / n - (j + .5) / T.length);
-        if (far > .6 && n > 5) continue;
-        C.push({ c, j, m: p.length, cost: Math.min(k, 8) / 2 + far * 6 - (p.length - 1) * 2 });
+        if (far > .6 && n > 5 && k > 2) continue;
+        if (k > 0 && far > .25 && LIGHT.has(v) && n > 3) continue;   // "tener", "hacer"… valen para todo: solo si están en su sitio
+        C.push({ c, j, m: p.length, cost: Math.min(k, 8) * W.rank + far * W.pos - (p.length - 1) * 2 });
       }
     });
   });
+  // Palabras largas que se escriben casi igual, aunque no estén en el vocabulario.
+  parts.forEach((c, i) => {
+    if (c.label || c.phr || !(c.w.length >= 6)) return;
+    T.forEach((t, j) => { if (t.r.length >= 5 && alike(c.w, t.r) >= .72) C.push({ c, j, m: 1, cost: 3 + Math.abs((i + .5) / n - (j + .5) / T.length) * 6 }); });
+  });
   const used = new Set(); C.sort((a, b) => a.cost - b.cost);
-  for (const x of C) {
-    const ids = Array.from({ length: x.m }, (_, q) => x.j + q);
-    if (x.c.es || ids.some(q => used.has(q))) continue;
-    ids.forEach(q => used.add(q)); const t = ids.map(q => T[q].r).join(" ");
-    x.c.es = /^\p{Lu}{2,}$/u.test(t) ? t : t.toLowerCase();
+  // Primero la pareja más segura; cada palabra se usa una sola vez.
+  const got = new Map(), ids = x => Array.from({ length: x.m }, (_, q) => x.j + q), free = x => !ids(x).some(q => used.has(q));
+  const take = x => { ids(x).forEach(q => used.add(q)); got.set(x.c, x); }, drop = x => { ids(x).forEach(q => used.delete(q)); got.delete(x.c); };
+  for (const x of C) if (!got.has(x.c) && free(x)) take(x);
+  // Si a una palabra se la ha quitado otra que tenía más opciones, se recolocan: "dry towel" → "toalla seca".
+  for (const x of C) if (!got.has(x.c)) {
+    const y = [...got.values()].filter(y => ids(y).some(q => ids(x).includes(q))); if (y.length !== 1) continue;
+    drop(y[0]); const z = free(x) && C.find(z => z.c === y[0].c && z.cost < y[0].cost + 4 && free(z) && !ids(z).some(q => ids(x).includes(q)));
+    if (z) { take(x); take(z); } else take(y[0]);
   }
+  for (const x of got.values()) { const t = ids(x).map(q => T[q].r).join(" "); x.c.es = /^\p{Lu}{2,}$/u.test(t) ? t : t.toLowerCase(); }
   for (const c of parts) {
     if (c.e && sure(c.e)) c.es = c.e.es;
-    else if (norm(c.es) === c.w) c.es = "";      // se dice igual en los dos idiomas
+    // Se dice (casi) igual en los dos idiomas: no hace falta ni traducirla ni enseñar la frase entera.
+    c.same = !c.label && !c.phr && (norm(c.es) === c.w || T.some(t => bare(t.r) === bare(c.w)));
+    if (c.same) c.es = "";
   }
 }
 // Lee el subtítulo completo: separa acotaciones, personas que hablan y líneas.
@@ -930,7 +979,7 @@ async function solve(a) {
     a.joined = talk.length > 1 && said.length !== talk.length; const all = a.joined || talk.length < 2 ? said.join(" – ") : "";
     await Promise.all(a.units.map(async u => {
       if (u.cue) { if (!u.es && /\p{L}/u.test(u.src)) u.es = await trCue(u.src).catch(() => ""); u.parts[0].es = u.es || ""; return; }
-      u.es = all || said[talk.indexOf(u)]; align(u.parts, u.es);
+      u.es = all || said[talk.indexOf(u)]; align(u.parts, u.es); relax(a, u, u.es);
     }));
     choose(a); a.done = true; return a;
   }
@@ -944,7 +993,7 @@ async function solve(a) {
       const es = await trNames(s.map(flat).join(" ")), me = s.indexOf(a.key), all = s.map((t, i) => i === me ? u.parts : parse(flat(t)));
       align(all.flat(), es); u.es = share(s.map(flat), es)[me]; if (u.es) return;
     }
-    if (/\p{L}/u.test(u.src)) u.es = await trNames(u.src); align(u.parts, u.es || "");
+    if (/\p{L}/u.test(u.src)) u.es = await trNames(u.src); align(u.parts, u.es || ""); relax(a, u, u.es || "");
   }));
   choose(a); a.done = true; return a;
 }
@@ -953,7 +1002,7 @@ async function solve(a) {
 function choose(a) {
   for (const u of a.units) {
     const p = u.cue || !S.lvl ? [] : u.parts.filter(c => c.score && !c.label && !S.known.includes(c.k) && !/\(/.test(c.e?.es || ""));
-    u.full = !!u.es && (u.ai ? u.miss : p.some(c => !c.es));
+    u.full = !!u.es && (u.ai ? u.miss : p.some(c => !c.es && !c.same));
     for (const c of u.parts) c.full = u.full;
   }
   for (const line of a.lines) {
