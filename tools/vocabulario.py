@@ -59,6 +59,10 @@ for l in open("tools/extra.txt", encoding="utf8"):
     if "|" in l: HAND[l.split("|")[0].lower().strip()] += [x.strip() for x in l.strip().split("|")[1].split(",")]
 for w in STAT:
     if w in rank and rank[w] >= 60: V[w]
+for l in HAND.values():                       # lo escrito a mano vale siempre, aunque sea una palabra rara
+    for x in l:
+        for w in x.split():
+            if w not in forms and lem(w) not in forms: forms[w] |= {w, w + ('s' if w[-1] in 'aeiou' else 'es')}
 used, out = set(), []
 for en in sorted(V, key=lambda w: rank.get(w, -1)):
     best = []; st = STAT.get(en, [])

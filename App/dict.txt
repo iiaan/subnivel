@@ -472,6 +472,7 @@ throw out:tirar,echar,expulsar,absolver,rechazar,avanzar,exponer,proponer,propug
 pay out:pagar
 serve up:servir
 dig up:desenterrar,encontrar,excavar
+stapler:grapadora
 hole up:invernar
 dope off:adormecer,dormir
 drop off:dejar,adormecer,dormir,caer,disminuir,agravar,bajar,deteriorar,empeorar,abandonar,perder
@@ -1795,7 +1796,7 @@ study:estudiar,estudio,aprender,cursar,analizar,contemplar,meditar,considerar,es
 word:palabra,vocablo,biblia,formular,biblia_cristiana,libro,el_palabra,el_escritura,debate,discusión,intercambio
 across:cruzar,través,frente,atravesar,ancho,a_través_de,a_través,transversalmente
 action:acción,acto,hecho,caso,causa,proceso,completar,demandar,litigar,proceder,procesar
-clear:claro,despejar,aclarar,limpiar,liquidar,retirar,limpio,solucionar,arreglar,ordenar,recoger
+clear:claro,despejar,carraspear,aclarar,limpiar,liquidar,retirar,limpio,solucionar,arreglar,ordenar
 gave:dar,regalar,ceder,dejar
 gets:llegar
 himself:mismo,solo,él
@@ -5328,7 +5329,7 @@ slide:deslizar,correr,diapositiva,deslizamiento,tobogán,resbalar,transparencia
 stem:raíz,vástago,caña,cánula,radical,tema,tallo
 summit:cumbre,cima,pico,alcanzar_el_cima,cresta,auge
 talented:talentoso,talento,dotado,privilegiado
-throat:garganta,cuello
+throat:garganta,carraspear,cuello
 tiger:tigre
 touched:tocar,conmover
 toy:juguete,jugar
@@ -7291,7 +7292,7 @@ comply:cumplir
 cope:manejar,soportar,capa_pluvial
 counted:contar
 crashed:estrellar,chocar
-creepy:repugnante,escalofriante,raro,siniestro
+creepy:repugnante,escalofriante,raro,siniestro,repelús
 denmark:dinamarca
 divorced:divorciar,divorciado
 donate:donar,dar
@@ -10836,7 +10837,7 @@ skeptical:escéptico
 sleepy:sueño,cansado
 smoothly:bien
 speeding:velocidad,aceleración,acelerar,darse_prisa
-staple:grapa,básico,materia_prima
+staple:grapa,grapar,básico,materia_prima
 stirring:revolver,emocionante,inspiración,apasionante
 strand:colgado,atrapado,hebra,cadena
 stunned:anonadar,atónito
@@ -11044,7 +11045,7 @@ morale:moral,espíritu_de_cuerpo
 mornings:mañana
 mute:mudo
 needless:innecesario,gratuito
-nerd:friki,nerd
+nerd:empollón,friki,nerd
 nokia:nokia
 novelty:novedad,primicia,dije
 optimism:optimismo
@@ -12168,7 +12169,7 @@ captivity:cautiverio,cautividad,pena_de_prisión
 catastrophe:catástrofe,desastre,tragedia
 chemotherapy:quimioterapia
 cleansing:limpieza,limpiador,depuración
-clears:aclarar
+clears:carraspear,aclarar
 commute:cambiar,intercambiar
 complementary:complementario
 concussion:conmoción_cerebral
@@ -26397,6 +26398,7 @@ carpeta:7:s
 carpintero:10:s
 carpintería:0:
 carraca:0:
+carraspear:8:@36
 carrera:7:s
 carreta:7:s
 carretera:9:s
@@ -29744,6 +29746,7 @@ empleador:9:es,a
 emplear:5:a,an,ando,ó,aron,arse,aba,aban,amos,e,en,ará,arlos,arlo,arán,aría
 empleo:6:s
 empobrecer:6:@5
+empollón:8:es
 empotrar:7:do,da,dos
 emprender:4:@119
 empresa:7:s
@@ -31799,6 +31802,8 @@ granola:0:
 grant:0:
 granular:4:@53
 grapa:5:s
+grapadora:9:s
+grapar:4:@36
 grasa:5:s
 grasiento:8:a
 grasoso:6:a
@@ -38597,6 +38602,7 @@ repasar:3:@106
 repaso:0:
 repatriación:0:
 repeler:3:ela,elamos,elan,elas,ele,eled,eledla,eledlas,eledle,eledles,eledlo,eledlos,eledme,elednos,elemos,elen,eleos,eleremos,elerla,elerlas,elerle,elerles,elerlo,elerlos,elerme,elernos,eleros,elerse,elerte,elerá,elerán,elerás,eleré,eleréis,elería,eleríais,eleríamos,elerían,elerías,eles,elida,elidas,elido,elidos,eliendo,eliera,elierais,elieran,elieras,eliere,eliereis,elieren,elieres,elieron,eliese,elieseis,eliesen,elieses,elimos,eliste,elisteis,eliéndola,eliéndolas,eliéndole,eliéndoles,eliéndolo,eliéndolos,eliéndome,eliéndonos,eliéndoos,eliéndose,eliéndote,eliéramos,eliéremos,eliésemos,elió,elo,eláis,elámonos,elámoos,elámosla,elámoslas,elámosle,elámosles,elámoslo,elámoslos,elámoste,elás,elé,eléis,elés,elí,elía,elíais,elíamos,elían,elías,élala,élalas,élale,élales,élalo,élalos,élame,élanla,élanlas,élanle,élanles,élanlo,élanlos,élanme,élannos,élanos,élanse,élase,élela,élelas,élele,éleles,élelo,élelos,éleme,élenos,élete
+repelús:7:es
 repente:0:
 repentinamente:0:
 repentino:8:a,os,as
