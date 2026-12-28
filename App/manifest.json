@@ -1,8 +1,8 @@
 {
- "version": 9,
+ "version": 10,
  "api": 1,
  "files": {
-  "overlay.js": "b8251d99e6f38969bd286fc9f6eedc2c6eeb88c682017cc75ef2df54e83ee6ff",
+  "overlay.js": "6a54e6d1ba6b80b51e107850092f714aebaabf883c57633eaf8c4ded6713dfdd",
   "compat.js": "f2ad6d782e6cfb3a3b541d6f3369c6e83f394045812a25f3c45f527d8e08769d",
   "dict.txt": "110ec61fe633d59e53e866a91d9f06028599f0547089d7d598da82e9a90d4473"
  }

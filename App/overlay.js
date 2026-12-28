@@ -86,7 +86,6 @@ crowd cheering|el público vitorea
 (speaking|talking) indistinctly|habla sin que se entienda
 mouthing( words)?|mueve los labios sin hablar
 (music playing|♪+)|suena música
-(upbeat|soft|gentle|dramatic|slow|rock|jazz|classical) music( playing| plays)?|suena música
 theme (music|song)( playing| plays)?|sintonía
 (keyboard (clacking|clicking)|typing)|teclea
 (horn (honks|honking)|car horn honks)|pitan con el claxon
@@ -113,7 +112,25 @@ over (the )?(pa|intercom)|por megafonía
 (imitates|imitating|mimics) .+|hace una imitación
 beatboxing|hace ritmos con la boca
 thud|golpe seco
-crash|estruendo`.split("\n").forEach(l => { const i = l.lastIndexOf("|"); CUES[l.slice(0, i)] = l.slice(i + 1); });
+crash(es|ing)?|estruendo
+(loud |distant |heavy )?(banging|thudding|thumping|pounding)|golpes
+(loud |metallic )?(clattering|clatter|rattling|clanging|clanking)|traqueteo
+(loud |electronic |rapid |steady )?(beeping|beeps)|pitidos
+(loud |electric |electrical )?(buzzing|buzz)|zumbido
+(loud |metal |metallic )?(creaking|squeaking)|chirridos
+(loud |distant )?(explosion|explosions)|explosión
+(loud |distant |heavy )?rumbling|retumbo
+(footsteps|steps) (fading|receding|depart|departing)|pasos que se alejan
+toilet (flushes|flushing|flush)|tiran de la cadena
+(stomach) (growls|growling|rumbles|rumbling|gurgling)|le rugen las tripas
+mouths( words)?|mueve los labios sin hablar
+(no|without) (audio|audible dialogue|sound|dialogue)|sin sonido
+(record scratch|record scratches)|frenazo de vinilo
+(kisses|kissing|smooches)|beso
+(static|static crackling)|interferencias
+(feedback|feedback whines|microphone feedback)|se acopla el micrófono
+(speaking|speaks|talking) (foreign language|in foreign language|in native language)|habla en otro idioma
+(speaking|talking) (indistinct|inaudibly)|habla sin que se entienda`.split("\n").forEach(l => { const i = l.lastIndexOf("|"); CUES[l.slice(0, i)] = l.slice(i + 1); });
 const CUE = Object.entries(CUES).map(([r, es]) => [new RegExp("^(?:" + r + ")$"), es]);
 function cueText(s) { return s.replace(/[[\]()♪*]/g, " ").replace(/\s+/g, " ").trim().replace(/[.!:]+$/, "").toLowerCase(); }
 /* Nombres propios que también son palabras: Bandit, Creed, Holly. No se traducen.
@@ -158,16 +175,620 @@ const STYLE = [
 ];
 function polish(es, en) { for (const [w, a, b] of STYLE) if (w.test(en)) es = es.replace(a, b); return es; }
 
-const WHO = { man: "Un hombre", woman: "Una mujer", boy: "Un niño", girl: "Una niña", baby: "Un bebé", cat: "Un gato", kitten: "Un gatito", dog: "Un perro", crowd: "El público", audience: "El público" };
-const DOES = { meows: "maúlla", meowing: "maúlla", purrs: "ronronea", purring: "ronronea", hisses: "bufa", hissing: "bufa", barks: "ladra", barking: "ladra", growls: "gruñe", whimpers: "gimotea", laughs: "se ríe", laughing: "se ríe", chuckles: "se ríe un poco", chuckling: "se ríe un poco", sighs: "suspira", sighing: "suspira", scoffs: "resopla con desprecio", groans: "se queja", groaning: "se queja", grunts: "gruñe", grunting: "gruñe", gasps: "se queda sin aliento", screams: "grita", screaming: "grita", whispers: "susurra", whispering: "susurra", coughs: "tose", coughing: "tose", exhales: "suelta el aire", "clears throat": "carraspea", sobs: "llora", sobbing: "llora", cries: "llora", crying: "llora", yawns: "bosteza", sneezes: "estornuda", snores: "ronca", snoring: "ronca", sniffles: "se sorbe la nariz", sings: "canta", singing: "canta" };
+/* ---------- Gramática de los sonidos: quién o qué + qué hace ----------
+   [fireworks popping] → "fuegos artificiales estallando". Se montan aquí, sin pasar por el traductor,
+   porque un trozo sin verbo conjugado no es una frase y el traductor lo interpreta mal. */
+// verbo inglés | infinitivo (los regulares en -ar basta con el infinitivo) | él | ellos | gerundio
+const VERBS = new Map(), THINGS = new Map(), FOLK = new Map(), ADJ = new Map(), HOW = new Map();
+`meow|maullar|maúlla|maúllan|maullando
+purr|ronronear
+yowl|maullar|maúlla|maúllan|maullando
+hoot|ulular
+coo|balbucear
+babble|balbucear
+beat|latir|late|laten|latiendo
+flap|aletear
+gallop|galopar
+scratch|arañar
+scrape|arrastrarse|se arrastra|se arrastran|arrastrándose
+snap|partirse|se parte|se parten|partiéndose
+smash|romperse|se rompe|se rompen|rompiéndose
+fire|disparar
+strike|dar la hora|da la hora|dan la hora|dando la hora
+zip|cerrarse|se cierra|se cierran|cerrándose
+walk|andar
+dance|bailar
+strum|rasguear
+kiss|besarse|se besa|se besan|besándose
+hiss|bufar
+bark|ladrar
+growl|gruñir|gruñe|gruñen|gruñendo
+snarl|gruñir|gruñe|gruñen|gruñendo
+whimper|gimotear
+whine|gimotear
+howl|aullar|aúlla|aúllan|aullando
+chirp|piar|pía|pían|piando
+tweet|piar|pía|pían|piando
+squawk|graznar
+caw|graznar
+quack|graznar
+crow|cantar
+neigh|relinchar
+whinny|relinchar
+moo|mugir|muge|mugen|mugiendo
+bleat|balar
+oink|gruñir|gruñe|gruñen|gruñendo
+squeal|chillar
+croak|croar
+buzz|zumbar
+laugh|reírse|se ríe|se ríen|riéndose
+chuckle|reírse un poco|se ríe un poco|se ríen un poco|riéndose un poco
+giggle|soltar risitas|suelta risitas|sueltan risitas|soltando risitas
+snicker|reírse por lo bajo|se ríe por lo bajo|se ríen por lo bajo|riéndose por lo bajo
+cackle|reírse a carcajadas|se ríe a carcajadas|se ríen a carcajadas|riéndose a carcajadas
+sigh|suspirar
+scoff|resoplar con desprecio|resopla con desprecio|resoplan con desprecio|resoplando con desprecio
+groan|quejarse|se queja|se quejan|quejándose
+moan|gemir|gime|gimen|gimiendo
+grunt|gruñir|gruñe|gruñen|gruñendo
+gasp|soltar un grito ahogado|suelta un grito ahogado|sueltan un grito ahogado|soltando un grito ahogado
+scream|gritar
+shout|gritar
+yell|gritar
+shriek|chillar
+holler|gritar
+whisper|susurrar
+murmur|murmurar
+mumble|hablar entre dientes|habla entre dientes|hablan entre dientes|hablando entre dientes
+mutter|hablar entre dientes|habla entre dientes|hablan entre dientes|hablando entre dientes
+stammer|tartamudear
+stutter|tartamudear
+cough|toser|tose|tosen|tosiendo
+sneeze|estornudar
+snore|roncar
+yawn|bostezar
+exhale|soltar el aire|suelta el aire|sueltan el aire|soltando el aire
+inhale|coger aire|coge aire|cogen aire|cogiendo aire
+breathe|respirar
+pant|jadear
+wheeze|respirar con dificultad|respira con dificultad|respiran con dificultad|respirando con dificultad
+choke|atragantarse|se atraganta|se atragantan|atragantándose
+gag|tener arcadas|tiene arcadas|tienen arcadas|teniendo arcadas
+retch|tener arcadas|tiene arcadas|tienen arcadas|teniendo arcadas
+vomit|vomitar
+burp|eructar
+belch|eructar
+hiccup|tener hipo|tiene hipo|tienen hipo|teniendo hipo
+sniff|sorberse la nariz|se sorbe la nariz|se sorben la nariz|sorbiéndose la nariz
+sniffle|sorberse la nariz|se sorbe la nariz|se sorben la nariz|sorbiéndose la nariz
+snort|resoplar
+gulp|tragar saliva|traga saliva|tragan saliva|tragando saliva
+swallow|tragar
+slurp|sorber|sorbe|sorben|sorbiendo
+chew|masticar
+sob|sollozar
+cry|llorar
+weep|llorar
+wail|llorar a gritos|llora a gritos|lloran a gritos|llorando a gritos
+sing|cantar
+hum|tararear
+whistle|silbar
+clap|aplaudir|aplaude|aplauden|aplaudiendo
+applaud|aplaudir|aplaude|aplauden|aplaudiendo
+cheer|vitorear
+boo|abuchear
+chant|corear
+talk|hablar
+speak|hablar
+chat|charlar
+chatter|charlar
+argue|discutir|discute|discuten|discutiendo
+pray|rezar
+exclaim|exclamar
+knock|llamar a la puerta|llama a la puerta|llaman a la puerta|llamando a la puerta
+type|teclear
+typing|teclear
+back up|dar marcha atrás|da marcha atrás|dan marcha atrás|dando marcha atrás
+backing up|dar marcha atrás|da marcha atrás|dan marcha atrás|dando marcha atrás
+splinter|astillarse|se astilla|se astillan|astillándose
+clear throat|carraspear
+clears throat|carraspear
+clearing throat|carraspear
+smack lips|chasquear los labios|chasquea los labios|chasquean los labios|chasqueando los labios
+smacks lips|chasquear los labios|chasquea los labios|chasquean los labios|chasqueando los labios
+click tongue|chasquear la lengua|chasquea la lengua|chasquean la lengua|chasqueando la lengua
+clicks tongue|chasquear la lengua|chasquea la lengua|chasquean la lengua|chasqueando la lengua
+stomp|dar pisotones|da pisotones|dan pisotones|dando pisotones
+ring|sonar|suena|suenan|sonando
+chime|sonar|suena|suenan|sonando
+sound|sonar|suena|suenan|sonando
+play|sonar|suena|suenan|sonando
+toll|sonar|suena|suenan|sonando
+ding|sonar|suena|suenan|sonando
+jingle|tintinear
+clink|tintinear
+rattle|traquetear
+tinkle|tintinear
+beep|pitar
+honk|pitar
+blare|sonar a todo volumen|suena a todo volumen|suenan a todo volumen|sonando a todo volumen
+vibrate|vibrar
+tick|hacer tictac|hace tictac|hacen tictac|haciendo tictac
+click|hacer clic|hace clic|hacen clic|haciendo clic
+clack|repiquetear
+clatter|repiquetear
+clang|resonar|resuena|resuenan|resonando
+bang|dar golpes|da golpes|dan golpes|dando golpes
+thump|dar golpes|da golpes|dan golpes|dando golpes
+thud|dar golpes|da golpes|dan golpes|dando golpes
+pound|dar golpes|da golpes|dan golpes|dando golpes
+creak|crujir|cruje|crujen|crujiendo
+squeak|chirriar|chirría|chirrían|chirriando
+screech|chirriar|chirría|chirrían|chirriando
+crack|crujir|cruje|crujen|crujiendo
+crackle|crepitar
+crunch|crujir|cruje|crujen|crujiendo
+rustle|susurrar
+pop|estallar
+explode|explotar
+burst|reventar|revienta|revientan|reventando
+boom|retumbar
+rumble|retumbar
+roar|rugir|ruge|rugen|rugiendo
+sizzle|chisporrotear
+bubble|burbujear
+boil|hervir|hierve|hierven|hirviendo
+drip|gotear
+splash|salpicar
+gurgle|borbotear
+pour|caer|cae|caen|cayendo
+fall|caer|cae|caen|cayendo
+patter|repiquetear
+blow|soplar
+whoosh|zumbar
+whir|zumbar
+drone|zumbar
+idle|estar al ralentí|está al ralentí|están al ralentí|al ralentí
+rev|acelerar
+start|arrancar
+sputter|petardear
+approach|acercarse|se acerca|se acercan|acercándose
+depart|alejarse|se aleja|se alejan|alejándose
+recede|alejarse|se aleja|se alejan|alejándose
+pass|pasar
+drive away|alejarse|se aleja|se alejan|alejándose
+drives away|alejarse|se aleja|se alejan|alejándose
+driving away|alejarse|se aleja|se alejan|alejándose
+crash|estrellarse|se estrella|se estrellan|estrellándose
+break|romperse|se rompe|se rompen|rompiéndose
+shatter|hacerse añicos|se hace añicos|se hacen añicos|haciéndose añicos
+rip|rasgarse|se rasga|se rasgan|rasgándose
+tear|rasgarse|se rasga|se rasgan|rasgándose
+open|abrirse|se abre|se abren|abriéndose
+close|cerrarse|se cierra|se cierran|cerrándose
+shut|cerrarse|se cierra|se cierran|cerrándose
+slam|cerrarse de golpe|se cierra de golpe|se cierran de golpe|cerrándose de golpe
+lock|cerrarse con llave|se cierra con llave|se cierran con llave|cerrándose con llave
+flush|tirar de la cadena|tira de la cadena|tiran de la cadena|tirando de la cadena
+run|correr|corre|corren|corriendo
+echo|resonar|resuena|resuenan|resonando
+continue|seguir|sigue|siguen|siguiendo
+stop|parar
+end|terminar
+fade|apagarse|se apaga|se apagan|apagándose
+swell|subir|sube|suben|subiendo`.split("\n").forEach(l => {
+  const [en, inf, a, b, g] = l.split("|"), r = inf.replace(/ar$/, ""), v = { inf, s: a || r + "a", p: b || r + "an", g: g || r + "ando" };
+  const w = en.split(" ")[0], add = (k, f) => VERBS.has(k) || VERBS.set(k, { ...v, f });
+  if (en.includes(" ")) { add(en, /^\w+ing /.test(en) ? "g" : "s"); return; }
+  const e = /e$/.test(w), y = /[^aeiou]y$/.test(w), d = /^(sob|hum|clap|chat|stop|pop|rip|run|drip|gag|rev|shut|slam|whir|snap|tap|flap|sit|strum|zip)$/.test(w) ? w + w.slice(-1) : w;
+  add(w, "b"); add(y ? w.slice(0, -1) + "ies" : /(s|sh|ch|x|z|o)$/.test(w) ? w + "es" : w + "s", "s"); add((e ? w.slice(0, -1) : d) + "ing", "g");
+});
+// Con algunas cosas el mismo verbo se dice de otra manera.
+const SPECIAL = {
+  "popcorn pop": "saltando", "balloon pop": "explotando", "cork pop": "saltando", "bubble pop": "explotando", "joint crack": "crujiendo", "whip crack": "restallando", "thunder crack": "retumbando", "thunder clap": "retumbando", "lightning crack": "cayendo",
+  "snake hiss": "siseando", "steam hiss": "saliendo", "air hiss": "saliendo", "tire hiss": "desinflándose", "brake hiss": "soltando aire", "bird sing": "cantando", "cricket chirp": "cantando", "insect chirp": "cantando", "cricket sing": "cantando", "seagull cry": "graznando", "monkey screech": "chillando", "owl hoot": "ululando", "monkey chatter": "chillando", "bat screech": "chillando", "tooth chatter": "castañeteando", "wind howl": "aullando", "wind whistle": "silbando", "kettle whistle": "silbando", "train whistle": "pitando", "referee whistle": "pitando", "whistle blow": "sonando", "horn blow": "sonando", "stomach growl": "rugiendo", "stomach rumble": "rugiendo", "stomach gurgle": "rugiendo", "engine hum": "zumbando", "refrigerator hum": "zumbando", "light hum": "zumbando", "machine hum": "zumbando", "light buzz": "zumbando", "phone buzz": "vibrando", "cell phone buzz": "vibrando", "cellphone buzz": "vibrando", "pager buzz": "vibrando", "buzzer buzz": "sonando", "alarm buzz": "sonando", "doorbell buzz": "sonando", "alarm ring": "sonando", "alarm beep": "sonando", "alarm wail": "sonando", "siren wail": "sonando", "siren whine": "sonando", "siren chirp": "sonando", "alarm chirp": "pitando", "heart beat": "latiendo", "heart pound": "latiendo con fuerza", "heart thump": "latiendo con fuerza", "footstep pound": "resonando", "music pound": "retumbando", "music thump": "retumbando", "drum pound": "retumbando", "drum bang": "sonando", "bell clang": "repicando", "water run": "corriendo", "shower run": "abierta", "faucet run": "abierto", "engine run": "en marcha", "toilet flush": "descargando", "camera click": "haciendo fotos", "shutter click": "disparándose", "gun click": "amartillándose", "gun cock": "amartillándose", "crowd roar": "rugiendo", "leaf rustle": "susurrando", "paper rustle": "crujiendo", "bag rustle": "crujiendo", "clothes rustle": "rozándose", "key jingle": "tintineando", "bone crack": "crujiendo", "knuckle crack": "crujiendo", "fire crack": "crepitando", "static hiss": "sonando", "static crack": "crepitando", "gavel bang": "dando golpes", "tire screech": "chirriando", "tire squeal": "chirriando", "brake squeal": "chirriando", "microphone squeal": "pitando", "door buzz": "zumbando", "rain pour": "cayendo con fuerza", "firework boom": "estallando", "firework explode": "estallando", "firework crack": "estallando", "firework whistle": "silbando", "gun fire": "disparando", "zipper zip": "cerrándose", "printer whir": "imprimiendo", "copier whir": "copiando", "dish clatter": "chocando", "dish clink": "chocando", "glass clink": "chocando", "bottle clink": "chocando", "fly buzz": "zumbando", "fan whir": "girando", "helicopter whir": "volando", "plane drone": "volando", "bird flap": "aleteando", "wing flap": "batiendo", "baby coo": "balbuceando", "baby babble": "balbuceando", "clock strike": "dando la hora",
+};
+`phone|teléfono|m
+telephone|teléfono|m
+cell phone|móvil|m
+cellphone|móvil|m
+pager|busca|m
+doorbell|timbre|m
+bell|campana|f
+buzzer|timbre|m
+alarm|alarma|f
+alarm clock|despertador|m
+fire alarm|alarma de incendios|f
+smoke alarm|detector de humo|m
+smoke detector|detector de humo|m
+car alarm|alarma de coche|f
+siren|sirena|f
+police siren|sirena de policía|f
+horn|claxon|m
+car horn|claxon|m
+air horn|bocina|f
+truck horn|bocina de camión|f
+train horn|bocina de tren|f
+door|puerta|f
+car door|puerta de coche|f
+front door|puerta de entrada|f
+gate|verja|f
+window|ventana|f
+drawer|cajón|m
+elevator|ascensor|m
+lock|cerradura|f
+key|llave|f
+zipper|cremallera|f
+hinge|bisagra|f
+floorboard|tabla del suelo|f
+floor|suelo|m
+bed|cama|f
+chair|silla|f
+spring|muelle|m
+clock|reloj|m
+timer|temporizador|m
+engine|motor|m
+motor|motor|m
+car|coche|m
+vehicle|vehículo|m
+truck|camión|m
+bus|autobús|m
+train|tren|m
+motorcycle|moto|f
+plane|avión|m
+airplane|avión|m
+jet|avión|m
+helicopter|helicóptero|m
+boat|barco|m
+forklift|carretilla elevadora|f
+tire|neumático|m
+brake|freno|m
+turn signal|intermitente|m
+traffic|tráfico|m
+printer|impresora|f
+copier|fotocopiadora|f
+fax|fax|m
+fax machine|fax|m
+computer|ordenador|m
+keyboard|teclado|m
+keyboard key|tecla|f
+machine|máquina|f
+machinery|maquinaria|f
+vending machine|máquina expendedora|f
+shredder|trituradora de papel|f
+paper shredder|trituradora de papel|f
+paper|papel|m
+stapler|grapadora|f
+fan|ventilador|m
+air conditioner|aire acondicionado|m
+vacuum|aspiradora|f
+vacuum cleaner|aspiradora|f
+blender|batidora|f
+microwave|microondas|m
+kettle|tetera|f
+coffee maker|cafetera|f
+refrigerator|frigorífico|m
+washing machine|lavadora|f
+dryer|secadora|f
+hair dryer|secador de pelo|m
+drill|taladro|m
+saw|sierra|f
+chainsaw|motosierra|f
+hammer|martillo|m
+lawn mower|cortacésped|m
+lawnmower|cortacésped|m
+leaf blower|soplador de hojas|m
+gavel|mazo|m
+light|luz|f
+lights|luces|fp
+camera|cámara|f
+shutter|obturador|m
+camera shutter|obturador de la cámara|m
+vase|jarrón|m
+cup|taza|f
+mug|taza|f
+book|libro|m
+basket|canasta|f
+scooter|patinete|m
+bike|bicicleta|f
+wheel|rueda|f
+cart|carrito|m
+ladder|escalera|f
+shelf|estantería|f
+cabinet|armario|m
+phone line|línea|f
+intercom|interfono|m
+speaker|altavoz|m
+tv|televisión|f
+television|televisión|f
+radio|radio|f
+static|ruido de interferencias|m
+feedback|acople del micrófono|m
+microphone|micrófono|m
+music|música|f
+song|canción|f
+guitar|guitarra|f
+piano|piano|m
+drum|tambor|m
+drums|batería|f
+violin|violín|m
+trumpet|trompeta|f
+harmonica|armónica|f
+bagpipes|gaitas|fp
+organ|órgano|m
+whistle|silbato|m
+train whistle|silbato de tren|m
+band|banda|f
+choir|coro|m
+fireworks|fuegos artificiales|mp
+firework|fuego artificial|m
+firecrackers|petardos|mp
+firecracker|petardo|m
+popcorn|palomitas|fp
+balloon|globo|m
+cork|corcho|m
+bubble|burbuja|f
+bubble wrap|plástico de burbujas|m
+bottle|botella|f
+can|lata|f
+glass|cristal|m
+glasses|copas|fp
+dish|plato|m
+dishes|platos|mp
+plate|plato|m
+silverware|cubiertos|mp
+cutlery|cubiertos|mp
+utensil|utensilio|m
+pan|sartén|f
+food|comida|f
+bacon|beicon|m
+oil|aceite|m
+fire|fuego|m
+flame|llama|f
+wood|madera|f
+gun|pistola|f
+gunshot|disparo|m
+gunshots|disparos|mp
+gunfire|disparos|mp
+bomb|bomba|f
+explosion|explosión|f
+whip|látigo|m
+water|agua|f
+shower|ducha|f
+faucet|grifo|m
+toilet|cisterna|f
+liquid|líquido|m
+coffee|café|m
+rain|lluvia|f
+thunder|truenos|mp
+lightning|rayo|m
+wind|viento|m
+wave|ola|f
+waves|olas|fp
+ocean|mar|m
+leaf|hoja|f
+leaves|hojas|fp
+branch|rama|f
+tree|árbol|m
+ice|hielo|m
+snow|nieve|f
+gravel|gravilla|f
+steam|vapor|m
+air|aire|m
+bag|bolsa|f
+plastic|plástico|m
+coin|moneda|f
+coins|monedas|fp
+chain|cadena|f
+metal|metal|m
+box|caja|f
+clothes|ropa|f
+clothing|ropa|f
+fabric|tela|f
+bone|hueso|m
+knuckles|nudillos|mp
+joint|articulación|f
+heart|corazón|m
+stomach|barriga|f
+teeth|dientes|mp
+footstep|paso|m
+footsteps|pasos|mp
+bird|pájaro|m
+cricket|grillo|m
+insect|insecto|m
+bee|abeja|f
+fly|mosca|f
+mosquito|mosquito|m
+frog|rana|f
+snake|serpiente|f
+crow|cuervo|m
+rooster|gallo|m
+chicken|gallina|f
+duck|pato|m
+goose|ganso|m
+owl|búho|m
+seagull|gaviota|f
+horse|caballo|m
+cow|vaca|f
+pig|cerdo|m
+sheep|oveja|f
+goat|cabra|f
+monkey|mono|m
+raccoon|mapache|m
+bat|murciélago|m
+wolf|lobo|m
+lion|león|m
+bear|oso|m
+mouse|ratón|m
+rat|rata|f
+squirrel|ardilla|f
+turkey|pavo|m
+hoof|casco|m
+hooves|cascos|mp
+wing|ala|f
+wings|alas|fp
+crowd noise|ruido de gente|m
+voices|voces|fp
+voice|voz|f
+monitor|monitor|m
+heart monitor|monitor cardíaco|m
+slot machine|tragaperras|f
+bowling pins|bolos|mp
+ball|pelota|f
+basketball|balón|m`.split("\n").forEach(l => {
+  const [en, es, g] = l.split("|"), t = { en, es, f: g[0] === "f", p: g[1] === "p" }; THINGS.set(en, t);
+  if (t.p || /s$|ic$|ery$|er$/.test(en) && /^(fireworks|music|traffic)$/.test(en)) return;
+  const [h, ...r] = es.split(" "), pl = /[aeiouéá]$/.test(h) ? h + "s" : /z$/.test(h) ? h.slice(0, -1) + "ces" : /s$|x$/.test(h) && !/ús$/.test(h) ? h : h.replace(/ó(?=[ns]$)/, "o").replace(/é(?=[ns]$)/, "e").replace(/á(?=[ns]$)/, "a").replace(/í(?=n$)/, "i").replace(/ú(?=s$)/, "u") + "es";
+  const adj = r.length === 1 && /[oa]r[ae]?$|o$/.test(r[0]) ? [r[0] + "s"] : r, ep = /(s|x|sh|ch)$/.test(en) ? en + "es" : /[^aeiou]y$/.test(en) ? en.slice(0, -1) + "ies" : en + "s";
+  if (!THINGS.has(ep)) THINGS.set(ep, { en, es: [h === "árbol" ? "árboles" : pl, ...adj].join(" "), f: t.f, p: true });
+});
+// quién | cómo se dice | s o p
+`man|un hombre
+woman|una mujer
+employee|un empleado
+boy|un niño
+girl|una niña
+child|un niño
+kid|un niño
+baby|un bebé
+guy|un hombre
+person|alguien
+someone|alguien
+driver|el conductor
+announcer|el locutor
+reporter|el periodista
+teacher|el profesor
+nurse|la enfermera
+doctor|el médico
+waiter|el camarero
+waitress|la camarera
+officer|el agente
+host|el presentador
+customer|el cliente
+crowd|el público
+audience|el público
+class|la clase
+choir|el coro
+group|el grupo
+narrator|el narrador
+singer|el cantante
+priest|el cura
+interviewer|el entrevistador
+men|unos hombres|p
+women|unas mujeres|p
+boys|unos niños|p
+girls|unas niñas|p
+children|unos niños|p
+kids|unos niños|p
+babies|unos bebés|p
+people|la gente
+students|los alumnos|p
+guests|los invitados|p
+employees|los empleados|p
+workers|los trabajadores|p
+customers|los clientes|p
+fans|los aficionados|p
+both|los dos|p
+all|todos|p
+everyone|todos|p
+everybody|todos|p
+others|los demás|p
+they|ellos|p
+cat|un gato
+kitten|un gatito
+dog|un perro
+puppy|un cachorro
+cats|unos gatos|p
+dogs|unos perros|p`.split("\n").forEach(l => { const [en, es, n] = l.split("|"); FOLK.set(en, { es, p: n === "p" }); });
+// Adjetivos que van detrás del nombre; con * no cambian de género.
+`loud|fuerte* distant|lejano faint|débil* soft|suave* low|bajo heavy|fuerte* old|viejo electronic|electrónico metal|metálico* metallic|metálico small|pequeño big|grande* large|grande* upbeat|animado cheerful|alegre* happy|alegre* sad|triste* somber|triste* melancholy|melancólico gentle|suave* mellow|tranquilo calm|tranquilo quiet|tranquilo relaxing|relajante* slow|lento fast|rápido dramatic|dramático tense|tenso suspenseful|de*suspense ominous|inquietante* eerie|inquietante* scary|de*miedo spooky|de*miedo mysterious|misterioso romantic|romántico classical|clásico festive|festivo funky|funky* lively|animado energetic|enérgico triumphant|triunfal* patriotic|patriótico orchestral|orquestal* instrumental|instrumental* tropical|tropical* hawaiian|hawaiano irish|irlandés latin|latina* mexican|mexicano indian|india* asian|asiático jazz|de*jazz jazzy|de*jazz rock|rock* pop|pop* disco|disco* dance|de*baile hip-hop|hip-hop* rap|rap* country|country* reggae|reggae* techno|techno* christmas|navideño holiday|navideño wedding|de*boda guitar|de*guitarra piano|de*piano organ|de*órgano circus|de*circo elevator|de*ascensor hold|de*espera carnival|de*feria folk|folk* blues|blues* salsa|salsa* electronic|electrónico playful|juguetón whimsical|juguetón cheesy|cursi* dreamy|de*ensueño smooth|suave* light|ligero intense|intenso rhythmic|rítmico muffled|apagado inaudible|inaudible* indistinct|*`.split(" ").forEach(x => { const [k, v] = x.split("|"); if (v !== "*") ADJ.set(k, v); });
+ADJ.set("metal", "metálico");
+function adj(a, t) {
+  if (/^de\*/.test(a)) return a.replace("*", " ");
+  if (/\*$/.test(a)) { a = a.slice(0, -1); return !t.p || /^(pop|rock|disco|rap|country|techno|folk|blues|salsa|funky|hip-hop|reggae)$/.test(a) ? a : /[aeiou]$/.test(a) ? a + "s" : a.replace("débil", "débile") + (/débil/.test(a) ? "s" : "es"); }
+  if (/ón$/.test(a)) return t.f ? a.replace("ón", "ona") : a; if (/és$/.test(a)) return t.f ? a.replace("és", "esa") : a;
+  return (t.f ? a.replace(/o$/, "a") : a) + (t.p ? "s" : "");
+}
+Object.entries({ loudly: "muy fuerte", softly: "suavemente", quietly: "en voz baja", heavily: "con fuerza", deeply: "hondo", nervously: "con nerviosismo", awkwardly: "con incomodidad", hysterically: "sin parar", sarcastically: "con sarcasmo", mockingly: "con burla", rapidly: "rápido", quickly: "rápido", slowly: "despacio", continuously: "sin parar", repeatedly: "varias veces", faintly: "débilmente", gently: "suavemente", wildly: "como locos", excitedly: "con entusiasmo", happily: "con alegría", angrily: "con enfado", sadly: "con tristeza", indistinctly: "sin que se entienda", inaudibly: "sin que se oiga", nearby: "cerca", outside: "fuera", inside: "dentro", again: "otra vez", together: "a la vez", offscreen: "fuera de plano",
+  "in distance": "a lo lejos", "in the distance": "a lo lejos", "far away": "a lo lejos", "in background": "de fondo", "in the background": "de fondo", "over phone": "por teléfono", "over the phone": "por teléfono", "on phone": "por teléfono", "on the phone": "por teléfono", "over radio": "por la radio", "on radio": "en la radio", "on the radio": "en la radio", "on tv": "en la tele", "on television": "en la tele", "over tv": "en la tele", "over speakers": "por los altavoces", "over speaker": "por el altavoz", "on speakers": "por los altavoces", "over intercom": "por megafonía", "over the intercom": "por megafonía", "over pa": "por megafonía", "in unison": "a la vez", "in spanish": "en español", "in french": "en francés", "in german": "en alemán", "in japanese": "en japonés", "in chinese": "en chino", "in italian": "en italiano", "in hindi": "en hindi", "in russian": "en ruso", "in korean": "en coreano", "in portuguese": "en portugués", "in arabic": "en árabe", "in hebrew": "en hebreo", "in dutch": "en holandés", "in swedish": "en sueco", "in latin": "en latín", "in foreign language": "en otro idioma", "on door": "", "at door": "", "to self": "para sí", "to himself": "para sí", "to herself": "para sí", "off-key": "desafinando", "with mouth full": "con la boca llena", "on computer": "en el ordenador", "on laptop": "en el portátil", "in other room": "en la otra habitación", "through headphones": "por los auriculares", "over headphones": "por los auriculares", "overhead": "por encima", "upstairs": "arriba", "downstairs": "abajo", "in pain": "de dolor", "in relief": "de alivio", "with relief": "de alivio", "in frustration": "de frustración" }).forEach(([k, v]) => HOW.set(k, v));
+const LONGHOW = [...HOW.keys()].sort((a, b) => b.length - a.length);
+const cap = s => s && s[0].toUpperCase() + s.slice(1);
+// Nombres de persona que también podrían estar en el vocabulario.
+const CAST = new Set("michael jim pam dwight angela kevin oscar stanley phyllis meredith creed ryan kelly toby darryl andy erin gabe holly jan karen david robert nellie clark pete roy todd charles deangelo jo packer mose nate val hank bob vance scott halpert beesly schrute howard bernard cathy hunter carol donna katy brenda isabel hannah josh martin tony ed truck billy ben pat ann anne john mary mike dave steve tom bill joe sam dan matt mark paul peter george frank jack harry nick alex chris amy lisa sarah emma kate rachel ross monica joey chandler phoebe sheldon leonard penny ted lily marshall barney robin".split(" ").filter(x => x !== "truck"));
+const person = (x, orig) => /^[a-z.'-]{2,}$/.test(x) && (CAST.has(x) || NAMES.has(x) || (!ADJ.has(x) && !THINGS.has(x) && !VERBS.has(x) && (!VOC.has(x) || (orig && new RegExp("[a-z,] " + cap(x) + "\\b").test(orig)))));
+const base = v => { for (const c of [v, v.replace(/s$/, ""), v.replace(/es$/, ""), v.replace(/ies$/, "y"), v.replace(/ing$/, ""), v.replace(/ing$/, "e"), v.replace(/(.)\1ing$/, "$1")]) if (VERBS.get(c)?.f === "b") return c; return v; };
+// Una sola acción. Devuelve "" si hay algo que no conoce: entonces decide el traductor con la frase completa.
+function cueOne(t, orig) {
+  t = t.replace(/^(the|a|an|his|her|their) /, "").replace(/ (his|her|their|the) (?=throat|lips|tongue)/, " ").replace(/ (is|are) (?=\w+ing\b)/, " "); let how = [], m;
+  t = t.replace(/^(.+?) (on tv|on the tv|on television|on phone|on the phone|on radio|on the radio|over phone|over radio|over intercom|over speaker|in distance|in the distance|in background|in the background) (\w+(?:s|ing)\b.*)$/, "$1 $3 $2").replace(/\b(speaking|speaks|talking|talks|singing|sings|shouting|yelling|whispering) (spanish|french|german|italian|japanese|chinese|hindi|russian|korean|portuguese|arabic|hebrew|dutch|swedish|latin)\b/, "$1 in $2").replace(/ (and|then) /g, " $1 ");
+  for (let go = true; go;) { go = false; for (const h of LONGHOW) if (t.endsWith(" " + h) || t === h) { if (t === h) return HOW.get(h); how.unshift(HOW.get(h)); t = t.slice(0, -h.length - 1); go = true; break; } }
+  how = how.filter(Boolean).join(" "); const end = s => (s + " " + how).trim();
+  if ((m = t.match(/^(?:(.+) )?(music|song)(?: (play|plays|playing|continues|continuing|stops|stopping|ends|fades|fading|fades out|swells|resumes|starts|begins|blaring|blares))?$/))) {
+    const T = THINGS.get(m[2]), w = m[1] ? m[1].split(/,? (?:and )?|, ?/).filter(Boolean) : []; if (w.some(x => !ADJ.has(x))) return "";
+    const name = [T.es, w.length > 1 && !/^de/.test(ADJ.get(w[0])) && !/^(de\*|\w+\*$)/.test(ADJ.get(w[w.length - 1])) ? w.map(x => adj(ADJ.get(x), T)).join(" y ") : w.map(x => adj(ADJ.get(x), T)).reverse().join(" ")].join(" ").trim().replace(/\b(\S+)( y)? \1$/, "$1"), v = m[3] || "play", art = "la ";
+    if (/^play/.test(v)) return end("suena " + (m[2] === "song" ? "una " : "") + name); if (/^blar/.test(v)) return end("suena " + name + " a todo volumen");
+    return end((/^cont/.test(v) ? "sigue " : /^(stop|end)/.test(v) ? "para " : /^fad/.test(v) ? "se apaga " : /^swell/.test(v) ? "sube " : /^resum/.test(v) ? "vuelve " : "empieza ") + art + name);
+  }
+  const W = t.split(" ");
+  // solo el verbo: lo hace quien está en pantalla
+  if (VERBS.has(t)) { const v = VERBS.get(t); return end(v.s); }
+  for (let n = 1; n <= 2 && n < W.length; n++) {
+    const vt = W.slice(-n).join(" "), v = VERBS.get(vt); if (!v || v.f === "b" && n === 1 && !/s$|^(men|women|children|people|both|all|everyone|they|kids)$/.test(W[W.length - 2])) continue;
+    let who = W.slice(0, -n).join(" "), pre = null;
+    // "continues ringing", "stops barking"
+    if ((m = who.match(/^(.+) (continues?|stops?|starts?|begins?|resumes?)$/)) && v.f === "g") { who = m[1]; pre = m[2].replace(/s$/, ""); }
+    const say = (subj, p) => !pre ? subj + " " + (p ? v.p : v.s) : subj + " " + (/cont/.test(pre) ? (p ? "siguen " : "sigue ") + v.g : /stop/.test(pre) ? (p ? "dejan de " : "deja de ") + v.inf : (p ? "empiezan a " : "empieza a ") + v.inf);
+    const f = FOLK.get(who); if (f) return end(say(f.es, f.p));
+    // "both men laughing", "man 1", "male voice speaking"
+    if ((m = who.match(/^(man|woman|boy|girl|kid|child|guy|officer|reporter|employee) (#?\d)$/))) return end((say(FOLK.get(m[1]).es + " (" + m[2].replace("#", "") + ")", false)));
+    if ((m = who.match(/^(?:(young|old|elderly|other) )?(man|woman|boy|girl)$/))) return end((say(m[1] === "other" ? (/^wo|girl/.test(m[2]) ? "la otra" : "el otro") : FOLK.get(m[2]).es + " " + (m[1] === "young" ? "joven" : "mayor"), false)));
+    // cosa, con o sin adjetivos delante
+    for (let k = 0; k < W.length - n && !pre + 1; k++) {
+      const nm = who.split(" ").slice(k).join(" "), T = THINGS.get(nm), a = who.split(" ").slice(0, k); if (!T || a.some(x => !ADJ.has(x))) continue;
+      const adjs = a.map(x => adj(ADJ.get(x), T)).join(" "), name = (T.es + " " + adjs).trim(), sp = SPECIAL[T.en.replace(/^(fireworks|leaves|dishes|glasses|teeth|bones|knuckles|footsteps|lights|clothing|drums|wings)$/, x => ({ fireworks: "firework", leaves: "leaf", dishes: "dish", glasses: "glass", teeth: "tooth", knuckles: "knuckle", footsteps: "footstep", lights: "light", clothing: "clothes", drums: "drum", wings: "wing" })[x] || x) + " " + base(vt)];
+      const art = T.p ? (T.f ? "las " : "los ") : T.f && !/^a(gua|la)\b/.test(name) ? "la " : "el ", V = sp ? { ...v, g: sp } : v;
+      if (pre) return end(art + name + " " + (/cont/.test(pre) ? (T.p ? "siguen " : "sigue ") + V.g : /stop/.test(pre) ? (T.p ? "dejan de " : "deja de ") + v.inf : (T.p ? "empiezan a " : "empieza a ") + v.inf));
+      if (/^(continue|stop|end|fade)/.test(base(vt))) return end((T.p ? v.p : v.s) + " " + art + name);
+      return end(name + " " + V.g);
+    }
+    // Nombre propio: "MICHAEL SCOTT LAUGHS". Solo si es algo que no conocemos como palabra corriente.
+    const ws = who.split(" ");
+    const isName = ws.length <= 2 && !/^(both|all|other|male|female|young|old|various|several|two|three|some|more|many|voice|and)$/.test(ws[0]) && ws.every(x => person(x, orig));
+    if (isName) return end(say(ws.map(cap).join(" "), false));
+    if ((m = who.match(/^([a-z'-]+) and ([a-z'-]+)$/)) && [m[1], m[2]].every(x => FOLK.has(x) || person(x, orig))) { const q = x => FOLK.get(x)?.es || cap(x); return end((say(q(m[1]) + (/^h?i/i.test(q(m[2])) ? " e " : " y ") + q(m[2]), true))); }
+    return "";
+  }
+  return "";
+}
+function cueGrammar(t, orig) {
+  const one = x => CUE.find(([r]) => r.test(x))?.[1] || cueOne(x, orig), whole = one(t); if (whole) return whole;
+  // Varias acciones: "sighs, clears throat", "laughs and claps". Quien lo hace vale para todas.
+  const parts = t.split(/\s*(?:,|;|\bthen\b|\band\b)\s*/).filter(Boolean); if (parts.length < 2 || parts.length > 4) return "";
+  let subj = ""; const out = [];
+  for (const [i, x] of parts.entries()) {
+    let r = "";
+    if (i && subj && VERBS.has(x.split(" ")[0])) { r = one(subj + " " + x); const a = one(subj + " " + x.split(" ")[0] + "s") ; if (r && FOLK.has(subj)) r = r.replace(new RegExp("^" + FOLK.get(subj).es + " ", "i"), ""); else if (r && THINGS.has(subj)) r = r.replace(THINGS.get(subj).es + " ", ""); else if (r) r = r.replace(new RegExp("^" + subj + " ", "i"), ""); }
+    if (!r) r = one(x); if (!r) return "";
+    if (!i) { const w = x.split(" "); const k = w.findIndex((q, j) => j && VERBS.has(w.slice(j).join(" ")) || j && VERBS.has(q)); subj = k > 0 ? w.slice(0, k).join(" ") : ""; }
+    out.push(i ? r[0].toLowerCase() + r.slice(1) : r);
+  }
+  return out.length === 2 ? out.join(/^h?i/.test(out[1]) ? " e " : " y ") : out.slice(0, -1).join(", ") + " y " + out[out.length - 1];
+}
+// Lo que no conoce la gramática va al traductor como frase con verbo, no como palabras sueltas.
+async function trCue(src) {
+  const m = src.match(/^(?:the )?((?:[a-z'-]+ ){1,3}?)([a-z]+ing)( .+)?$/);
+  if (m && !/ing $/.test(m[1]) && !/^(ceiling|king|ring|thing|something|nothing|everything|evening|morning|building|string|wedding|spring|wing|being)$/.test(m[2]) && !m[1].trim().split(" ").some(x => VERBS.has(x) || NAMES.has(x) || CAST.has(x))) {
+    const n = m[1].trim(), pl = /[^s]s$|^(people|men|women|children)$/.test(n.split(" ").pop());
+    const es = (await trNames(`The ${n} ${pl ? "are" : "is"} ${m[2]}${m[3] || ""}.`, true)).replace(/[.\s]+$/, ""), k = es.match(/^(?:el|la|los|las|un|una|unos|unas) (.+?) (?:está|están|se está|se están) (\S*?ndo\S*)(.*)$/i);
+    if (k) return k[1] + " " + k[2] + k[3];
+    if (es) return es[0].toLowerCase() + es.slice(1);
+  }
+  return trNames(src, true);
+}
 function cueKnown(s) {
-  const find = t => CUE.find(([r]) => r.test(t))?.[1]; if (/^[♪\s]+$/.test(s)) return "suena música";
-  const t = cueText(s), hit = find(t); if (hit) return hit;
-  if (DOES[t]) return DOES[t];
-  // "BANDIT MEOWS": quien va delante, sin artículo, es un nombre y se deja como está.
-  const m = t.match(/^([a-z]+) (.+)$/), v = m && DOES[m[2]]; if (!v) return "";
-  if (WHO[m[1]]) return WHO[m[1]] + " " + v;
-  return /^(both|all|they|everyone|people|men|women|children|students|employees|others?)$/.test(m[1]) ? "" : m[1][0].toUpperCase() + m[1].slice(1) + " " + v;
+  if (/^[♪\s]+$/.test(s)) return "suena música";
+  if (/♪/.test(s)) return "";   // letra de canción
+  const orig = /[a-z]/.test(s) ? s : ""; return cueGrammar(cueText(s).replace(/[’‘]/g, "'"), orig);
 }
 // Línea entera en mayúsculas con varias palabras: acotación o cartel. "NO!" suelto no cuenta.
 const allCaps = s => !/[a-z]/.test(s) && (s.match(/[A-Z]{2,}/g) || []).length >= 2;
@@ -255,6 +876,9 @@ function align(parts, es) {
 }
 // Lee el subtítulo completo: separa acotaciones, personas que hablan y líneas.
 function analyse(text) {
+  const key = text;
+  // Una acotación partida en dos líneas es una sola.
+  text = text.replace(/\[[^\]]*\]|\([^)]*\)/g, m => m.replace(/\s*\n\s*/g, " "));
   const units = [], lines = text.split("\n").map(line => {
     const out = [];
     for (const s of allCaps(line.replace(/^[A-Z .'-]+:/, "")) ? [line] : line.split(/(\[[^\]]*\]?|\([^)]*\)?|♪[^♪]*♪?)/)) {
@@ -271,14 +895,47 @@ function analyse(text) {
     }
     return out;
   });
-  return { lines, units, key: text };
+  return { lines, units, key };
+}
+const plain = t => !/[[(♪]|^\s*[-–—]|\n\s*[-–—]|^[A-Z][A-Z .'-]+:/.test(t) && !allCaps(t), ends = t => /[.?!…]["”'’]?\s*$/.test(t) && !/\b(Mr|Mrs|Ms|Dr|St)\.$/.test(t);
+function spread(key) {
+  const o = track || tracks.find(x => /^en|^$/i.test(x.lang)); if (!o || !plain(key)) return null;
+  const now = (video()?.currentTime || 0) - shift; let at = -1;
+  o.cues.forEach((c, i) => { if (c.t === key && (at < 0 || Math.abs(c.a - now) < Math.abs(o.cues[at].a - now))) at = i; }); if (at < 0) return null;
+  let i = at, j = at; const q = o.cues, near = (x, y) => y.a - x.a < 9 && plain(x.t) && plain(y.t) && !ends(x.t);
+  while (i > 0 && at - i < 2 && near(q[i - 1], q[i])) i--;
+  while (j < q.length - 1 && j - at < 2 && near(q[j], q[j + 1])) j++;
+  const l = q.slice(i, j + 1).map(c => c.t); return l.length > 1 && new Set(l).size === l.length ? l : null;
+}
+// Reparte la traducción en proporción a lo que dice cada subtítulo, cortando donde cortaría una persona.
+function share(en, es) {
+  const total = en.join(" ").length, words = es.split(" "), out = []; let from = 0, sum = 0;
+  en.forEach((t, n) => {
+    if (n === en.length - 1) { out.push(words.slice(from).join(" ")); return; }
+    sum += t.length + 1; const goal = sum / total * es.length; let best = -1, cost = 1e9, pos = words.slice(0, from).join(" ").length;
+    for (let k = from; k < words.length - (en.length - 1 - n); k++) {
+      pos += words[k].length + 1; let c = Math.abs(pos - goal);
+      if (/[,;:.?!…]$/.test(words[k])) c -= /[,;:.?!…]$/.test(t.trim()) ? 14 : 6;
+      if (/^(y|o|pero|que|porque|para|cuando|si|como|donde|aunque|con|sin|en|de|a|por)$/i.test(words[k + 1] || "")) c -= 3;
+      if (/^(el|la|los|las|un|una|unos|unas|de|del|al|a|en|con|por|para|que|y|o|no|me|te|se|lo|le|les|nos|os|mi|tu|su|mis|tus|sus|muy|más|es|ha|he|has|hay|está|sin|como|si)$/i.test(words[k])) c += 14;
+      if (c < cost) { cost = c; best = k; }
+    }
+    if (best < 0) best = from; out.push(words.slice(from, best + 1).join(" ")); from = best + 1;
+  });
+  return out;
 }
 async function solve(a) {
   const g = AI.get(a.key);
   if (g) { regroup(a, g); choose(a); a.done = true; return a; }
   await Promise.all(a.units.map(async u => {
-    if (!u.es && /\p{L}/u.test(u.src)) u.es = await trNames(u.src, u.cue);
-    if (u.cue) u.parts[0].es = u.es || ""; else align(u.parts, u.es || "");
+    if (u.cue) { if (!u.es && /\p{L}/u.test(u.src)) u.es = await trCue(u.src); u.parts[0].es = u.es || ""; return; }
+    // Frase repartida en varios subtítulos: se traduce entera y luego se reparte.
+    const s = a.units.length === 1 && spread(a.key);
+    if (s) {
+      const es = await trNames(s.map(flat).join(" ")), me = s.indexOf(a.key), all = s.map((t, i) => i === me ? u.parts : parse(flat(t)));
+      align(all.flat(), es); u.es = share(s.map(flat), es)[me]; if (u.es) return;
+    }
+    if (/\p{L}/u.test(u.src)) u.es = await trNames(u.src); align(u.parts, u.es || "");
   }));
   choose(a); a.done = true; return a;
 }
@@ -466,7 +1123,7 @@ function aiPrompt(items, before) {
   return `Traduce subtítulos de inglés a español de España para alguien que está aprendiendo inglés.${title ? " Título: " + title + "." : ""}
 - Traduce por el sentido y según la escena, como lo diría un español hablando. Nada literal: ironía, bromas, dobles sentidos y frases hechas tienen que entenderse.
 - Breve: es un subtítulo. Los nombres propios, también los de mascotas, se dejan igual.
-- Los textos con "c":1 son sonidos o acotaciones; tradúcelos como tales, en minúscula y sin corchetes ("suena el teléfono").
+- Los textos con "c":1 son sonidos o acotaciones; tradúcelos como tales, en minúscula y sin corchetes, con el orden natural del español ("fireworks popping" es "fuegos artificiales estallando", no "estallar fuegos artificiales").
 - Una frase puede seguir en el texto siguiente: traduce cada texto por separado, pero que encajen.${S.lvl ? `
 - "g": expresiones que ${LEVEL[S.lvl]}. Cada una es [trozo copiado exacto y seguido del inglés, su significado en ESTA frase, de 1 a 4 palabras]. Los verbos con partícula y frases hechas van enteros. Nada de nombres propios ni obviedades como "okay". Si no hay, [].` : ""}
 Lo que se ha dicho justo antes, solo como contexto: ${JSON.stringify(before)}
