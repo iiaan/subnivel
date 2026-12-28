@@ -3,7 +3,9 @@ on: { push: { branches: [main] }, workflow_dispatch: {} }
 permissions: { contents: write }
 jobs:
   build:
-    runs-on: macos-latest
+    # dos tipos de Mac: basta con que uno esté libre
+    strategy: { fail-fast: false, matrix: { mac: [macos-latest, macos-15-intel] } }
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -16,7 +18,7 @@ jobs:
           mkdir Payload && cp -R build/Build/Products/Release-iphoneos/Subnivel.app Payload/
           zip -qr Subnivel.ipa Payload
       - uses: actions/upload-artifact@v4
-        with: { name: Subnivel, path: Subnivel.ipa }
+        with: { name: "Subnivel-${{ matrix.mac }}", path: Subnivel.ipa }
       - name: Guardar la app en la rama ipa
         run: |
           mkdir /tmp/ipa && cp Subnivel.ipa /tmp/ipa/ && cd /tmp/ipa
