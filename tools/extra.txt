@@ -218,3 +218,27 @@ cheer up|animar,alegrar
 surge|subidón,oleada,aumento,subida
 rush|prisa,subidón,correr
 bandit|bandido
+stapler|grapadora
+staple|grapa,grapar
+paperclip|clip
+copier|fotocopiadora
+beet|remolacha
+layoff|despido,recorte
+coworker|compañero,colega
+pretzel|galleta salada,lazo salado
+prank|broma,bromear
+cubicle|cubículo
+salesman|vendedor,comercial
+saleswoman|vendedora,comercial
+warehouse|almacén
+intern|becario
+awkward|incómodo,raro,embarazoso
+creepy|raro,siniestro,repelús
+moron|imbécil,idiota
+jerk|imbécil,idiota,capullo
+dork|friki,pardillo
+nerd|empollón,friki
+loser|perdedor,fracasado
+weirdo|raro,bicho raro
+fundraiser|recaudación,benéfico
+whiteboard|pizarra

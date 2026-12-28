@@ -9,16 +9,17 @@ from morfo import Morfo
 from wordfreq import top_n_list
 D = sys.argv[1]
 M = Morfo(sys.argv[2]); lem = M.lemma
-rank = {w: i for i, w in enumerate(top_n_list("en", 60000))}
+rank = {w: i for i, w in enumerate(top_n_list("en", 40000))}
 es_forms = [w for w in top_n_list("es", 90000) if re.fullmatch(r"[a-záéíóúüñ]+", w)]
 es_rank = {w: i for i, w in enumerate(es_forms)}
 PH = {l.split("|")[0] for l in open("tools/extra.txt", encoding="utf8") if " " in l.split("|")[0]}
+WORDS = {l.split("|")[0] for l in open("tools/extra.txt", encoding="utf8")}
 PART = set("up down off out over away back on in around along through apart together ahead aside by forward".split())
 phrasal = lambda en: len(en.split()) == 2 and en.split()[1] in PART and rank.get(en.split()[0], 1e9) < 9000
 V = collections.defaultdict(collections.Counter)
 def add(en, es, n):
     en, es = en.lower().strip(), es.lower().strip()
-    ok = (en in PH or phrasal(en)) if " " in en else (en in rank and rank[en] >= 60)
+    ok = (en in PH or phrasal(en)) if " " in en else en in WORDS or (en in rank and rank[en] >= 60)
     if ok and 0 < len(es.split()) <= 3 and re.fullmatch(r"[a-záéíóúüñ ]+", es): V[en][es] += n
 def text(n):
     return (n.text or "") + "".join((" " if c.tag == "b" else text(c) if c.tag == "g" else "") + (c.tail or "") for c in n)
@@ -70,7 +71,7 @@ for en in sorted(V, key=lambda w: rank.get(w, -1)):
         if all(w in forms for w in ws):
             k = "_".join(ws)
             if k not in best: best.append(k)
-    if best: best = best[:16]; out.append(en + ":" + ",".join(best)); used |= {w for b in best for w in b.split("_")}
+    if best: best = [b for i, b in enumerate(best) if i < 6 or b.count("_") < 2][:11]; out.append(en + ":" + ",".join(best)); used |= {w for b in best for w in b.split("_")}
 # Conjugaciones completas de los verbos que se usan. Muchos se conjugan igual: se guarda cada modelo una vez.
 verb = collections.defaultdict(set)
 for l in open(sys.argv[2], encoding="utf8"):
